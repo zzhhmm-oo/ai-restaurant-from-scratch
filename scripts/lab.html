@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="{{zh-CN|en}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{悠然餐桌 · 用 AI 搭建餐厅会员平台|Youran Table · Build a restaurant loyalty app with AI}}</title>
+<meta name="description" content="{{从一份惠灵顿学全栈开发。用四个互动实验和九节课，练习点餐、会员升级、限量卡和部分退款。|Explore a restaurant loyalty app with four hands-on experiments and nine lessons. Learn HTML, Express and SQLite by following one order from checkout to a refund.}}">
+<link rel="alternate" hreflang="en" href="SITE_URLen/">
+<link rel="alternate" hreflang="zh-CN" href="SITE_URL">
+<link rel="canonical" href="SITE_URL{{|en/}}">
+<meta name="theme-color" content="#123c33">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123c33;--dim:#546b62;--line:#d6dbcd;--sun:#efbf79;--paper:#fffdf7}
+body{color:var(--ink);background:#f5f3eb;margin:0;font:16px/1.7 "Microsoft YaHei",system-ui,sans-serif}
+main,header,footer{width:min(1120px,91%);margin:auto}
+header,footer,.row,.stepper,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+header img{width:46px;height:46px;border-radius:50%}
+strong{font-size:19px}
+small,.mono{font:600 12px/1.7 Consolas,monospace;letter-spacing:.1em}
+a{color:inherit;text-underline-offset:4px} button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none;border-radius:9px;font-weight:600;background:#e7ece1;padding:11px 17px;transition:background .18s}
+button:hover:enabled{background:#d2dfcc}
+button:disabled{cursor:default;opacity:.44}
+:focus-visible{outline:3px solid #cd7624;outline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,52px);line-height:1.3;letter-spacing:-.04em;margin:11px 0 15px}
+h2{font-size:23px;line-height:1.4}h3{font-size:17px}
+p{color:var(--dim)}.intro{margin:28px 0 20px}.intro small,.code small{color:#98522d}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav button{background:transparent;font-size:17px;padding:13px 3px;border-radius:8px 8px 0 0}
+nav button[aria-pressed=true],.primary,.primary:hover:enabled{background:var(--ink);color:var(--paper)}
+nav small{margin-right:10px;opacity:.76}
+section{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+[hidden]{display:none!important}
+.panel,.code{border:1px solid var(--line);background:var(--paper);padding:clamp(18px,3vw,34px);border-radius:19px;min-width:0}
+.food{width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin:0 0 16px;display:block}
+.stepper{margin-top:18px;justify-content:flex-start}.stepper button{font-size:19px;padding:4px 15px}
+.stepper b{min-width:40px;text-align:center}
+.stepper .primary{margin-left:auto;font-size:15px;padding:10px 20px}
+.dark{background:#0f322a;color:var(--paper);position:relative;border-color:transparent}
+.dark p,.dark small{color:#c7d6c6}.dark .gold,.gold{color:var(--sun)}
+.amount{font:500 clamp(38px,5vw,62px)/1.35 Georgia,serif;font-variant-numeric:tabular-nums;margin:12px 0}
+hr{border:none;border-top:1px dashed #b4c7ab6b;margin:18px 0}
+.action{background:#f3ca8a;color:#272916;margin:16px 0;width:100%}.action:hover:enabled{background:#ffe2ad}
+.status{font-size:15px;min-height:50px}
+.code{margin:18px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.code p{font-size:15px;margin-top:5px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:18px 0 36px;color:var(--dim);font-size:13px;flex-wrap:wrap}
+footer button{padding:5px 10px}
+#level input{width:100%;accent-color:var(--ink);margin:24px 0 5px}
+#level .bar{flex-wrap:wrap;justify-content:flex-start;margin:20px 0}#level button{font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:24px 0}
+.seat{text-align:center;background:#e8ede3;color:#174036;padding:9px 0;border-radius:9px}
+.seat b{display:block;font-size:22px;font-family:Georgia,serif}
+.seat.focus{background:#f3c987;color:#452c12}.seat.vacant{background:transparent;border:1px dashed var(--line)}
+.seat small{letter-spacing:0}.panel>p{margin-top:9px}
+@media(max-width:760px){section,.code{grid-template-columns:1fr;gap:13px}header{padding:15px 0}header small{display:none}.intro{margin:23px 0 16px}.intro p{font-size:14px}nav button{font-size:14px}nav small{display:block;margin:0}.stepper{gap:7px}.stepper .primary{padding:9px 12px}.stepper button{padding:4px 12px}.stepper b{min-width:32px}.code{margin-top:13px}#grid{gap:4px}.seat small{font-size:10px}main{width:93%}}
+body{font-family:system-ui,"Microsoft YaHei",sans-serif}
+header{padding:17px 0}header .links{font-size:14px;gap:18px;font-weight:600}
+#switch{text-decoration:none;padding:4px 10px;border:1px solid #98aa97;border-radius:18px}
+h1{line-height:1.13;text-wrap:balance}html:lang(en) h1{font:500 clamp(34px,5vw,60px)/1.08 Georgia,serif;letter-spacing:-.038em}
+.intro p{max-width:810px}.intro a{font-weight:600}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b97536;outline-offset:3px}
+.stepper{flex-wrap:wrap}.row>*{min-width:0}.row{flex-wrap:wrap}
+#tier{font-size:clamp(30px,4.15vw,48px)}
+#refund .bar{justify-content:flex-start;flex-wrap:wrap;margin:18px 0 0}
+#refund .panel:first-child .row{border-bottom:1px dashed var(--line);padding:13px 0}
+#history{padding-left:1.4em;font-size:14px;margin-bottom:0}
+#refundTier{font-size:clamp(16px,2vw,20px)}#paid,#sum{white-space:nowrap}#source{overflow-wrap:anywhere}#grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.code pre,article code{font-family:Consolas,monospace}pre{max-width:100%}
+#course{margin:40px auto 35px;scroll-margin-top:20px}
+#course>h2{font-size:28px;margin:0 0 14px}
+details{scroll-margin-top:12px}
+details.lesson{border-top:1px solid #b7c3b9}
+summary{cursor:pointer;font-weight:600}
+.lesson>summary{display:flex;align-items:center;gap:15px;padding:16px 0;line-height:1.45;font-size:18px;list-style:none}
+.lesson>summary::-webkit-details-marker{display:none}
+.lesson>summary::after{content:'+';margin-left:auto;font-size:22px;color:#835128}
+.lesson[open]>summary::after{content:'−'}
+.lesson>summary small{color:#955026;min-width:2em}
+article{max-width:850px;margin:0 auto 23px;padding:clamp(16px,3vw,36px);background:var(--paper);border-radius:14px;border:1px solid var(--line);overflow-wrap:anywhere}
+article h2{margin:28px 0 10px}article h3{margin:22px 0 8px}article p,article li{color:#28463c;margin:10px 0}
+article>p:first-child{margin-top:0}
+article blockquote{margin:15px 0;padding:4px 15px;border-left:3px solid #b78043;background:#fbf2df}
+article code{background:#e9eee4;border-radius:3px;padding:1px 3px;font-size:.93em}
+article pre{padding:16px;background:#123c33;color:#fffbec;border-radius:9px;margin:13px 0;white-space:pre;overflow:auto}
+article pre code{background:none;padding:0;font-size:14px}article ul,article ol{padding-left:1.3em}
+article details{margin:15px 0;padding:10px 14px;border:1px dashed #94aa9d;border-radius:8px}
+article table{border-collapse:collapse;font-size:14px;width:100%;min-width:410px}
+article .scroll{overflow:auto;margin:14px 0}
+td,th{border:1px solid #ced7ce;padding:8px;text-align:left;vertical-align:top}
+th{background:#e8ede3}article a{color:#106044;font-weight:600}
+#course p.about{margin:0 0 20px;font-size:14px}
+#course .next{display:inline-block;margin-top:20px}
+@media(max-width:760px){
+ header .links{gap:10px}header .row{gap:7px}header img{width:34px;height:34px}
+ header strong{font-size:16px}nav button{font-size:13px;padding:8px 1px}
+ .intro h1{margin:8px 0 9px}.intro{margin-top:19px}
+ .panel{padding:16px}#grid .seat b{font-size:18px}.amount{margin:8px 0}
+ .lesson>summary{font-size:16px;gap:6px}article{font-size:15px}.panel .food{max-height:176px}
+}
+@media(max-width:430px){header .github{display:none}header .links{font-size:13px}header .row{gap:6px}.stepper .primary{padding:9px 8px;font-size:14px}.stepper{gap:5px}.stepper button{padding:4px 10px}.stepper b{min-width:22px}#grid .seat small{font-size:9px}#grid .seat b{font-size:16px}#level .bar{gap:6px}#level button:not(.action){padding:9px 10px}nav{gap:3px}}
+</style>
+<body>
+<header>
+  <div class="row"><img src="CHEF_AVATAR" alt=""><strong>{{悠然餐桌|Youran Table}}</strong></div>
+  <div class="row links"><a href="#course">{{九节课|Lessons}}</a><a class="github" href="REPO_URL{{|/blob/main/README.en.md}}">GitHub ↗</a><a id="switch" href="{{en/|../}}" lang="{{en|zh-CN}}" hreflang="{{en|zh-CN}}">{{English|中文}}</a></div>
+</header>
+<main id="top">
+<div class="intro"><small>{{从零到上线　/　AI 餐厅开发课|RESTAURANT LAB　/　HTML + NODE.JS + SQLITE}}</small>
+<h1>{{一份惠灵顿，按两次付款会怎样？|One dinner. Two taps on Pay.}}</h1>
+<p>{{一笔 588 元的订单，会员消费会记几次？试完结账，再试升级、发卡和退款。|How much should count toward a guest’s next reward? Try a ¥588 order, then follow the money through a tier change, a limited card and a refund.}}</p></div>
+<nav aria-label="{{选择实验|Choose an experiment}}">
+<button data-page="bill" aria-pressed="true"><small>01</small>{{重复支付|Payment}}</button>
+<button data-page="level" aria-pressed="false"><small>02</small>{{会员升级|Tiers}}</button>
+<button data-page="cards" aria-pressed="false"><small>03</small>{{限量卡|Cards}}</button>
+<button data-page="refund" aria-pressed="false"><small>04</small>{{部分退款|Refunds}}</button>
+</nav>
+<section id="bill">
+<div class="panel"><img class="food" src="FOOD_IMAGE" alt="{{米氏惠灵顿菜品示意图|An illustration of Mi’s Wellington}}">
+<div class="row"><h2>{{米氏惠灵顿|Mi’s Wellington}}</h2><strong>¥588</strong></div>
+<p>{{选好份数，创建一张模拟订单。|Choose how many portions to order.}}</p>
+<div class="stepper"><button id="minus" aria-label="{{减少份数|Remove one portion}}">−</button><b id="qty">1</b><button id="plus" aria-label="{{增加份数|Add one portion}}">+</button><button class="primary" id="create">{{创建订单|Create order}}</button></div></div>
+<div class="panel dark">
+<div class="row"><small id="number">ORDER　/　—</small><b id="paid" class="gold">{{未创建|No order yet}}</b></div>
+<div class="amount" id="total">¥0</div>
+<hr><div class="row"><span>{{累计餐饮消费|Dining spend}}</span><strong id="sum">¥0</strong></div>
+<button id="confirm" class="action" disabled>{{模拟支付|Confirm payment}}</button>
+<div class="status" id="receipt" aria-live="polite">{{先创建一笔 ¥588 的订单，再连续确认两次。留意第二次增加了多少。|Create one order, confirm the payment, then confirm it again. Watch the dining spend after the second tap.}}</div>
+</div></section>
+<section id="level" hidden>
+<div class="panel"><h2>{{还差四元就升级|Four yuan short}}</h2><p>{{从 ¥9,996 开始，再付一份惠灵顿。滑杆只演示前三档。|Start at ¥9,996 and add one Wellington. The slider covers the first three tiers.}}</p>
+<div class="amount" id="money"></div>
+<input id="range" aria-label="{{累计消费金额|Dining spend in yuan}}" type="range" min="0" max="60000" value="9996">
+<div class="row"><small>¥0</small><small>¥60,000</small></div>
+<div class="bar"><button id="near">¥9,996</button><button id="exact">¥10,000</button><button class="primary" id="add">+ ¥588</button></div></div>
+<div class="panel dark"><small>{{当前身份|CURRENT TIER}}</small><div class="amount gold" id="tier"></div>
+<p id="remaining" aria-live="polite"></p><hr>
+<button class="action" id="vip" aria-pressed="false"></button>
+<div class="status">{{无限会员由单独的身份标志决定。切回普通身份时，页面会按当前消费重新计算等级。|Infinite is a separate privilege. Switch back to see the ordinary tier for the current dining spend.}}</div></div>
+</section>
+<section id="cards" hidden>
+<div class="panel"><h2>{{删掉第 3 张卡之后|Who gets card 003?}}</h2><p>{{大数字是卡号，小字是持卡人。留意顾客 D 的号码。|Each number sits above its holder. Keep an eye on guest D.}}</p>
+<div id="grid"></div><div class="row"><button class="primary" id="revoke">{{撤销 003|Revoke 003}}</button><button id="issue" disabled>{{补发一席|Issue to K}}</button></div></div>
+<div class="panel dark"><small>{{已发限量卡|CARDS ISSUED}}</small><div class="amount gold" id="seats"></div><hr>
+<div class="status" id="note" aria-live="polite"></div><p>{{这里只演示编号。完整项目还会在同一笔 SQLite 事务中处理余额、旧订单与授权记录。|This exercise shows the numbers. In the full app, SQLite also updates the balance, original orders and card assignments in one transaction.}}</p></div>
+</section>
+<section id="refund" hidden>
+<div class="panel"><h2>{{厨房只剩一份了|The kitchen has one left}}</h2>
+<p>{{小悠原来消费了 ¥9,996，今晚又付了两份的钱。先退 A，重按一次，再退 B。|A guest with ¥9,996 in prior spend just paid for two portions. Refund A twice, then return B as well.}}</p>
+<div class="row"><b>{{第 A 份|Portion A}} · ¥588</b><button id="a">{{退 A|Refund A}}</button></div>
+<div class="row"><b>{{第 B 份|Portion B}} · ¥588</b><button id="b">{{退 B|Refund B}}</button></div>
+<div class="bar"><button class="primary" id="again">{{重开小票|New receipt}}</button></div></div>
+<div class="panel dark"><small>{{累计餐饮消费|LIFETIME DINING SPEND}}</small><div class="amount gold" id="net">¥11,172</div>
+<div class="row"><span>{{当前等级|Current tier}}</span><strong id="refundTier"></strong></div>
+<div class="row"><span>{{本单已退|Refunded}}</span><strong id="returned">¥0</strong></div><hr>
+<div class="status" id="message" aria-live="polite"></div><ol id="history"></ol></div>
+</section>
+<aside class="code"><div><small id="source"></small><h3 id="question"></h3><p id="answer"></p><a id="lesson" class="next" href="#lesson-03"></a></div><pre id="example"></pre></aside>
+<div id="course">
+<h2>{{从零到上线 · 九节实战课|Build the app in nine lessons}}</h2>
+<p class="about">{{先猜结果，再动手。正文和四项实验保存在这个文件里，源码链接和截图需要联网。|Make a prediction, then run the experiment. The lessons and four experiments work offline. Source links and screenshots need a connection.}}</p>
+LESSONS_HERE
+</div>
+</main>
+<footer><span>{{本页仅做模拟，刷新清空 · |Fictional data. Refresh to reset. · }}<a href="REPO_URL{{|/blob/main/README.en.md}}">{{GitHub 完整源码|Source on GitHub}} ↗</a></span><button id="reset">{{重置实验|Reset experiments}} ↻</button></footer>
+<script>
+const $ = id => document.getElementById(id);
+const en = document.documentElement.lang === 'en';
+const money = n => '¥'+n.toLocaleString('en-US');
+const explanations = {
+  bill: ['server.js / creditOrderToMembership','{{为何只入账一次？|Why only one credit?}}','{{记录处理过的订单号，重复确认就不会再加一次钱。右侧为教学简写。|Keep a record of paid order IDs. A retry with the same ID leaves the balance alone. This is simplified code.}}','if (processed.has(order.id)) return;\nspend += order.total;\nprocessed.add(order.id);','03'],
+  level: ['server.js / memberTierForSpend','{{为什么要单独判断无限身份？|Why skip the special tier?}}','{{无限身份的门槛也是零，直接参加普通循环会覆盖升级结果。|Infinite also has a threshold of zero. As the last entry it would override the regular result for everyone.}}','for (const tier of tiers) {\n  if (tier.special) continue;\n  if (spend >= tier.threshold) current = tier;\n}','05'],
+  cards: ['stored-value/src/store.js / revokeHiddenCard','{{新顾客为什么拿不到 003？|Why does K get 010?}}','{{后面的持卡人已顺位前移，下一张编号是有效席位数加一。|Card numbers track position. D through J moved forward one place, so only the last number is free.}}','{{撤销 C，清除原订单标记|Remove C and clear the order link}}\n{{D 至 J 前移，同步 7 笔订单|Move D–J and update seven orders}}\n{{补发 010 给 K|Issue 010 to K}}','06'],
+  refund: ['learn/08-refunds.mjs / refund','{{为什么一张单能退两次？|Why can one order have two refunds?}}','{{每一份菜都有自己的行号。A 和 B 可各退一次。重试同一行不会再次减少累计。|Each portion has its own line ID. A and B can each be refunded once. Retrying a line changes zero rows.}}','INSERT INTO refunds (line_id) VALUES (?)\nON CONFLICT(line_id) DO NOTHING;','08']
+};
+function choose(name) {
+  for (const b of document.querySelectorAll('nav button')) {
+    const active = b.dataset.page === name;
+    b.setAttribute('aria-pressed', String(active));
+    $(b.dataset.page).hidden = !active;
+  }
+  ['source','question','answer','example'].forEach((id,i) => $(id).textContent = explanations[name][i]);
+  const lesson = explanations[name][4];
+  $('lesson').href = '#lesson-' + lesson;
+  $('lesson').textContent = en ? 'Read lesson ' + lesson + ' ↓' : '看第 ' + lesson + ' 课 ↓';
+}
+const alternate = location.protocol === 'file:' ? 'SITE_URL{{en/|}}' : $('switch').getAttribute('href');
+function followHash() {
+  const key = location.hash.slice(1);
+  const chapter = $(key);
+  if (Object.hasOwn(explanations, key)) {
+    choose(key);
+    document.querySelector('nav').scrollIntoView({block:"nearest"});
+  } else if (chapter?.classList.contains('lesson')) {
+    chapter.open = true;
+    chapter.scrollIntoView({ block: 'start' });
+  }
+  $('switch').href = alternate + location.hash;
+}
+for(const b of document.querySelectorAll('nav button')) b.onclick = () => {
+  choose(b.dataset.page);
+  const hash = '#' + b.dataset.page;
+  history.replaceState(null, '', hash);
+  $('switch').href = alternate + hash;
+};
+for (const a of document.querySelectorAll('a[href^="#"]')) a.addEventListener('click', () => {
+  if (location.hash === a.hash) followHash();
+});
+for (const d of document.querySelectorAll('details.lesson')) d.addEventListener('toggle', () => {
+  if (d.open) $('switch').href = alternate + '#' + d.id;
+});
+window.addEventListener('hashchange', followHash);
+window.addEventListener('load', () => {
+  if (Object.hasOwn(explanations, location.hash.slice(1))) window.scrollTo(0, 0);
+});
+let qty, order = 0, spend = 0, isPaid, amount, special = false;
+function count(n) {
+  qty = n;
+  $('qty').textContent = n;
+  $('minus').disabled = n <= 1;
+  $('plus').disabled = n >= 99;
+}
+$('minus').onclick = () => count(qty - 1);
+$('plus').onclick = () => count(qty + 1);
+$('create').onclick = () => {
+  order++;
+  isPaid = false;
+  amount = qty * 588;
+  $('number').textContent = 'ORDER / ' + String(order).padStart(3,'0');
+  $('total').textContent = money(amount);
+  $('paid').textContent = '{{待支付|Pending}}';
+  $('confirm').disabled = false;
+  $('confirm').textContent = '{{模拟支付|Confirm payment}}';
+  $('receipt').textContent = '{{订单已创建，累计消费没有变化。现在确认支付。|The order is open. Dining spend stays the same until you confirm payment.}}';
+};
+$('confirm').onclick = () => {
+  if (!isPaid) spend += amount;
+  $('receipt').textContent = isPaid
+    ? (en ? 'Already paid. Added ¥0. Dining spend stays at ' + money(spend) + '.' : '已处理过这笔订单。本次增加 ¥0，累计仍为 ' + money(spend) + '。')
+    : (en ? 'Added ' + money(amount) + '. Confirm the same order again to test a retry.' : '首次入账 +' + money(amount) + '。再按一次，看看累计消费。');
+  $('sum').textContent = money(spend);
+  isPaid = true;
+  $('paid').textContent = '{{已支付|Paid}}';
+  $('confirm').textContent = '{{再次确认同一笔支付|Confirm the same payment again}}';
+};
+function tier(value) {
+  return value >= 50000 ? '{{金宴会员|Golden Table}}' : value >= 10000 ? '{{知味会员|Taster Member}}' : '{{随享会员|Easy Member}}';
+}
+function level(n) {
+  $('range').value = n;
+  const value = Number($('range').value);
+  $('money').textContent = money(value);
+  $('tier').textContent = special ? '{{∞ 无限|∞ Infinite}}' : tier(value);
+  const next = value >= 50000 ? 100000 : value >= 10000 ? 50000 : 10000;
+  const label = next === 100000 ? '{{主厨挚友|Chef’s Circle}}' : tier(next);
+  $('remaining').textContent = special ? '{{特殊身份不参与普通升级。|This privilege is independent of spending.}}' :
+    en ? money(next - value) + ' to reach ' + label : '距离' + label + '还差 ' + money(next - value);
+  $('vip').textContent = special ? '{{切回普通会员|Restore regular tier}}' : '{{切换为无限会员|Switch to Infinite}}';
+  $('vip').setAttribute('aria-pressed', String(special));
+  $('add').disabled = value + 588 > 60000;
+}
+$('range').oninput = e => level(e.target.value);
+$('near').onclick = () => level(9996);
+$('exact').onclick = () => level(10000);
+$('add').onclick = () => level(Number($('range').value) + 588);
+$('vip').onclick = () => { special = !special; level($('range').value); };
+function cards(stage) {
+  const people = ['ABCDEFGHIJ','ABDEFGHIJ','ABDEFGHIJK'][stage];
+  $('grid').replaceChildren();
+  for (let i=0; i<10; i++) {
+    const node = document.createElement('div'), number = document.createElement('b'), person = document.createElement('small');
+    node.className = 'seat' + (!people[i] ? ' vacant' : people[i] === 'D' ? ' focus' : '');
+    number.textContent = people[i] ? String(i+1).padStart(3,'0') : '—';
+    person.textContent = people[i] ? '{{顾客 |Guest }}' + people[i] : '{{空位|Open}}';
+    node.append(number,person);
+    $('grid').append(node);
+  }
+  $('seats').textContent = people.length + ' / 10';
+  $('note').textContent = ['{{10 席已满。C 持有 003，D 持有 004。试试撤销 003。|All ten cards are taken. C holds 003 and D holds 004. Revoke 003.}}','{{C 退出。D 变为 003，J 变为 009。7 人前移，剩 1 席。|C leaves. D gets 003 and J gets 009. Seven guests move up. One slot is open.}}','{{新顾客 K 获得 010。D 仍是 003，十个编号再次连续。|K receives 010. D keeps 003 and all ten slots are full again.}}'][stage];
+  $('revoke').disabled = stage !== 0;
+  $('issue').disabled = stage !== 1;
+}
+$('revoke').onclick = () => cards(1);
+$('issue').onclick = () => cards(2);
+const refunds = new Set();
+function refund(line) {
+  if (!line) {
+    refunds.clear();
+    $('history').replaceChildren();
+    $('message').textContent = '{{小票两份，共 ¥1,176。先退一份。|Two portions cost ¥1,176. Return one to start.}}';
+  } else {
+    const duplicate = refunds.has(line);
+    refunds.add(line);
+    const delta = duplicate ? 0 : 588;
+    const entry = document.createElement('li');
+    entry.textContent = line + ' · {{本次退回 |Refunded }}' + money(delta);
+    $('history').prepend(entry);
+    if ($('history').children.length > 3) $('history').lastChild.remove();
+    $('message').textContent = duplicate ? '{{这份已经退过。本次退回 ¥0。|Already refunded. This retry returns ¥0.}}' :
+      refunds.size === 1 ? '{{退回一份后，仍比升级线多 ¥584。|One portion left. Still ¥584 above the threshold.}}' : '{{两份均已退回，回到晚餐前的等级。|Both portions returned. The guest is back at the original tier.}}';
+  }
+  const returned = 588 * refunds.size;
+  const net = 9996 + 1176 - returned;
+  $('returned').textContent = money(returned);
+  $('net').textContent = money(net);
+  $('refundTier').textContent = tier(net);
+}
+$('a').onclick = () => refund('A');
+$('b').onclick = () => refund('B');
+$('again').onclick = () => refund();
+$('reset').onclick = () => { history.replaceState(null, '', location.href.split('#')[0]); location.reload(); };
+count(1);
+level(9996);
+cards(0);
+refund();
+choose('bill');
+followHash();
+</script>
+</body>
+</html>

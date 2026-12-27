@@ -10,7 +10,7 @@
   button:disabled{opacity:.4}output{display:block;padding:20px 0;font-weight:bold}
 </style>
 <article>
-  <small>YOURAN / 01</small>
+  <small>YOURAN / 01</small> · <a id="language" href="?lang=en" lang="en">English</a>
   <h1>米氏惠灵顿</h1>
   <p>酥皮、菌菇酱、牛里脊</p>
   <button id="less" aria-label="减少一份">−</button>
@@ -18,10 +18,22 @@
   <output id="bill" aria-live="polite"></output>
 </article>
 <script>
+  const en = new URLSearchParams(location.search).get('lang') === 'en';
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.title = 'Lesson 01 · One dish';
+    document.querySelector('h1').textContent = "Mi’s Wellington";
+    document.querySelector('p').textContent = "Puff pastry, mushrooms and beef tenderloin";
+    document.querySelector('#more').textContent = 'One more';
+    document.querySelector('#less').setAttribute('aria-label', 'One less');
+    document.querySelector('#language').textContent = '中文';
+    document.querySelector('#language').lang = 'zh-CN';
+    document.querySelector('#language').href = '?lang=zh';
+  }
   const price = 588;
   let count = 1;
   function render() {
-    document.querySelector('#bill').textContent = count + ' 份，合计 ¥' + count * price;
+    document.querySelector('#bill').textContent = count + (en ? ' × ¥' + price + ' = ¥' : ' 份，合计 ¥') + count * price;
     document.querySelector('#less').disabled = count <= 1;
   }
   document.querySelector('#more').onclick = () => { count++; render(); };

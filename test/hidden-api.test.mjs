@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from '../stored-value/src/app.js';
@@ -13,9 +14,11 @@ function pay(store, member) {
   return store.payDemoOrder(member.id, created.order.id);
 }
 
+const adminPassword = randomBytes(18).toString('base64url');
+const supremePassword = randomBytes(18).toString('base64url');
 let app;
 try {
-  app = createApp({ dbPath, port: 0, host: '127.0.0.1', adminPassword: 'admin-test-password', supremeUsername: 'demo_supreme', supremePassword: 'supreme-test-password', supremeDisplayName: '刘总', supremeMemberPhone: '13800000063', demoMode: true, allowMockPayment: true, integrated: false, bridgeSecret: '' });
+  app = createApp({ dbPath, port: 0, host: '127.0.0.1', adminPassword, supremeUsername: 'demo_supreme', supremePassword, supremeDisplayName: '刘总', supremeMemberPhone: '13800000063', demoMode: true, allowMockPayment: true, integrated: false, bridgeSecret: '' });
   await new Promise((resolve) => app.server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${app.server.address().port}`;
   const store = app.store;
@@ -37,12 +40,12 @@ try {
     try { json = await res.json(); } catch {}
     return { status: res.status, json };
   }
-  const supremeLogin = await api('POST', '/api/admin/login', { username: 'demo_supreme', password: 'supreme-test-password' });
+  const supremeLogin = await api('POST', '/api/admin/login', { username: 'demo_supreme', password: supremePassword });
   assert.equal(supremeLogin.status, 200);
   assert.equal(supremeLogin.json.data.currentAdmin.role, 'supreme');
   assert(supremeLogin.json.data.currentAdmin.permissions.includes('cards.delete_hidden'));
   const supremeToken = supremeLogin.json.data.token;
-  const normalLogin = await api('POST', '/api/admin/login', { username: 'admin', password: 'admin-test-password' });
+  const normalLogin = await api('POST', '/api/admin/login', { username: 'admin', password: adminPassword });
   assert.equal(normalLogin.status, 200);
   assert.equal(normalLogin.json.data.currentAdmin.role, 'superadmin');
   assert(!normalLogin.json.data.currentAdmin.permissions.includes('cards.delete_hidden'));

@@ -1,15 +1,17 @@
 {
   "name": "youran-table",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "A bilingual restaurant demo with ordering, reservations and a SQLite loyalty ledger",
   "scripts": {
     "start": "node start.mjs",
     "test": "node --test",
-    "test:ui": "node scripts/browser.mjs",
-    "check:docs": "node scripts/check-docs.mjs",
+    "test:ui": "node scripts/browser.mjs && node scripts/check-lab.mjs",
+    "check:docs": "node scripts/check-docs.mjs && node scripts/build-lab.mjs --check",
     "lesson:api": "node learn/02-api.mjs",
-    "lesson:pay": "node learn/03-checkout.mjs"
+    "lesson:pay": "node learn/03-checkout.mjs",
+    "lesson:refund": "node learn/08-refunds.mjs",
+    "build:lab": "node scripts/build-lab.mjs"
   },
   "engines": {
     "node": ">=22.13.0"
@@ -20,6 +22,7 @@
     "multer": "^2.5.0"
   },
   "devDependencies": {
+    "marked": "15.0.12",
     "playwright": "1.66.1"
   }
 }

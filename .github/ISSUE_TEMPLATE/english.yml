@@ -1,0 +1,23 @@
+name: Get help with a lesson
+description: Tell us which step you’re on. Use fictional details only.
+title: "[Lesson] "
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson and step
+      placeholder: "04 · Matching an order after payment"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Operating system, browser and Node.js version
+      placeholder: "Windows 11 / Edge / Node 24"
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, what did you expect and what happened?
+      description: Remove credentials, headers, phone numbers, personal paths and session data. Never upload the data folder.
+    validations:
+      required: true

@@ -1,8 +1,8 @@
 # 07　把能运行的练习发布给别人
 
-[← 十张限量卡](06-ledger.md) · [课程首页](../README.md) · [AI 提问清单 →](prompts.md)
+[← 十张限量卡](06-ledger.md) · [课程首页](../README.md) · [AI 提问清单 →](prompts.md) · [English](en/07-release.md)
 
-这节课交付两个东西。第一个是读者下载后能运行的源码。第二个是无需后台、可以放到 GitHub Pages 的互动课。**公开页面只包含浏览器实验。** 点餐、管理与模拟储值在读者自己的电脑上运行。
+这节课交付两个东西。第一个是读者下载解压后能运行的源码。第二个是无需后台、可以放到 GitHub Pages 的互动课。**网页展示课程和浏览器实验。** 点餐、管理与模拟储值在读者自己的电脑上运行。
 
 ## 1　从一次干净安装开始
 
@@ -53,11 +53,11 @@ git push -u origin main
 
 ## 3　上线互动课堂
 
-先看[这门课上线后的样子](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/)。完整版自带 [docs/index.html](../docs/index.html)。它把演示需要的两张图片嵌在文件里，不依赖 Node 或 API。发布自己的版本前，把其中的「完整教程」与 README 中指向原项目的课堂和下载链接换成自己的地址。
+先看[这门课上线后的样子](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/)。完整版自带 [docs/index.html](../docs/index.html)。它把演示需要的两张图片嵌在文件里，不依赖 Node 或 API。发布自己的版本前，在 `scripts/build-lab.mjs` 和 README 中换好仓库与站点地址。修改课程后运行 `npm run build:lab`，一次更新 `docs/index.html` 和 `docs/en/index.html`。
 
 在你有管理权限的 GitHub 仓库中，打开 **Settings → Pages**，选 **Deploy from a branch**，来源设为 **main** 和 **/docs**，保存。等部署完成，打开 GitHub 给出的地址。配置细节见 [GitHub Pages 发布来源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
-用手机打开链接，按「创建订单 → 模拟支付 → 再次确认」检查第二次增量是 ¥0。再选「十张限量卡」，撤销 003、补发一席。刷新后恢复初始状态。不要把本机 `127.0.0.1` 地址当作公开链接。
+用手机打开链接，按「创建订单 → 模拟支付 → 再次确认」检查第二次增量是 ¥0。再选「限量卡」，撤销 003、补发一席。试试「部分退款」和英文版的 Refunds。刷新后恢复初始状态。不要把本机 `127.0.0.1` 地址当作公开链接。
 
 ## 4　如果目标是真实门店
 
@@ -67,4 +67,4 @@ git push -u origin main
 
 **一次发布的验收题**　别人只拿到你上传的文件，能否不用你的手机号、服务器、私密配置，独立跑通一笔练习订单？
 
-[回到课程首页](../README.md) · [AI 提问清单 →](prompts.md)
+[下一课，一份菜退两次 →](08-refunds.md) · [AI 提问清单](prompts.md)

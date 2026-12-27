@@ -28,9 +28,11 @@ try {
   const [a] = JSON.parse(before);
   const [b] = JSON.parse(afterLogin);
   const changes = Object.keys(b).filter(key => JSON.stringify(a[key]) !== JSON.stringify(b[key])).sort();
-  console.log('读取会员配置后，会员文件是否相同？', before === afterRead ? '是' : '否');
-  console.log('再次登录之后，会员文件是否相同？', afterRead === afterLogin ? '是' : '否');
-  console.log('发生变化的字段 ', changes.join(', '));
+  const en = process.argv.includes('--en');
+  const same = flag => en ? (flag ? 'Yes' : 'No') : (flag ? '是' : '否');
+  console.log(en ? 'Member file identical after reading configuration?' : '读取会员配置后，会员文件是否相同？', same(before === afterRead));
+  console.log(en ? 'Member file identical after signing in again?' : '再次登录之后，会员文件是否相同？', same(afterRead === afterLogin));
+  console.log(en ? 'Changed fields ' : '发生变化的字段 ', changes.join(', '));
   assert.ok(before === afterRead && afterRead !== afterLogin && changes.includes('sessionHashes'));
 } finally {
   await demo.close();

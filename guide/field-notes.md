@@ -1,6 +1,6 @@
 # 那次发布，只多测了一次登录
 
-[回到课表](../README.md) · [运行下方实验](../scripts/login-effect.mjs)
+[回到课表](../README.md) · [运行下方实验](../scripts/login-effect.mjs) · [English](en/field-notes.md)
 
 原项目有一次很小的改动，目标是把「无限会员」的礼遇精简到两项。发布脚本负责备份、更新、重启，还会检查业务数据有没有被改动。看起来，删几行页面文案怎么也不会影响会员资料。
 

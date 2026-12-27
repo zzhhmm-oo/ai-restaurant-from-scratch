@@ -1,10 +1,10 @@
 # 06　十张限量卡，删掉第 3 张会怎样
 
-[← 会员等级](05-members.md) · [课程首页](../README.md) · [下一课，验证与发布 →](07-release.md)
+[← 会员等级](05-members.md) · [课程首页](../README.md) · [下一课，验证与发布 →](07-release.md) · [English](en/06-ledger.md)
 
 十位顾客 A 到 J 先后领到编号 001 到 010 的藏境卡。C 退出。第十一位符合条件的顾客 K 来了。**如果卡号代表当前持卡顺序，K 应该拿到几号？**
 
-试试 [互动课堂](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/raw/refs/heads/main/docs/index.html) 的第三个实验，或者运行下面这条命令。
+试试 [互动课堂](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/#cards) 中的「限量卡」实验，或者运行下面这条命令。
 
 ```sh
 node --test test/ten-seats.test.mjs

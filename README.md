@@ -1,12 +1,14 @@
 # 从零到上线：用 AI 搭建一个餐厅会员平台｜新手搭建与使用全记录
 
-**[在线试一单](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/)** · [从第 0 课开始](guide/00-start.md) · [完整源码 ZIP](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/archive/refs/heads/main.zip) · [AI 提问清单](guide/prompts.md) · [English](README.en.md)
+**[English guide](README.en.md) · [Try it in English](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/en/)**
+
+**[在线试一单](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/)** · [从第 0 课开始](guide/00-start.md) · [完整源码 ZIP](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/archive/refs/heads/main.zip) · [AI 提问清单](guide/prompts.md)
 
 餐厅里有一道米氏惠灵顿，卖 588 元。小悠已经消费了 9,996 元，离升级还差 4 元。他又点了一份，付款时手快按了两次。**后台该有几张单？会员账上该记多少钱？**
 
 ![悠然餐桌，双语菜单与手机会员卡实机演示](docs/images/cover.webp)
 
-我把自己用 AI 做的「悠然餐厅」整理成了八节课。你可以从一个只有两个按钮的 HTML 文件写起，也可以直接跑完整项目，在顾客和店员两个窗口里对账。
+我把自己用 AI 做的「悠然餐厅」整理成了九节课。你可以从一个只有两个按钮的 HTML 文件写起，也可以直接跑完整项目，在顾客和店员两个窗口里对账。
 
 打开[互动课堂](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/)，在「重复支付」里创建一张订单，连续确认两次。盯住第二次的入账金额，再展开下面的答案。想留着上课用，可以[下载离线版](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/raw/refs/heads/main/docs/index.html)，双击就能打开。
 
@@ -16,6 +18,8 @@
 同一张订单，记一次 ¥588，累计 ¥10,584，升级为知味会员。如果是重新下单两次、分别支付，就会变成两张单。[第三课](guide/03-checkout.md) 可以亲手做出这两种结果。
 
 </details>
+
+**新课 · [退掉一份惠灵顿，刚升的会员等级还算吗？](guide/08-refunds.md)**　同一张小票，先按两次「退 A」，再按「退 B」。[试试退款](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/#refund)。
 
 ## 跟着一笔订单逛完餐厅
 
@@ -41,7 +45,7 @@ npm start
 > [!IMPORTANT]
 > 这是脱敏教学版。请只用虚构资料。会员手机号登录、支付和储值均为本地演示。第 07 课上线的是静态互动课堂，管理后台请保留在本机。
 
-## 八节实战课
+## 九节实战课
 
 | 章节 | 这一课要回答的问题 | 配套文件 |
 | --- | --- | --- |
@@ -53,6 +57,7 @@ npm start
 | [05　会员等级](guide/05-members.md) | 已消费 ¥9,996，再付 ¥588 会发生什么？ | [订单与会员测试](test/restaurant.test.mjs) |
 | [06　储值账本](guide/06-ledger.md) | 限量卡发满十张，撤销 003 后谁拿到 010？ | [十席实验](test/ten-seats.test.mjs) |
 | [07　验证与上线](guide/07-release.md) | 怎么让别人不依赖你的电脑也能复现？ | [静态课堂](docs/index.html) |
+| [08　部分退款](guide/08-refunds.md) | 一张小票上两份菜，退掉一份会降级吗？ | [重试退款](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/#refund) · [SQLite 实验](learn/08-refunds.mjs) |
 
 ## 开发手记
 
@@ -75,7 +80,7 @@ npx playwright install chromium
 npm run test:ui
 ```
 
-第一次用 AI 写代码，可以把 [这八条任务](guide/prompts.md) 放在手边。每次只挑一条，做完就拿预期结果对照。
+第一次用 AI 写代码，可以把 [这九条任务](guide/prompts.md) 放在手边。每次只挑一条，做完就拿预期结果对照。
 
 如果哪一步卡住了，欢迎在 Issues 留下章节、运行环境和去掉个人信息的报错。想日后回来做练习，可以点右上角 **Star** 收藏这份课表。
 

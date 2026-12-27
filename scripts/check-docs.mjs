@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import assert from 'node:assert/strict';
 
-const directories = ['.', 'guide', 'learn'];
+const directories = ['.', 'guide', 'guide/en', 'learn'];
 let checks = 0;
 for (const dir of directories) {
   for (const entry of readdirSync(dir).filter(name => name.endsWith('.md'))) {

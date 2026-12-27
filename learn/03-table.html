@@ -10,18 +10,31 @@ button{background:#123c30;color:white;cursor:pointer;margin:6px 0}button:disable
 output{display:block;background:white;padding:18px;border-radius:14px;margin:12px 0}
 li{margin:8px 0}#log{padding-left:24px;font-size:15px}
 </style>
-<small>YOURAN / 03</small>
+<small>YOURAN / 03</small> · <a id="language" href="?lang=en" lang="en">English</a>
 <h1 id="dish">读取菜单中…</h1>
-<label>份数 <input id="count" type="number" min="1" max="99" value="1"></label>
+<label><span id="quantity">份数</span> <input id="count" type="number" min="1" max="99" value="1"></label>
 <button id="create" disabled>创建订单</button>
 <button id="pay" disabled>模拟支付</button>
 <output id="bill">先下单，再连续点两次支付。</output>
 <ol id="log"></ol>
 <script type="module">
   const $ = id => document.getElementById(id);
+  const en = new URLSearchParams(location.search).get('lang') === 'en';
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.title = 'Lesson 03 · Pay one order twice';
+    $('language').textContent = '中文';
+    $('language').href = '?lang=zh';
+    $('language').lang = 'zh-CN';
+    $('dish').textContent = 'Loading the menu…';
+    $('quantity').textContent = 'Portions';
+    $('create').textContent = 'Create order';
+    $('pay').textContent = 'Pay';
+    $('bill').textContent = 'Create one order, then pay twice.';
+  }
   let order;
   async function request(path, body) {
-    const response = await fetch(path, body && {
+    const response = await fetch(path + (en ? '?lang=en' : ''), body && {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
     });
     const data = await response.json();
@@ -41,8 +54,8 @@ li{margin:8px 0}#log{padding-left:24px;font-size:15px}
     $('pay').disabled = true;
     try {
       order = await request('/api/orders', { id: dish.id, count: $('count').valueAsNumber });
-      $('bill').textContent = '等待模拟支付 ¥' + order.total;
-      log('新订单 ' + order.id.slice(0,8) + ' · ¥' + order.total);
+      $('bill').textContent = (en ? 'Awaiting payment · ¥' : '等待模拟支付 ¥') + order.total;
+      log((en ? 'Order ' : '新订单 ') + order.id.slice(0,8) + ' · ¥' + order.total);
       $('pay').disabled = false;
     } catch (e) { $('bill').textContent = e.message; }
     finally { $('create').disabled = false; }
@@ -51,8 +64,8 @@ li{margin:8px 0}#log{padding-left:24px;font-size:15px}
     $('create').disabled = $('pay').disabled = true;
     try {
       const result = await request('/api/orders/' + order.id + '/pay', {});
-      log(order.id.slice(0,8) + (result.first ? ' · 首次付款' : ' · 已处理，本次增量 ¥0'));
-      $('bill').textContent = '累计 ¥' + result.spend + ' · ' + result.tier + '会员';
+      log(order.id.slice(0,8) + (en ? (result.first ? ' · Paid' : ' · Already paid. Added ¥0') : (result.first ? ' · 首次付款' : ' · 已处理，本次增量 ¥0')));
+      $('bill').textContent = (en ? 'Dining spend ¥' : '累计 ¥') + result.spend + ' · ' + result.tier + (en ? '' : '会员');
     } catch (e) { $('bill').textContent = e.message; }
     finally { $('create').disabled = $('pay').disabled = false; }
   };

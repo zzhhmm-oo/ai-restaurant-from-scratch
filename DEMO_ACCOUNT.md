@@ -1,6 +1,6 @@
 # 演示账号与入口
 
-[回到课表](README.md) · [首次启动](guide/00-start.md)
+[回到课表](README.md) · [English](guide/en/accounts.md) · [首次启动](guide/00-start.md)
 
 在仓库根目录运行 `npm ci` 和 `npm start`。如果你改过端口，请以终端地址为准。
 
