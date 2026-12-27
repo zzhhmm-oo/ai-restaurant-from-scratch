@@ -1,6 +1,6 @@
 # 从零到上线：用 AI 搭建一个餐厅会员平台｜新手搭建与使用全记录
 
-[从第 0 课开始](guide/00-start.md) · [下载单文件互动课堂](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/raw/refs/heads/main/docs/index.html) · [完整源码 ZIP](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/archive/refs/heads/main.zip) · [AI 提问清单](guide/prompts.md) · [English](README.en.md)
+**[在线试一单](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/)** · [从第 0 课开始](guide/00-start.md) · [完整源码 ZIP](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/archive/refs/heads/main.zip) · [AI 提问清单](guide/prompts.md) · [English](README.en.md)
 
 餐厅里有一道米氏惠灵顿，卖 588 元。小悠已经消费了 9,996 元，离升级还差 4 元。他又点了一份，付款时手快按了两次。**后台该有几张单？会员账上该记多少钱？**
 
@@ -8,7 +8,7 @@
 
 我把自己用 AI 做的「悠然餐厅」整理成了八节课。你可以从一个只有两个按钮的 HTML 文件写起，也可以直接跑完整项目，在顾客和店员两个窗口里对账。
 
-**没装开发工具也能试。** 下载上面的互动课堂，双击打开，先点「重复支付」，再点「会员升级」。两个实验各算各的，操作错了刷新即可。
+打开[互动课堂](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/)，在「重复支付」里创建一张订单，连续确认两次。盯住第二次的入账金额，再展开下面的答案。想留着上课用，可以[下载离线版](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/raw/refs/heads/main/docs/index.html)，双击就能打开。
 
 <details>
 <summary>先猜答案，再看后台应该记多少</summary>

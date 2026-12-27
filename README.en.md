@@ -1,8 +1,10 @@
 # Youran Table · Build a restaurant membership platform with AI
 
-[中文完整课程](README.md) · [Download the offline lab](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/raw/refs/heads/main/docs/index.html) · [Download source](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/archive/refs/heads/main.zip)
+[Try the interactive lab (中文)](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/) · [中文完整课程](README.md) · [Download the offline lab](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/raw/refs/heads/main/docs/index.html) · [Download source](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/archive/refs/heads/main.zip)
 
 A guest confirms the same ¥588 order twice. How much should their membership total increase? Follow the order from a plain HTML menu to a working merchant dashboard, then test the answer.
+
+In the first lab, select **重复支付** (duplicate payment), click **创建订单** (create order), then confirm payment twice. Check the amount credited on the second click. Refresh to start over.
 
 ![Youran Table, desktop menu and mobile membership card](docs/images/cover.webp)
 

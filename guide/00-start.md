@@ -6,11 +6,11 @@
 
 ## A　我想先点点看
 
-[下载互动课堂](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/raw/refs/heads/main/docs/index.html)，保存为 HTML 后双击打开。也可以在解压后的项目中找到 `docs/index.html`。如果看到满屏代码，说明打开的是 GitHub 的文件预览，点右上角的下载按钮再用浏览器打开。
+用手机或电脑[打开互动课堂](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/)，直接开始。想断网练习，可以[下载离线版](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/raw/refs/heads/main/docs/index.html)，保存为 HTML 后双击打开。解压后的项目里也有同一份文件 `docs/index.html`。
 
 选择「重复支付」，点击「创建订单」，然后连续确认两次。第二次会显示「本次增加 ¥0」。切换到「会员升级」，点击「+ ¥588」，再切换两次无限会员。最后到「十张限量卡」，观察顾客 D 的编号。
 
-这是独立的浏览器模拟器。三个实验各自保存状态，刷新清空，没有联网、登录或真实支付。想从另一个窗口看到订单，继续下面的完整版。
+页面加载后，三个实验都在浏览器里运行，各自保存状态，刷新清空。练习不需要登录，也不会发起真实支付。想从另一个窗口看到订单，继续下面的完整版。
 
 ## B　我想把前后端都跑起来
 

@@ -53,7 +53,7 @@ git push -u origin main
 
 ## 3　上线互动课堂
 
-完整版自带 [docs/index.html](../docs/index.html)。它把演示需要的两张图片嵌在文件里，不依赖 Node 或 API。发布自己的版本前，把其中的「完整教程」与 README 中指向原项目的下载链接换成自己的地址。
+先看[这门课上线后的样子](https://zzhhmm-oo.github.io/ai-restaurant-from-scratch/)。完整版自带 [docs/index.html](../docs/index.html)。它把演示需要的两张图片嵌在文件里，不依赖 Node 或 API。发布自己的版本前，把其中的「完整教程」与 README 中指向原项目的课堂和下载链接换成自己的地址。
 
 在你有管理权限的 GitHub 仓库中，打开 **Settings → Pages**，选 **Deploy from a branch**，来源设为 **main** 和 **/docs**，保存。等部署完成，打开 GitHub 给出的地址。配置细节见 [GitHub Pages 发布来源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
