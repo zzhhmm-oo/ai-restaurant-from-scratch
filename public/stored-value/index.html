@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="悠然 YOURAN 储值礼遇——五重常设储值卡等，线上模拟支付或到店人工支付，储值金全额入账。">
+  <meta name="theme-color" content="#071c16">
+  <title>悠然 YOURAN · 储值礼遇</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/cards.css?v=20261226-v6-cloud">
+<link rel="stylesheet" href="./css/landing.css?v=20261226-v6-benefits">
+  <link rel="stylesheet" href="./css/member.css">
+  <link rel="stylesheet" href="./css/checkout.css">
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#mainContent">跳至主要内容</a>
+
+  <!-- =====================================================================
+       顶部导航
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" id="brandHome" href="#home" aria-label="悠然 YOURAN · 储值礼遇首页">
+        <img class="brand__badge" src="./assets/youran-badge-sm.png" width="48" height="48" alt="">
+        <span class="brand__copy">
+          <span class="brand__name">悠然</span>
+          <span class="brand__tagline">融合百味 · 悠然自得</span>
+        </span>
+        <span class="brand__divider" aria-hidden="true"></span>
+        <span class="brand__service">储值礼遇</span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="页面导航">
+        <a href="#tiers" data-nav="tiers">储值卡册</a>
+        <a href="#innerCircle" data-nav="innerCircle" id="navHiddenTier" hidden>藏境计划</a>
+        <a href="#how" data-nav="how">启封流程</a>
+        <a href="#faq" data-nav="faq">常见问题</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="sv-parent-link" id="svParentLink" href="/" hidden><span aria-hidden="true">←</span> 悠然餐厅首页</a>
+        <span class="env-pill" id="envPill" hidden>体验模式</span>
+        <button class="member-entry" id="memberEntry" type="button" aria-haspopup="dialog">
+          <svg class="member-entry__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c.8-3.6 3.6-5.5 7.2-5.5s6.4 1.9 7.2 5.5"/></svg>
+          <span class="member-entry__avatar" id="memberEntryAvatar" aria-hidden="true">悠</span>
+          <span id="memberEntryLabel">会员登录</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mainContent">
+    <!-- ===================================================================
+         首页视图
+         =================================================================== -->
+    <div id="homeView">
+      <!-- Hero -->
+      <section class="hero" id="home">
+        <div class="hero__texture" aria-hidden="true"></div>
+        <div class="hero__watermark" aria-hidden="true">储</div>
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow hero__eyebrow">YOURAN PRIVATE RESERVE · 储值礼遇</p>
+            <h1 class="hero__title">
+              <span class="hero__title-line">把一席悠然，</span>
+              <em>存进一张卡里</em>
+            </h1>
+            <p class="hero__lead">五重常设卡等，从一抹青岚到玄夜流金，记录您与悠然的每一次相逢。储值金全额入账，累计达到档位，专属卡面即为您焕新。</p>
+            <div class="hero__actions">
+              <button class="btn btn-gold hero__primary" id="heroPrimary" type="button">
+                <span id="heroPrimaryLabel">登录，启封我的储值卡</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+              <a class="btn btn-ghost-light" id="heroExplore" href="#tiers">浏览卡册与档位</a>
+            </div>
+            <div class="hero__quota" id="heroQuota" aria-live="polite" hidden>
+              <span class="hero__quota-dot" aria-hidden="true"></span>
+              <span>藏境卡首批十席 · 已授予 <strong data-hidden-issued>0</strong> / 10 · <span data-hidden-remaining-text>尚余 <strong data-hidden-remaining>10</strong> 席</span></span>
+            </div>
+            <dl class="hero__facts">
+              <div>
+                <dt>¥5,000</dt>
+                <dd>首档启封 · 全额入账</dd>
+              </div>
+              <div>
+                <dt>5 重卡等</dt>
+                <dd>青岚 · 知味 · 金宴 · 玄玉 · 至臻</dd>
+              </div>
+              <div>
+                <dt>2 种支付</dt>
+                <dd>线上模拟支付 · 到店人工支付</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero__stage" id="heroStage">
+            <div class="hero__aura" aria-hidden="true"></div>
+            <div class="hero__orbit hero__orbit--one" aria-hidden="true"></div>
+            <div class="hero__orbit hero__orbit--two" aria-hidden="true"></div>
+            <div class="hero__orbit hero__orbit--three" aria-hidden="true"></div>
+            <button class="hero__deck-arrow hero__deck-arrow--prev" id="heroPrev" type="button" aria-label="上一张卡面">‹</button>
+            <button class="hero__deck-arrow hero__deck-arrow--next" id="heroNext" type="button" aria-label="下一张卡面">›</button>
+            <div class="hero__deck" id="heroDeck" aria-label="储值卡面预览" tabindex="0"></div>
+            <div class="hero__deck-footer">
+              <div class="hero__swipe-hint" aria-hidden="true"><span>←</span> 按住卡片左右滑动 · SWIPE THE COLLECTION <span>→</span></div>
+              <div class="hero__dots" id="heroDots" role="tablist" aria-label="切换卡面预览"></div>
+              <p class="hero__caption" id="heroCaption" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <div class="hero__scroll-hint" aria-hidden="true"><span>SCROLL TO DISCOVER</span><i></i></div>
+      </section>
+
+      <!-- 卡册 -->
+      <section class="collection section" id="tiers">
+        <div class="container">
+          <header class="section-heading reveal">
+            <div class="section-heading__main">
+              <p class="eyebrow eyebrow--dark">THE COLLECTION · 储值卡册</p>
+              <h2 class="section-title">五重常设卡等，<em>一席一境</em></h2>
+            </div>
+            <p class="section-heading__lead">从青岚到至臻，五张高定卡面随累计成功储值逐级焕新。储值金全额入账，无手续费；每一张卡，都是一段值得被记住的悠然时光。</p>
+          </header>
+
+          <div class="tier-grid" id="tierGrid">
+            <noscript><p class="noscript-note">请启用 JavaScript 以查看储值卡等并完成储值。</p></noscript>
+          </div>
+
+          <div class="collection__foot reveal">
+            <p><span class="collection__foot-mark" aria-hidden="true">✦</span>卡等按累计成功储值金额计算，消费余额不会降级。储值金全额入账，不收取开卡手续费。</p>
+            <button class="text-link" id="rulesJumpBtn" type="button">查看卡等规则 <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 储值卡福利政策：与会员卡等级同享 -->
+      <section class="benefit-policy section" id="benefitPolicy">
+        <div class="container">
+          <header class="section-heading reveal">
+            <div class="section-heading__main">
+              <p class="eyebrow eyebrow--dark">CARD PRIVILEGES · 储值卡福利</p>
+              <h2 class="section-title">一张储值卡，<em>同享会员卡礼遇</em></h2>
+            </div>
+            <p class="section-heading__lead">储值卡按累计成功储值分等，同时对应悠然会员卡等级礼遇：储值越多，礼遇越高。储值卡等级与会员卡消费等级独立计算，同一项礼遇不重复叠加。</p>
+          </header>
+
+          <div class="benefit-policy-grid" id="benefitPolicyGrid"></div>
+
+          <div class="benefit-policy-rules">
+            <p><span aria-hidden="true">✦</span><strong>对应关系</strong>：青岚卡按「知味会员」礼遇起享；知味卡、金宴卡、玄玉卡、至臻典藏卡分别对应「知味会员」「金宴会员」「主厨挚友」「至臻典藏」同档礼遇。</p>
+            <p><span aria-hidden="true">✦</span><strong>使用规则</strong>：折扣礼遇按对应会员卡规则使用，不与其他折扣叠加；同一会员同时持有多档礼遇时，按就高原则享受，不重复发放。储值金全额入账，不额外赠送储值金。</p>
+            <p><span aria-hidden="true">✦</span><strong>礼遇范围</strong>：以上为对应会员卡等级的卡等礼遇；累计消费解锁的联系方式等其他会员礼遇，以悠然会员<a href="/benefits.html" target="_blank" rel="noopener">礼遇页</a>规则为准。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 隐藏等级：仅对累计成功储值满 ¥1,000,000 的会员解锁显示；默认完全隐藏 -->
+      <section class="inner-circle" id="innerCircle" hidden>
+        <div class="inner-circle__aurora" aria-hidden="true"></div>
+        <div class="inner-circle__stars" aria-hidden="true"></div>
+        <div class="container inner-circle__inner">
+          <div class="inner-circle__copy reveal">
+            <p class="eyebrow">THE HIDDEN TIER · 隐藏等级</p>
+            <h2 class="section-title section-title--light">前十个名字，<br><em>写进藏境。</em></h2>
+            <p class="inner-circle__lead">藏境卡不在常设卡册之中，也不以累计储值自动升级。只有<strong>首批十位成功储值 ¥1,000,000 的会员</strong>，才会获得属于自己的典藏编号——NO.001 至 NO.010。若最高权限后台删除某张藏境卡，该席位将释放，后续有效持卡人的编号自动顺位前移（如 NO.002 → NO.001）。</p>
+            <p class="inner-circle__note">第十一席，不在价目之上。十席授完后，¥1,000,000 档位仍可储值并全额入账，但不再授予藏境卡，只按累计储值对应常设卡等。已授予的藏境卡若被最高权限后台删除，释放出的席位可再次授予。</p>
+
+            <div class="quota" aria-label="藏境卡名额进度">
+              <div class="quota__head">
+                <span>首批十席 · 授予进度</span>
+                <strong><span data-hidden-issued>0</span><i> / 10</i></strong>
+              </div>
+              <ol class="quota__seals" id="quotaSeals" aria-label="十席编号"></ol>
+              <div class="quota__foot">
+                <span class="quota__status" id="quotaStatus">十席虚位以待</span>
+                <span>以实际到账先后为准</span>
+              </div>
+            </div>
+
+            <button class="btn btn-gold" id="hiddenCta" type="button">
+              <span id="hiddenCtaLabel">了解藏境档位</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="inner-circle__visual reveal">
+            <div class="inner-circle__halo" aria-hidden="true"></div>
+            <div class="inner-circle__ring inner-circle__ring--one" aria-hidden="true"></div>
+            <div class="inner-circle__ring inner-circle__ring--two" aria-hidden="true"></div>
+            <div class="hidden-showcase" id="hiddenShowcase"></div>
+            <p class="inner-circle__caption"><span aria-hidden="true">✦</span> 只有十位持卡人，能见到它真正的样子 <span aria-hidden="true">✦</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 流程 -->
+      <section class="journey section" id="how">
+        <div class="container">
+          <header class="section-heading section-heading--center reveal">
+            <div class="section-heading__main">
+              <p class="eyebrow eyebrow--dark eyebrow--center">HOW IT WORKS · 启封流程</p>
+              <h2 class="section-title">三步，启封一张<em>悠然储值卡</em></h2>
+              <p class="section-heading__lead section-heading__lead--center">从手机号到专属卡面，只需片刻。储值金额实时计入余额，累计达到档位即自动焕新卡等。</p>
+            </div>
+          </header>
+
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step__no">01</span>
+              <div class="step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="14.5" y="6" width="19" height="36" rx="4.7"/><path d="M20.5 11.5h7"/><circle cx="24" cy="35.6" r="1.15" fill="currentColor" stroke="none"/><path d="M11 17c-2 3.5-2 10.5 0 14M37 17c2 3.5 2 10.5 0 14"/></svg>
+              </div>
+              <h3>手机号登录</h3>
+              <p>输入手机号与验证码，即可进入会员中心。首次登录会自动为您创建会员账户与专属卡号。</p>
+              <span class="step__tag">无需密码 · 快捷安全</span>
+            </li>
+            <li class="step reveal">
+              <span class="step__no">02</span>
+              <div class="step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="13" width="36" height="24" rx="5"/><path d="M6 20h36"/><path d="M12 29h8"/><path d="M34 27.5c-1.3-1.8-3.8-.7-3.8 1.1 0 1.8 3.8 3.9 3.8 3.9s3.8-2.1 3.8-3.9c0-1.8-2.5-2.9-3.8-1.1z" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <h3>选择档位储值</h3>
+              <p>自 ¥5,000 起共五档常设储值。支付成功后金额全额计入可用余额；达到更高累计档位时，卡等与卡面自动焕新。</p>
+              <span class="step__tag">¥5,000 – ¥1,000,000</span>
+            </li>
+            <li class="step reveal">
+              <span class="step__no">03</span>
+              <div class="step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="24" rx="4.5"/><circle cx="24" cy="24" r="5.6"/><path d="M24 20.8c-.9-1.3-2.8-.5-2.8.8 0 1.3 2.8 2.9 2.8 2.9s2.8-1.6 2.8-2.9c0-1.3-1.9-2.1-2.8-.8z" fill="currentColor" stroke="none"/><path d="M12 24h1.5M34.5 24H36"/></svg>
+              </div>
+              <h3>启封专属卡面</h3>
+              <p>储值到账，卡等自动焕新。回到会员中心即可见到您的储值卡、可用余额与每一次入账明细。</p>
+              <span class="step__tag">累计升级 · 永不降级</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq section" id="faq">
+        <div class="container faq__layout">
+          <header class="faq__intro reveal">
+            <p class="eyebrow eyebrow--dark">FREQUENTLY ASKED · 常见问题</p>
+            <h2 class="section-title">关于储值，<br><em>您想了解的。</em></h2>
+            <p class="faq__intro-copy">一笔储值，一张卡面，一份长久的从容。若还有疑问，欢迎到店垂询我们的服务人员。</p>
+            <div class="faq__stamp" aria-hidden="true"><span>悠然</span><small>YOURAN · EST. 2016</small></div>
+          </header>
+
+          <div class="faq__list reveal">
+            <details class="faq-item" open>
+              <summary><span class="faq-item__index">01</span><span class="faq-item__q">储值卡等级如何计算？</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>储值卡等级按您的<strong>累计成功储值金额</strong>计算：满 ¥5,000 启封青岚卡，满 ¥10,000 升级知味卡，满 ¥50,000 升级金宴卡，满 ¥100,000 升级玄玉卡，满 ¥500,000 升级至臻典藏卡。卡等只升不降，使用储值余额消费不会影响已获得的卡等。</p></div>
+            </details>
+            <details class="faq-item sv-hidden-faq" hidden>
+              <summary><span class="faq-item__index">02</span><span class="faq-item__q">隐藏的藏境卡如何才能获得？</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>藏境卡是全站唯一的隐藏等级，无法通过累计普通档位自动获得。仅有<strong>前 10 位成功支付 ¥1,000,000 档位的不同会员</strong>可以获授，按支付款项实际到账的先后顺序编号 NO.001 – NO.010。同一会员多次储值不会重复占用名额；待支付或已取消的订单不占名额。若最高权限后台删除某张藏境卡，该席位会释放，后续有效持卡人编号自动顺位前移，释放出的席位可再次授予。</p></div>
+            </details>
+            <details class="faq-item sv-hidden-faq" hidden>
+              <summary><span class="faq-item__index">03</span><span class="faq-item__q">十席授完后，再储值 ¥1,000,000 会怎样？</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>十席授完后，¥1,000,000 档位仍然可以继续储值：<strong>金额会全额计入您的可用余额</strong>，并按累计储值计算常设卡等（此时为最高的「至臻典藏卡」），但<strong>不再授予藏境卡</strong>，也不会获得藏境编号。收银台会在付款前明确提示当前名额状态。</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-item__index">04</span><span class="faq-item__q">储值金会全额到账吗？有哪些限制？</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>会。您选择的档位金额将<strong>全额计入可用余额</strong>，不收取开卡或储值手续费，也不额外赠送储值金。储值余额长期有效，可用于悠然门店消费抵扣，不可提现、不可转让，也不计付利息。</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-item__index">05</span><span class="faq-item__q">消费后余额减少，卡等会下降吗？</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>到店消费扣款只减少可用余额，<strong>不会</strong>降低已获得的卡等；之后的每一笔成功储值仍会继续累计升级。只有当储值订单发生退款或撤销入账、导致净累计成功储值低于原档位时，常设卡等才会按净额重新核定；已授予的限量典藏卡对应的首发订单受保护，不支持退款或撤销。</p></div>
+            </details>
+            <details class="faq-item" id="demoFaq" hidden>
+              <summary><span class="faq-item__index">06</span><span class="faq-item__q">线上模拟支付和到店人工支付有什么区别？</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__body"><p>您有两种储值方式：<strong>① 线上模拟支付</strong>——自行选择任意档位，在线确认后即时到账，卡等立即更新；这是模拟收银台，不产生真实扣款。<strong>② 到店人工支付</strong>——先提交储值订单，到店付款或对公转账，由工作人员在后台核对到账后确认入账；待确认期间不扣款、卡等不变。</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 结尾邀请 -->
+      <section class="closing">
+        <div class="container">
+          <div class="closing__inner reveal">
+            <div class="closing__ornament" aria-hidden="true"><span>✦</span></div>
+            <p class="eyebrow eyebrow--center">A SEAT AWAITS · 静候知味之人</p>
+            <h2 class="closing__title">下一席悠然，<em>已为您留存。</em></h2>
+            <p class="closing__copy">登录会员中心，选择属于您的储值档位。从第一张青岚卡开始，收藏与悠然的每一段时光。</p>
+            <button class="btn btn-gold" id="closingCta" type="button">
+              <span id="closingCtaLabel">登录，启封我的储值卡</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 页脚 -->
+      <footer class="site-footer">
+        <div class="container footer__grid">
+          <div class="footer__brand">
+            <a class="brand footer__brand-link" href="#home" aria-label="悠然 YOURAN">
+              <img class="brand__badge" src="./assets/youran-badge-sm.png" width="48" height="48" alt="">
+              <span class="brand__copy">
+                <span class="brand__name">悠然</span>
+                <span class="brand__tagline">融合百味 · 悠然自得</span>
+              </span>
+            </a>
+            <p>把百味写进菜单，把自在留在悠然。一席好菜，一张好卡，都在等您。</p>
+          </div>
+          <nav class="footer__col" aria-label="储值礼遇导航">
+            <h4>储值礼遇</h4>
+            <a href="#tiers">储值卡册</a>
+            <a href="#innerCircle" id="footerHiddenTier" hidden>藏境计划</a>
+            <a href="#how">启封流程</a>
+            <a href="#faq">常见问题</a>
+          </nav>
+          <div class="footer__col">
+            <h4>会员服务</h4>
+            <button type="button" data-footer-action="login">会员登录</button>
+            <button type="button" data-footer-action="member">我的储值卡</button>
+            <a href="./admin.html">商户后台</a>
+          </div>
+          <div class="footer__col footer__col--contact">
+            <h4>到店信息</h4>
+            <p>悠然 · 演示门店</p>
+            <p>周一至周日 11:30 – 22:00</p>
+            <p class="footer__muted">最后点餐 21:30</p>
+          </div>
+        </div>
+        <div class="container footer__bottom">
+          <span>© 2026 悠然 YOURAN · 储值礼遇</span>
+          <span id="footerEnvNote">体验环境 · 演示支付不产生真实扣款</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ===================================================================
+         会员中心视图
+         =================================================================== -->
+    <main class="member-view" id="memberView" hidden>
+      <section class="member-hero" aria-labelledby="memberGreeting">
+        <div class="member-hero__texture" aria-hidden="true"></div>
+        <div class="member-hero__watermark" aria-hidden="true">藏</div>
+        <div class="container member-hero__inner">
+          <nav class="member-breadcrumb" aria-label="面包屑">
+            <a href="#home" id="memberHomeLink">首页</a>
+            <span aria-hidden="true">/</span>
+            <span>会员中心</span>
+            <span aria-hidden="true">/</span>
+            <span class="is-current">我的储值卡</span>
+          </nav>
+
+          <div class="member-welcome">
+            <div>
+              <p class="eyebrow">YOURAN MEMBER RESERVE</p>
+              <h1 id="memberGreeting">下午好，<em id="memberGreetingName">悠然会员</em></h1>
+              <p class="member-welcome__sub" id="memberSubline">您的专属储值卡已静候于此。</p>
+            </div>
+            <button class="member-logout-btn" id="memberLogoutBtn" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v9A2.5 2.5 0 0 0 6.5 19H10"/><path d="M14.5 8.2 18.3 12l-3.8 3.8M18.3 12H9"/></svg>
+              <span>退出登录</span>
+            </button>
+          </div>
+
+          <div class="wallet-grid">
+            <div class="wallet-stage">
+              <div class="wallet-stage__aura" aria-hidden="true"></div>
+              <div class="wallet-stage__orbit wallet-stage__orbit--a" aria-hidden="true"></div>
+              <div class="wallet-stage__orbit wallet-stage__orbit--b" aria-hidden="true"></div>
+              <div class="wallet-card-mount" id="walletCardMount"></div>
+              <p class="wallet-stage__caption" id="walletCardCaption"></p>
+            </div>
+
+            <aside class="wallet-panel" aria-label="储值账户概览">
+              <p class="wallet-panel__eyebrow">AVAILABLE BALANCE <span>可用储值余额</span></p>
+              <div class="wallet-balance-row">
+                <div class="wallet-balance" aria-live="polite">
+                  <span class="wallet-balance__currency">¥</span><strong id="balanceInt">0</strong><span class="wallet-balance__dec" id="balanceDec">.00</span>
+                </div>
+                <button class="wallet-topup-chip" id="walletTopupBtn" type="button" title="选择档位，线上模拟支付或到店付款"><span aria-hidden="true">＋</span> 充值</button>
+              </div>
+              <div class="wallet-identity">
+                <span class="wallet-identity__tier"><i id="walletTierGlyph" aria-hidden="true">启</i><strong id="walletTierName">待启封</strong></span>
+                <button class="wallet-cardno" id="copyCardNoBtn" type="button" title="复制虚拟卡号" aria-label="复制虚拟卡号">
+                  <span id="walletCardNo">•••• •••• •••• ••••</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.3"/><path d="M15.5 8.5V6.8a2.3 2.3 0 0 0-2.3-2.3H6.8a2.3 2.3 0 0 0-2.3 2.3v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7"/></svg>
+                </button>
+              </div>
+
+              <div class="wallet-metrics">
+                <div>
+                  <span>累计成功储值</span>
+                  <strong id="cumulativeRecharge">¥0</strong>
+                </div>
+                <div>
+                  <span>当前卡等</span>
+                  <strong id="currentTierMetric">尚未启封</strong>
+                </div>
+              </div>
+
+              <div class="wallet-progress-block">
+                <div class="wallet-progress-head">
+                  <span id="progressTitle">启封第一张储值卡</span>
+                  <strong id="progressPercent">0%</strong>
+                </div>
+                <div class="wallet-progress" id="progressTrack" role="progressbar" aria-label="卡等升级进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="wallet-progress__bar" id="progressBar"></span></div>
+                <p class="wallet-progress-note" id="progressNote"></p>
+              </div>
+
+              <div class="wallet-privileges" id="walletPrivileges" hidden>
+                <p class="wallet-privileges__title">本卡会员礼遇<small id="walletPrivilegeTier"></small></p>
+                <ul id="walletPrivilegeList"></ul>
+              </div>
+
+              <div class="wallet-actions">
+                <button class="btn btn-gold" id="openRechargeBtn" type="button"><span>立即储值</span><span class="btn__arrow" aria-hidden="true">→</span></button>
+                <button class="btn btn-outline-light" id="scrollAlbumBtn" type="button">我的卡册</button>
+              </div>
+              <p class="wallet-panel__foot">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+                储值金全额入账 · 卡等按累计成功储值计算
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="member-content">
+        <div class="container">
+          <section class="album" id="albumSection" aria-labelledby="albumTitle">
+            <header class="member-section-head">
+              <div>
+                <p class="eyebrow eyebrow--dark">MY CARD COLLECTION</p>
+                <h2 id="albumTitle">我的卡册</h2>
+              </div>
+              <div class="album-head__tools">
+                <p class="member-section-head__note" id="albumCount"></p>
+                <div class="album-nav" aria-label="左右滑动卡册">
+                  <button type="button" id="albumPrev" aria-label="上一张卡">←</button>
+                  <span>左右滑动 · SWIPE</span>
+                  <button type="button" id="albumNext" aria-label="下一张卡">→</button>
+                </div>
+              </div>
+            </header>
+            <div class="card-album" id="cardAlbum" tabindex="0" aria-label="我的卡册，可左右滑动"></div>
+            <div class="hidden-invite-mount" id="hiddenInviteMount"></div>
+          </section>
+
+          <div class="member-lower-grid">
+            <section class="activity" aria-labelledby="activityTitle">
+              <header class="member-section-head member-section-head--compact">
+                <div>
+                  <p class="eyebrow eyebrow--dark">ACCOUNT ACTIVITY</p>
+                  <h2 id="activityTitle">近期记录</h2>
+                </div>
+                <button class="text-link" id="refreshActivityBtn" type="button">刷新记录</button>
+              </header>
+              <div class="activity-list" id="activityList" aria-live="polite">
+                <p class="activity-loading">正在读取账户记录…</p>
+              </div>
+            </section>
+
+            <aside class="member-aside">
+              <section class="grace-card" id="graceCard" aria-label="当前卡等介绍">
+                <p class="eyebrow">YOUR CARD STORY</p>
+                <div class="grace-card__glyph" id="graceGlyph" aria-hidden="true">启</div>
+                <p class="grace-card__label" id="graceLabel">AWAITING ACTIVATION</p>
+                <h3 id="graceTitle">悠然储值卡 · 待启封</h3>
+                <p class="grace-card__desc" id="graceDesc">从第一档储值开始，让专属卡面记录您的悠然时光。</p>
+                <div class="grace-card__rule" aria-hidden="true"></div>
+                <dl class="grace-facts">
+                  <div><dt>当前卡等</dt><dd id="graceTier">待启封</dd></div>
+                  <div><dt>累计成功储值</dt><dd id="graceCumulative">¥0</dd></div>
+                  <div><dt>下一张卡</dt><dd id="graceNext">青岚卡</dd></div>
+                </dl>
+              </section>
+              <p class="member-footnote">储值余额可用于悠然门店消费抵扣，不可提现、不可转让。卡等按累计成功储值计算，不因消费余额而下降。</p>
+            </aside>
+          </div>
+        </div>
+        <p class="member-copyright">© 2026 悠然 YOURAN · 储值礼遇</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       登录 / 注册
+       ===================================================================== -->
+  <div class="modal" id="loginModal" hidden>
+    <div class="modal__backdrop" data-close-modal="login"></div>
+    <section class="modal__panel login-panel" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-describedby="loginSub" tabindex="-1">
+      <button class="modal__close" id="loginCloseBtn" type="button" aria-label="关闭登录窗口">✕</button>
+      <div class="login-panel__hero">
+        <div class="login-panel__monogram" aria-hidden="true">悠</div>
+        <p class="eyebrow">MEMBER SIGN IN · 会员登录</p>
+        <h2 id="loginTitle">欢迎来到悠然</h2>
+        <p id="loginSub">使用手机号登录，首次登录将自动为您注册会员并生成专属虚拟卡号。</p>
+        <div class="login-panel__orbit" aria-hidden="true"></div>
+      </div>
+      <div class="login-panel__body">
+        <p class="login-context" id="loginContext" hidden></p>
+        <form class="login-form" id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginPhone">手机号</label>
+            <input id="loginPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="请输入 11 位手机号" required>
+          </div>
+          <div class="field">
+            <label for="loginCode">短信验证码</label>
+            <div class="code-row">
+              <input id="loginCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 位验证码" required>
+              <button class="code-btn" id="sendCodeBtn" type="button">获取验证码</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="loginName">怎么称呼您<span class="field__optional">选填 · 将印于卡面</span></label>
+            <input id="loginName" name="name" type="text" autocomplete="name" maxlength="30" placeholder="例如：林女士">
+          </div>
+          <p class="login-demo" id="loginDemo" hidden></p>
+          <p class="form-error" id="loginError" role="alert" hidden></p>
+          <button class="btn btn-gold btn-block login-submit" id="loginSubmitBtn" type="submit">登录并进入会员中心</button>
+        </form>
+        <p class="form-note">登录即表示您同意悠然储值卡使用规则。手机号仅用于识别会员、管理储值与保障账户安全。</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       储值收银台（内容由 app.js 按步骤渲染）
+       ===================================================================== -->
+  <div class="modal" id="checkoutModal" hidden>
+    <div class="modal__backdrop" data-close-modal="checkout"></div>
+    <section class="modal__panel checkout-panel modal__panel--wide" id="checkoutPanel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" tabindex="-1"></section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+<script type="module" src="./js/app.js?v=20261226-v6-infinite"></script>
+</body>
+</html>

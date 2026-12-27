@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-locale="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="主厨已接听。告诉主厨您的忌口与想吃的味道，为「主厨的小心情」定制今天的菜。">
+<meta name="theme-color" content="#081d17">
+<title>主厨来电 · 悠然定制</title>
+<link rel="icon" href="/assets/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=20261224-chef-call">
+<link rel="stylesheet" href="/chef-call.css?v=20261224-chef-call-form">
+</head>
+<body class="chef-call-page">
+<a class="skip-link" href="#chefMoodForm" data-i18n="chefCallForm.skip">跳到定制表单</a>
+
+<div class="chef-call-bg" aria-hidden="true">
+  <span class="chef-call-bg-glow chef-call-bg-glow-a"></span>
+  <span class="chef-call-bg-glow chef-call-bg-glow-b"></span>
+  <span class="chef-call-bg-ring chef-call-bg-ring-a"></span>
+  <span class="chef-call-bg-ring chef-call-bg-ring-b"></span>
+  <span class="chef-call-bg-ring chef-call-bg-ring-c"></span>
+</div>
+
+<header class="chef-call-top">
+  <a class="chef-call-brand" href="/" aria-label="悠然 · 返回首页">
+    <img src="/assets/brand/youran-badge-sm.png" width="48" height="48" alt="" aria-hidden="true">
+    <span class="chef-call-brand-copy">
+      <strong data-i18n="brand.name">悠然</strong>
+      <small data-i18n="brand.tagline">融合百味 · 悠然自得</small>
+    </span>
+  </a>
+  <div class="chef-call-top-actions">
+    <span class="chef-call-live-chip"><i aria-hidden="true"></i><span data-i18n="chefCallForm.connected">主厨已接听</span></span>
+    <button class="chef-call-lang" id="chefCallLang" type="button" aria-label="Switch language" data-i18n-aria-label="chefCallForm.switchLanguage">EN</button>
+    <a class="chef-call-home-link" href="/"><span aria-hidden="true">←</span><span data-i18n="chefCallForm.home">返回首页</span></a>
+  </div>
+</header>
+
+<main class="chef-call-main">
+  <section class="chef-call-side" aria-labelledby="chefCallHeroTitle">
+    <p class="chef-call-kicker"><span class="chef-call-kicker-line" aria-hidden="true"></span><span data-i18n="chefCallForm.eyebrow">CHEF'S LINE · 主厨专线</span></p>
+    <h1 class="chef-call-hero" id="chefCallHeroTitle" data-i18n="chefCallForm.connected">主厨已接听</h1>
+    <p class="chef-call-intro" data-i18n="chefCallForm.intro">您的「主厨的小心情」已支付成功。趁着这通来电，把忌口与想吃的味道告诉主厨，他会在电话那头，为您安排今天的菜。</p>
+
+    <div class="chef-call-orbit chef-call-page-orbit" aria-hidden="true">
+      <span class="chef-call-ring chef-call-ring-a"></span>
+      <span class="chef-call-ring chef-call-ring-b"></span>
+      <span class="chef-call-ring chef-call-ring-c"></span>
+      <span class="chef-call-icon">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none">
+          <path d="M6.6 3.8 9 6.2c.6.6.7 1.5.2 2.2L8 9.9c1 2 2.2 3.2 4.1 4.2l1.4-1.2c.7-.5 1.6-.4 2.2.2l2.4 2.4c.7.7.6 1.8-.2 2.4-1 .8-2.3 1.3-3.7 1.3C9 19.2 4.8 15 4.8 9.8c0-1.4.5-2.7 1.3-3.7.6-.8 1.7-.9 2.4-.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+
+    <div class="chef-call-order" id="chefCallOrderCard" aria-live="polite">
+      <div class="chef-call-order-head">
+        <span class="chef-call-order-eyebrow" data-i18n="chefCallForm.orderCardLabel">本次定制</span>
+        <span class="chef-call-paid-pill" data-i18n="chefCallForm.paidBadge">已支付</span>
+      </div>
+      <div class="chef-call-order-grid">
+        <div>
+          <span data-i18n="chefCallForm.orderNoLabel">订单编号</span>
+          <strong id="chefOrderNo">—</strong>
+        </div>
+        <div>
+          <span data-i18n="chefCallForm.guestLabel">贵宾</span>
+          <strong id="chefOrderGuest">—</strong>
+        </div>
+        <div>
+          <span data-i18n="chefCallForm.amountLabel">已支付</span>
+          <strong id="chefOrderAmount">—</strong>
+        </div>
+        <div>
+          <span data-i18n="chefCallForm.dishLabel">定制菜式</span>
+          <strong id="chefOrderDish">主厨的小心情</strong>
+        </div>
+      </div>
+      <p class="chef-call-order-note"><span class="chef-call-order-dot" aria-hidden="true"></span><span data-i18n="chefCallForm.orderNote">主厨专线已接通 · 请慢慢说，主厨在听</span></p>
+    </div>
+
+    <p class="chef-call-secure"><span aria-hidden="true">✦</span><span data-i18n="chefCallForm.secureNote">仅用于本次「主厨的小心情」定制，主厨与餐厅工作人员可见。</span></p>
+  </section>
+
+  <section class="chef-call-panel" aria-labelledby="chefFormTitle">
+    <div class="chef-call-loading" id="chefCallLoading">
+      <span class="chef-call-loading-ring" aria-hidden="true"></span>
+      <p data-i18n="chefCallForm.loading">正在接通主厨专线…</p>
+    </div>
+
+    <div class="chef-call-invalid" id="chefCallInvalid" hidden>
+      <span class="chef-call-invalid-icon" aria-hidden="true">☎</span>
+      <p class="chef-call-kicker dark" data-i18n="chefCallForm.invalidEyebrow">CALL NOT CONNECTED</p>
+      <h2 id="chefCallInvalidTitle" data-i18n="chefCallForm.invalidTitle">这通来电暂时无法接通</h2>
+      <p class="chef-call-invalid-message" id="chefCallInvalidMessage"></p>
+      <p class="chef-call-invalid-hint" data-i18n="chefCallForm.invalidHint">请返回首页重新进入；如果已经支付成功，也可以直接联系餐厅。</p>
+      <div class="chef-call-invalid-actions">
+        <a class="chef-submit" href="/" data-i18n="chefCallForm.invalidAction">回到首页</a>
+        <a class="chef-call-text-link" aria-disabled="true" data-i18n="chefCallForm.callRestaurant">致电餐厅</a>
+      </div>
+    </div>
+
+    <div class="chef-call-form-wrap" id="chefCallFormWrap" hidden>
+      <div class="chef-call-panel-head">
+        <p class="chef-call-kicker dark"><span data-i18n="chefCallForm.formEyebrow">YOUR CHEF'S WHIM</span></p>
+        <h2 id="chefFormTitle" data-i18n="chefCallForm.formTitle">把今天的想法告诉主厨</h2>
+        <p class="chef-call-panel-lead" data-i18n="chefCallForm.formLead">每一份「主厨的小心情」都是单独定制的。写下的每一个字，主厨都会看到。</p>
+        <p class="chef-call-existing" id="chefCallExisting" hidden></p>
+      </div>
+
+      <form class="chef-mood-form" id="chefMoodForm" novalidate>
+        <fieldset class="chef-fieldset">
+          <legend><span class="chef-step">01</span><span data-i18n="chefCallForm.avoidLegend">您忌口什么？</span></legend>
+          <p class="chef-field-hint" data-i18n="chefCallForm.avoidHint">可多选；如有过敏原，请在下方补充说明。</p>
+          <div class="chef-chips" id="avoidChips" role="group" aria-label="忌口与过敏"></div>
+          <label class="chef-input-label" for="avoidNote"><span data-i18n="chefCallForm.avoidNoteLabel">其他忌口或过敏原</span><em data-i18n="chefCallForm.optional">选填</em></label>
+          <textarea id="avoidNote" name="avoidNote" rows="2" maxlength="500" placeholder="例如：对花生严重过敏；不吃香菜和葱姜蒜…" data-i18n-placeholder="chefCallForm.avoidNotePlaceholder"></textarea>
+        </fieldset>
+
+        <fieldset class="chef-fieldset">
+          <legend><span class="chef-step">02</span><span data-i18n="chefCallForm.wishLegend">您想吃什么？</span></legend>
+          <p class="chef-field-hint" data-i18n="chefCallForm.wishHint">可多选；也可以在下方写下具体的食材、口味或做法。</p>
+          <div class="chef-chips" id="wishChips" role="group" aria-label="想吃什么"></div>
+          <label class="chef-input-label" for="wishNote"><span data-i18n="chefCallForm.wishNoteLabel">想吃的食材、口味或做法</span><em data-i18n="chefCallForm.optional">选填</em></label>
+          <textarea id="wishNote" name="wishNote" rows="3" maxlength="500" placeholder="例如：想吃牛肉和菌菇，喜欢清淡一点；也可以完全交给主厨发挥。" data-i18n-placeholder="chefCallForm.wishNotePlaceholder"></textarea>
+        </fieldset>
+
+        <div class="chef-contact-field">
+          <label class="chef-input-label" for="contactPhone"><span data-i18n="chefCallForm.contactLabel">方便主厨联系您的电话</span></label>
+          <input id="contactPhone" name="contactPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="请输入手机号" data-i18n-placeholder="chefCallForm.phonePlaceholder">
+          <p class="chef-field-hint" data-i18n="chefCallForm.contactHint">如有变化，请留下此刻能接通的号码。</p>
+        </div>
+
+        <p class="chef-form-error" id="chefFormError" role="alert" hidden></p>
+        <button class="chef-submit" id="chefSubmit" type="submit">
+          <span id="chefSubmitLabel" data-i18n="chefCallForm.submit">提交给主厨</span>
+          <span class="chef-submit-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="chef-foot-note" data-i18n="chefCallForm.footNote">提交后，主厨会在后台看到您的忌口与想法，并以此安排「主厨的小心情」。</p>
+      </form>
+    </div>
+
+    <div class="chef-call-success" id="chefCallSuccess" hidden>
+      <span class="chef-success-mark" aria-hidden="true">✓</span>
+      <p class="chef-call-kicker dark"><span data-i18n="chefCallForm.successEyebrow">MESSAGE RECEIVED</span></p>
+      <h2 id="chefSuccessTitle" tabindex="-1" data-i18n="chefCallForm.successTitle">主厨收到啦</h2>
+      <p class="chef-call-success-lead" data-i18n="chefCallForm.successLead">您的想法已经递到主厨手上。他会结合忌口与想吃的味道，为您安排今天的「主厨的小心情」。</p>
+      <div class="chef-success-summary" id="chefSuccessSummary"></div>
+      <div class="chef-call-success-actions">
+        <button class="chef-submit chef-submit-ghost" id="chefSuccessEdit" type="button" data-i18n="chefCallForm.edit">补充或修改</button>
+        <a class="chef-submit" href="/" data-i18n="chefCallForm.home">返回首页</a>
+      </div>
+      <p class="chef-foot-note" data-i18n="chefCallForm.successFootNote">主厨已收到这份定制单，您也可以随时回到这里补充或修改。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="chef-call-footer">
+  <span>YOURAN FUSION CUISINE · SHANGHAI</span>
+  <span data-i18n="chefCallForm.footerNote">主厨专线 · 为每一份小心情单独定制</span>
+</footer>
+
+<script src="/chef-call.js?v=20261224-chef-call-form" defer></script>
+</body>
+</html>

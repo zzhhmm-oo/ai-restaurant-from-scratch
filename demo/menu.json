@@ -1,0 +1,613 @@
+[
+  {
+    "id": "dish-002",
+    "category": "main",
+    "name_zh": "米氏惠灵顿",
+    "name_en": "Mi's Wellington",
+    "price": 588,
+    "desc_zh": "取澳洲上等的M9和牛的牛里脊，加上云南野生的牛肝菌和菌菇所制成的蘑菇酱，这几种顶级的食材融合在一起，把酥皮烤制金黄，一口下去嘴角留香。",
+    "desc_en": "Using top-quality Australian M9 Wagyu beef tenderloin, combined with Yunnan wild porcini mushrooms and a mushroom sauce made from assorted fungi, these premium ingredients come together. The puff pastry is baked golden, and each bite leaves a lingering flavor at the corners of your mouth.",
+    "tags": [
+      "signature"
+    ],
+    "image": "/assets/menu/wellington.webp",
+    "images": [
+      "/assets/menu/wellington.webp"
+    ]
+  },
+  {
+    "id": "dish-011",
+    "category": "drink",
+    "name_zh": "蓝莓薰衣草苏打",
+    "name_en": "Blueberry Lavender Soda",
+    "price": 12,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "蓝莓压出深紫，薰衣草糖浆化开一层淡雾，气泡把它们搅成从靛蓝到浅紫的渐层。这杯气泡饮看起来很安静，喝起来很轻盈。",
+    "desc_en": "The blueberries press out a deep purple, and the lavender syrup spreads into a thin mist, with the bubbles stirring them into a gradient from indigo to light purple. This fizzy drink looks calm and tastes light.",
+    "tags": [
+      "cold",
+      "drink"
+    ],
+    "images": [
+      "/assets/menu/blueberry.webp"
+    ],
+    "image": "/assets/menu/blueberry.webp"
+  },
+  {
+    "id": "dish-003",
+    "category": "appetizer",
+    "name_zh": "冷熏三文鱼",
+    "name_en": "Cold-smoked salmon",
+    "price": 68,
+    "price_max": 340,
+    "price_tiers": [
+      {
+        "id": "tier_dc67554d-5285-41f1-b107-a41c3fd7c1f2",
+        "label_zh": "小份",
+        "label_en": "small",
+        "price": 68
+      },
+      {
+        "id": "tier_bc2cb8f2-b6ca-4b2e-9c01-698f98f15c17",
+        "label_zh": "中份",
+        "label_en": "medium portion",
+        "price": 136
+      },
+      {
+        "id": "tier_0f8ce2f1-0996-47e4-b477-0c55a69d241e",
+        "label_zh": "大份",
+        "label_en": "Large portion",
+        "price": 340
+      }
+    ],
+    "desc_zh": "选自北纬67°以北，是世界上挪威三文鱼的主要产区，从捕捞到上桌经过不超过48小时，配芝麻菜、牛油果与柑橘油醋汁，清爽开胃。",
+    "desc_en": "Sourced from north of 67°N, it's the main production area for Norwegian salmon in the world. From catch to plate takes no more than 48 hours, served with arugula, avocado, and a citrus vinaigrette—refreshing and appetizing.",
+    "tags": [
+      "seafood",
+      "signture"
+    ],
+    "images": [
+      "/assets/menu/salmon.webp"
+    ],
+    "image": "/assets/menu/salmon.webp"
+  },
+  {
+    "id": "dish-021",
+    "category": "appetizer",
+    "name_zh": "鎏金蓝鳍",
+    "name_en": "Gilded Bluefin Tartare",
+    "price": 0,
+    "price_max": null,
+    "price_tiers": [],
+    "price_pending": true,
+    "desc_zh": "蓝鳍金枪鱼大腹手工切珠，佐卡露伽鱼子酱、渍蛋黄与青苹果啫喱，一片可食用金箔轻覆其上；果酸与海盐把深海的丰腴收得清亮。",
+    "desc_en": "Hand-cut bluefin tuna otoro tartare with Kaluga caviar, cured egg yolk and green-apple gel, finished with edible gold leaf; bright acidity and sea salt keep the deep-sea richness luminous.",
+    "tags": [
+      "new",
+      "signature",
+      "seafood"
+    ],
+    "images": [
+      "/assets/menu/bluefin.webp"
+    ],
+    "image": "/assets/menu/bluefin.webp"
+  },
+  {
+    "id": "dish-022",
+    "category": "main",
+    "name_zh": "松露霜降和牛",
+    "name_en": "Truffle-Crusted A5 Wagyu",
+    "price": 0,
+    "price_max": null,
+    "price_tiers": [],
+    "price_pending": true,
+    "desc_zh": "A5 和牛以炭火轻炙，锁住霜降脂香；黑松露与牛肝菌熬成丝绒酱汁，最后刨上新鲜黑松露片，浓郁却不掩肉的本味。",
+    "desc_en": "A5 Wagyu lightly char-grilled to seal its snowflake marbling, served with a velvet sauce of black truffle and porcini and finished with fresh black truffle shavings — rich, yet the beef remains the star.",
+    "tags": [
+      "new",
+      "signature",
+      "truffle",
+      "grilled"
+    ],
+    "images": [
+      "/assets/menu/wagyu.webp"
+    ],
+    "image": "/assets/menu/wagyu.webp"
+  },
+  {
+    "id": "dish-023",
+    "category": "main",
+    "name_zh": "藏红花蓝龙虾烩饭",
+    "name_en": "Saffron Blue Lobster Risotto",
+    "price": 0,
+    "price_max": null,
+    "price_tiers": [],
+    "price_pending": true,
+    "desc_zh": "布列塔尼蓝龙虾以藏红花金汤慢煨，融入北海道海胆与陈年帕玛森，米粒吸饱海味；鱼子酱与龙虾钳肉在舌尖轻绽。",
+    "desc_en": "Blue lobster from Brittany slow-simmered in saffron golden broth, folded into Carnaroli rice with Hokkaido uni and aged Parmigiano, finished with caviar and sweet lobster claw.",
+    "tags": [
+      "new",
+      "signature",
+      "seafood"
+    ],
+    "images": [
+      "/assets/menu/lobster.webp"
+    ],
+    "image": "/assets/menu/lobster.webp"
+  },
+  {
+    "id": "dish-024",
+    "category": "dessert",
+    "name_zh": "黑松露巧克力舒芙蕾",
+    "name_en": "Dark Truffle Chocolate Soufflé",
+    "price": 0,
+    "price_max": null,
+    "price_tiers": [],
+    "price_pending": true,
+    "desc_zh": "法芙娜 70% 黑巧克力化作云朵般轻盈的舒芙蕾，内里藏一汪黑松露蜜心；香草奶油与金箔轻点，趁热入口，苦甜与松露香缓缓散开。",
+    "desc_en": "Valrhona 70% dark chocolate whipped into a cloud-light soufflé with a warm black-truffle honey centre, finished with vanilla cream and gold leaf; best enjoyed the moment it leaves the oven.",
+    "tags": [
+      "new",
+      "sweet",
+      "truffle"
+    ],
+    "images": [
+      "/assets/menu/souffle.webp"
+    ],
+    "image": "/assets/menu/souffle.webp"
+  },
+  {
+    "id": "dish-025",
+    "category": "wine",
+    "name_zh": "金絮香槟 2013",
+    "name_en": "Cuvée d'Or Vintage 2013",
+    "price": 0,
+    "price_max": null,
+    "price_tiers": [],
+    "price_pending": true,
+    "desc_zh": "法国香槟区特级园黑皮诺与霞多丽混酿，白垩土赋予它清冽矿物感；细密气泡如金絮浮光，柑橘、烤榛子与奶油尾韵悠长。",
+    "desc_en": "A Grand Cru Champagne blend of Pinot Noir and Chardonnay, lifted by chalky minerality; fine bubbles shimmer like golden threads, with citrus, toasted hazelnut and a long creamy finish.",
+    "tags": [
+      "new",
+      "alcohol",
+      "signature"
+    ],
+    "images": [
+      "/assets/menu/champagne.webp"
+    ],
+    "image": "/assets/menu/champagne.webp"
+  },
+  {
+    "id": "dish-026",
+    "category": "wine",
+    "name_zh": "黑松露曼哈顿",
+    "name_en": "Black Truffle Manhattan",
+    "price": 0,
+    "price_max": null,
+    "price_tiers": [],
+    "price_pending": true,
+    "desc_zh": "十年陈波本与黑松露苦精慢搅，烟熏樱桃与橙皮油收尾；金箔浮于琥珀酒面，辛香与微苦层层绽放。",
+    "desc_en": "Ten-year bourbon stirred with black-truffle bitters, smoked cherry and orange oil; a veil of edible gold floats on amber, unfolding warm spice and a delicate bitter finish.",
+    "tags": [
+      "new",
+      "alcohol",
+      "truffle"
+    ],
+    "images": [
+      "/assets/menu/manhattan.webp"
+    ],
+    "image": "/assets/menu/manhattan.webp"
+  },
+  {
+    "id": "dish-027",
+    "category": "drink",
+    "name_zh": "雪梨老白茶",
+    "name_en": "Snow Pear & Aged White Tea",
+    "price": 0,
+    "price_max": null,
+    "price_tiers": [],
+    "price_pending": true,
+    "desc_zh": "十年陈福鼎老白茶以文火慢煮，融入赵县雪梨的清甜、新会陈皮的醇厚与桂花蜜的幽香；一盏温润，喉底留存绵长药香与果韵。",
+    "desc_en": "Ten-year Fuding white tea slow-simmered with Zhao County snow pear, aged tangerine peel and osmanthus honey; warm and soothing, with a lingering herbal aroma and sweet pear finish.",
+    "tags": [
+      "new",
+      "zeroProof",
+      "hot",
+      "seasonal"
+    ],
+    "images": [
+      "/assets/menu/pear-tea.webp"
+    ],
+    "image": "/assets/menu/pear-tea.webp"
+  },
+  {
+    "id": "dish-028",
+    "category": "drink",
+    "name_zh": "金桂佛手柑",
+    "name_en": "Osmanthus & Bergamot Fizz",
+    "price": 0,
+    "price_max": null,
+    "price_tiers": [],
+    "price_pending": true,
+    "desc_zh": "佛手柑冷萃与日本柚子交织，金桂蜜点入细密气泡；青柠皮一擦而过，清亮微苦，如晨露落在舌尖。",
+    "desc_en": "Bergamot cold brew and Japanese yuzu meet osmanthus honey in fine bubbles; a twist of lime zest adds a bright, gently bitter lift — crisp as morning dew.",
+    "tags": [
+      "new",
+      "zeroProof",
+      "cold",
+      "seasonal"
+    ],
+    "images": [
+      "/assets/menu/bergamot.webp"
+    ],
+    "image": "/assets/menu/bergamot.webp"
+  },
+  {
+    "id": "dish-001",
+    "category": "main",
+    "name_zh": "悠然佛跳墙",
+    "name_en": "Leisurely Buddha jumps over the wall",
+    "price": 6888,
+    "price_max": 16888,
+    "price_tiers": [
+      {
+        "id": "tier_92ae6476-a484-4ab7-b2ae-250a3965a068",
+        "label_zh": "小份",
+        "label_en": "small",
+        "price": 6888
+      },
+      {
+        "id": "tier_6f9bd6aa-fd49-471a-9c84-dbfc341b1158",
+        "label_zh": "大份",
+        "label_en": "max",
+        "price": 16888
+      }
+    ],
+    "desc_zh": "本店佛跳墙中汇集2头鲍鱼、10头海参、15头花胶、干贝、鱼唇、鸽蛋、云南野生红菇、M9级和牛蹄筋等食材，各料提前分别发制、煨制，再一同入坛慢炖，海味鲜醇、菌香温润，滋味相融。",
+    "desc_en": "In our store, there are 2 abalone, 10 sea cucumbers, 15 flower glue, dried shells, fish lips, pigeon eggs, Yunnan wild red mushrooms, M9 grade and beef hoof tendons and other ingredients. Each material is prepared and simmered separately in advance, and then slowly stewed in the altar. The sea taste is fresh and mellow, the mushroom fragrance is warm, and the taste is blended.",
+    "tags": [
+      "signature",
+      "seafood"
+    ],
+    "images": [
+      "/assets/menu/abalone.webp"
+    ],
+    "image": "/assets/menu/abalone.webp"
+  },
+  {
+    "id": "dish-004",
+    "category": "main",
+    "name_zh": "白切鸡",
+    "name_en": "White-cut chicken",
+    "price": 288,
+    "price_max": null,
+    "desc_zh": "来自清远的跑山鸡，每一只严选生长周期在180天上下，鸡肉鲜嫩美味，配上特殊的酱汁，是您不二的选择。",
+    "desc_en": "Free-range chickens from Qingyuan, each carefully selected with a growth cycle of about 180 days. The chicken meat is tender and delicious, and paired with a special sauce, it’s your perfect choice.",
+    "tags": [
+      "signature",
+      "seasonl"
+    ],
+    "images": [
+      "/assets/menu/chicken.webp"
+    ],
+    "image": "/assets/menu/chicken.webp"
+  },
+  {
+    "id": "dish-005",
+    "category": "appetizer",
+    "name_zh": "红玉落雪",
+    "name_en": "Red Jade Falling Snow",
+    "price": 39,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "只取枝头熟成的传家番茄，手切为玉；老面乡村面包慢烤至焦脆，覆上爱琴海菲达与现摘百里香，一滴初榨橄榄油封住阳光——珍贵，是恰到好处。",
+    "desc_en": "Only using family heirloom tomatoes picked at peak ripeness, hand-cut like jade; rustic sourdough bread slow-baked until crispy, topped with Aegean feta and freshly picked thyme, a drop of extra virgin olive oil sealing in the sunlight—preciousness lies in just the right touch.",
+    "tags": [
+      "signature",
+      "chef",
+      "grilled"
+    ],
+    "images": [
+      "/assets/menu/tomato.webp"
+    ],
+    "image": "/assets/menu/tomato.webp"
+  },
+  {
+    "id": "dish-006",
+    "category": "appetizer",
+    "name_zh": "绯玉归舟",
+    "name_en": "Crimson Jade Returning Boat",
+    "price": 58,
+    "price_max": 99,
+    "price_tiers": [
+      {
+        "id": "tier_43cfbd31-bcff-4c9b-88e5-688a511caab4",
+        "label_zh": "小份",
+        "label_en": "samll",
+        "price": 58
+      },
+      {
+        "id": "tier_c20b5f57-680f-4aaa-96c2-93c1a473c784",
+        "label_zh": "大份",
+        "label_en": "max",
+        "price": 99
+      }
+    ],
+    "desc_zh": "北寄贝生于寒流交汇的深水，一季只肥美数十日；出水即刻冰镇，由刀工片成绯白玉片，仍以原壳为皿，佐现磨山葵、紫苏与手切萝卜丝。清甜之中，是整片海域的呼吸。",
+    "desc_en": "北寄贝生于寒流交汇的深水，一季只肥美数十日；出水即刻冰镇，由刀工片成绯白玉片，仍以原壳为皿，佐现磨山葵、紫苏与手切萝卜丝。清甜之中，是整片海域的呼吸。",
+    "tags": [
+      "seafood"
+    ],
+    "images": [
+      "/assets/menu/clam.webp"
+    ],
+    "image": "/assets/menu/clam.webp"
+  },
+  {
+    "id": "dish-007",
+    "category": "main",
+    "name_zh": "米氏特供意大利面",
+    "name_en": "Mi's Special Spaghetti",
+    "price": 88,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "牛肉取肩胛与肋条，先煎后炖，与圣马扎诺番茄、陈年红酒入铜锅慢煨六小时，直至浓稠如缎；手工意面裹满酱香，现刨帕玛森，一枝百里香收尾——慢，是米氏家族不传唯一的秘方",
+    "desc_en": "Take the beef from the shoulder and ribs, sear it first then braise it with San Marzano tomatoes and aged red wine in a copper pot for six hours until it’s thick like satin; toss it with handmade pasta, grate fresh Parmesan on top, and finish with a sprig of thyme—slow is the only secret.",
+    "tags": [
+      "grilled",
+      "chef"
+    ],
+    "images": [
+      "/assets/menu/pasta.webp"
+    ],
+    "image": "/assets/menu/pasta.webp"
+  },
+  {
+    "id": "dish-008",
+    "category": "appetizer",
+    "name_zh": "橙玉绯霞",
+    "name_en": "Orange Jade Pink Clouds",
+    "price": 35,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "火腿取自伊比利亚山地散养、海盐腌渍、风干二十四月的老窖，片薄透光；蜜瓜只取树上完熟的一刻，甜度与香气皆在峰顶。一咸一甜在舌尖相遇，是时间与阳光共同成就的奢侈。",
+    "desc_en": "The ham comes from free-range pigs in the Iberian mountains, cured with sea salt and aged in old cellars for twenty-four months, sliced thin enough to let light through; the melon is picked only when it's fully ripe on the tree, with its sweetness and fragrance at their peak. A salty and a sweet taste meet on the tongue—it's a luxury crafted by time and sunlight together.",
+    "tags": [
+      "Appetizer"
+    ],
+    "images": [
+      "/assets/menu/melon.webp"
+    ],
+    "image": "/assets/menu/melon.webp"
+  },
+  {
+    "id": "dish-009",
+    "category": "main",
+    "name_zh": "西班牙烩饭",
+    "name_en": "Paella",
+    "price": 128,
+    "price_max": 198,
+    "price_tiers": [
+      {
+        "id": "tier_e6f2e162-cd98-4247-b125-a6942594e894",
+        "label_zh": "小份",
+        "label_en": "small",
+        "price": 128
+      },
+      {
+        "id": "tier_ec539ad5-7b14-4cde-85d2-dfe8fb25de3f",
+        "label_zh": "大份",
+        "label_en": "max",
+        "price": 198
+      }
+    ],
+    "desc_zh": "选用西班牙米与番红花，以高汤慢煨至粒粒分明；海鲜的鲜甜层层渗入，锅底焦脆锅巴收尾，一锅之内，尽是地中海的阳光与海风",
+    "desc_en": "Using Spanish rice and saffron, it's slowly simmered in broth until each grain is distinct; the freshness and sweetness of the seafood seeps in layer by layer, finishing with a crispy bottom crust. In one pot, you get all the sunshine and sea breeze of the Mediterranean.",
+    "tags": [
+      "signature"
+    ],
+    "images": [
+      "/assets/menu/paella.webp"
+    ],
+    "image": "/assets/menu/paella.webp"
+  },
+  {
+    "id": "dish-010",
+    "category": "main",
+    "name_zh": "金鳞抱月",
+    "name_en": "Golden scales embracing the moon",
+    "price": 88,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "金鳞脆、月影酸，双虾卧雪",
+    "desc_en": "Golden scales are crispy, moonlight is sour, two shrimps lying on the snow",
+    "tags": [
+      "seafood"
+    ],
+    "images": [
+      "/assets/menu/shrimp.webp"
+    ],
+    "image": "/assets/menu/shrimp.webp"
+  },
+  {
+    "id": "dish-012",
+    "category": "drink",
+    "name_zh": "桃雾乌龙冷萃",
+    "name_en": "Peach Mist Oolong Cold Brew",
+    "price": 18,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "白桃的甜香先升起，再落进冷萃乌龙的焙火与回甘里；琥珀色茶汤、几片桃肉、一丝薄荷，是夏天最不需要解释的一杯。",
+    "desc_en": "The sweet aroma of white peach rises first, then settles into the roasted and lingering sweetness of cold-brewed oolong; amber-colored tea, a few pieces of peach, a hint of mint—it's a cup of summer that needs no explanation.",
+    "tags": [
+      "cold",
+      "drink",
+      "hot"
+    ],
+    "images": [
+      "/assets/menu/peach.webp"
+    ],
+    "image": "/assets/menu/peach.webp"
+  },
+  {
+    "id": "dish-013",
+    "category": "drink",
+    "name_zh": "琥珀威士忌酸",
+    "name_en": "Amber Whiskey Sour",
+    "price": 50,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "琥珀色的威士忌酸，蛋白霜在杯口浮起一层柔白，柠檬的酸、糖的甜与橡木的暖意各就各位——一杯老派，但永远不过时的经典。",
+    "desc_en": "Amber-colored whiskey sour, with a frothy layer of egg white floating on the rim, the tartness of lemon, the sweetness of sugar, and the warmth of oak all in their right place—a classic old-school drink that never goes out of style.",
+    "tags": [
+      "cold",
+      "drink"
+    ],
+    "images": [
+      "/assets/menu/sour.webp"
+    ],
+    "image": "/assets/menu/sour.webp"
+  },
+  {
+    "id": "dish-014",
+    "category": "drink",
+    "name_zh": "云顶抹茶拿铁",
+    "name_en": "Cloud-top Matcha Latte",
+    "price": 35,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "埃塞俄比亚耶加雪菲水洗豆，选自日本宇治地区的抹茶，冰抹茶与牛奶在杯中晕开，在与咖啡交融，被有一番风味。",
+    "desc_en": "Ethiopian Yirgacheffe washed beans, selected matcha from Uji, Japan—the ice matcha and milk swirl in the cup, blending with the coffee for a unique flavor.",
+    "tags": [
+      "hot",
+      "cold",
+      "drink"
+    ],
+    "images": [
+      "/assets/menu/matcha.webp"
+    ],
+    "image": "/assets/menu/matcha.webp"
+  },
+  {
+    "id": "dish-015",
+    "category": "drink",
+    "name_zh": "暮光血橙气泡",
+    "name_en": "Twilight Blood Orange Fizz",
+    "price": 25,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "血橙渐变的气泡水，细密气泡与杯壁水珠，夕照从左侧斜切，这未尝不是调酒师的一种念想呢",
+    "desc_en": "Blood orange gradient sparkling water, fine bubbles and droplets on the glass, the sunset slicing in from the left—this isn’t exactly something a bartender wouldn’t dream of.",
+    "tags": [
+      "cold",
+      "drink"
+    ],
+    "images": [
+      "/assets/menu/orange.webp"
+    ],
+    "image": "/assets/menu/orange.webp"
+  },
+  {
+    "id": "dish-016",
+    "category": "drink",
+    "name_zh": "涛的愤怒",
+    "name_en": "Tao's anger",
+    "price": 18,
+    "price_max": 88,
+    "desc_zh": "由世界顶级调酒大师洪小涛的亲力巨作，其中有着对于被叫过来作苦力的不满。",
+    "desc_en": "A personal masterpiece by world-class mixologist Hong Xiaotao, it carries a sense of frustration about being called over to do grunt work.",
+    "tags": [
+      "drink",
+      "water"
+    ],
+    "images": [
+      "/assets/menu/chili.webp"
+    ],
+    "image": "/assets/menu/chili.webp"
+  },
+  {
+    "id": "dish_299ac8f8-9453-4a93-95b6-420c20d7c7e6",
+    "category": "cat_4bb113e8-f6c1-4e50-8b39-bcae6d854861",
+    "name_zh": "主厨的小心情",
+    "name_en": "主厨的小心情",
+    "price": 1000,
+    "price_max": 18888,
+    "desc_zh": "此选项为盲盒菜品，当你不知道吃什么的时候，这将会是你不二的选择，有些时候体验一下主厨的小心情也是一件十分美妙的事情。主厨会根据你的价格来决定你的餐品。",
+    "desc_en": "This option is a mystery dish box. When you don't know what to eat, this will be your go-to choice. Sometimes, experiencing the chef's little whims can be a really delightful thing. The chef will decide your dish based on your price.",
+    "tags": [
+      "special"
+    ],
+    "images": [
+      "/assets/brand/youran-badge.png"
+    ],
+    "image": "/assets/brand/youran-badge.png"
+  },
+  {
+    "id": "dish_8d88c063-f708-49e7-9e4a-d633c2f07989",
+    "category": "main",
+    "name_zh": "金溏赤焰",
+    "name_en": "Golden Pond Red Flame",
+    "price": 68.8,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "面取北海道小麦，只煮七分半，起锅时仍存麦芯的韧；溏心蛋以低温慢煮六十三度，切开是流动的金；叉烧炙至边缘微焦，佐黑蒜辣酱与现磨芝麻——一碗之内，火候、时间与风土各就其位。",
+    "desc_en": "Using Hokkaido wheat, cooked to just seven and a half minutes, still retaining the chew of the core when taken out; the soft-boiled egg simmered slowly at 63°C, with a runny golden center when cut; the char siu seared until the edges are slightly crispy, paired with black garlic chili sauce and freshly ground sesame—everything in one bowl, with heat, timing, and local flavors all in their place.",
+    "tags": [
+      "Staple food"
+    ],
+    "images": [
+      "/assets/menu/ramen.webp"
+    ],
+    "image": "/assets/menu/ramen.webp"
+  },
+  {
+    "id": "dish_6690625c-8d9c-4fa4-886a-ee38e386eb4a",
+    "category": "main",
+    "name_zh": "成吉思鸡",
+    "name_en": "Genghis Chicken",
+    "price": 88,
+    "price_max": 188,
+    "price_tiers": [
+      {
+        "id": "tier_5619b34d-02cb-428d-b49f-c36827ebed9d",
+        "label_zh": "小份",
+        "label_en": "small",
+        "price": 88
+      },
+      {
+        "id": "tier_9f202e6e-3a5b-4f1d-b026-012d12384b2d",
+        "label_zh": "大份",
+        "label_en": "max",
+        "price": 188
+      }
+    ],
+    "desc_zh": "椰浆取当日现榨的头道浓浆，与南姜、香茅、青柠叶及十余种香料慢熬成金；鸡腿肉炖至酥软，甜南瓜与花椰菜吸足汤汁，起锅前撒九层塔与手切鲜椒。浓郁里，藏着南洋的湿度与阳光。",
+    "desc_en": "Use freshly pressed coconut cream from the first press of the day, slowly simmered with galangal, lemongrass, kaffir lime leaves, and more than ten other spices until golden; chicken thighs are stewed until tender, sweet pumpkin and cauliflower soak up all the broth, and just before serving, sprinkle with Thai basil and hand-chopped fresh chili. In all that richness, you can feel the humidity and sunshine of Southeast Asia.",
+    "tags": [
+      "Staple food"
+    ],
+    "images": [
+      "/assets/menu/curry.webp"
+    ],
+    "image": "/assets/menu/curry.webp"
+  },
+  {
+    "id": "dish_061a676b-14ae-42f7-8cd6-af16c3dd32a2",
+    "category": "main",
+    "name_zh": "八宝胡芦鸭",
+    "name_en": "Eight-Treasure Gourd Duck",
+    "price": 688,
+    "price_max": null,
+    "price_tiers": [],
+    "desc_zh": "整鸭整骨脱出，腹中酿入糯米、火腿、干贝、莲子等八宝，束腰成葫芦，先炸后焖，收汁至红亮。皮糯肉酥，一箸即离骨；咸中回甘，香在咽后。",
+    "desc_en": "The whole duck is deboned, stuffed with glutinous rice, ham, dried scallops, lotus seeds, and other eight treasures, then tied at the waist into a gourd shape, first fried and then braised until the sauce turns glossy red. The skin is sticky and the meat is tender, falling off the bone with a single chopstick; it's savory with a hint of sweetness, and the aroma lingers after swallowing.",
+    "tags": [
+      "Staple food"
+    ],
+    "images": [
+      "/assets/menu/duck.webp"
+    ],
+    "image": "/assets/menu/duck.webp"
+  }
+]

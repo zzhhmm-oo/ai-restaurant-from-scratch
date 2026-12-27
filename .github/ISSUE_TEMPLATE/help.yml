@@ -1,0 +1,23 @@
+name: 教程卡住了
+description: 告诉我们卡在哪一步。请只使用虚构数据。
+title: "[教程] "
+body:
+  - type: input
+    id: chapter
+    attributes:
+      label: 章节和步骤
+      placeholder: 第 4 课，模拟支付后核对订单
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: 系统、浏览器和 Node 版本
+      placeholder: Windows 11 / Edge / Node 24
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 做了什么，原本期待什么，实际看到什么？
+      description: 如需贴报错，请先去掉账号、口令、手机号、路径和会话信息。不要上传 data 文件夹。
+    validations:
+      required: true

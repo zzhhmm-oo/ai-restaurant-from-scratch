@@ -1,0 +1,344 @@
+/* ==========================================================================
+   悠然 · 主厨的小心情「由您定价」浮层
+   ========================================================================== */
+
+.chef-price-modal {
+  z-index: 245;
+}
+
+.chef-price-modal .modal-backdrop {
+  background: rgba(4, 15, 11, 0.76);
+  backdrop-filter: blur(10px);
+}
+
+.chef-price-card {
+  position: relative;
+  width: min(432px, 100%);
+  max-height: calc(100dvh - 32px);
+  padding: 34px 32px 26px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid rgba(231, 203, 160, 0.32);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(231, 203, 160, 0.24), transparent 48%),
+    linear-gradient(165deg, #14372b 0%, #0c251d 56%, #071a14 100%);
+  box-shadow: 0 38px 100px rgba(2, 14, 10, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--ivory);
+  text-align: center;
+}
+
+.chef-price-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(118deg, transparent 0 38px, rgba(231, 203, 160, 0.025) 38px 39px);
+}
+
+.chef-price-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.chef-price-card .chef-price-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  background: rgba(247, 243, 232, 0.08);
+  border-color: rgba(247, 243, 232, 0.22);
+  color: rgba(247, 243, 232, 0.8);
+}
+
+.chef-price-card .chef-price-close:hover {
+  background: rgba(231, 203, 160, 0.18);
+  color: var(--ivory);
+}
+
+.chef-price-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 10px;
+  color: #e7cba0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.chef-price-eyebrow-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e7cba0;
+}
+
+.chef-price-card h2 {
+  margin: 0 0 10px;
+  color: #faf6ea;
+  font-family: var(--font-serif);
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.chef-price-lead {
+  max-width: 30em;
+  margin: 0 auto 20px;
+  color: rgba(247, 243, 232, 0.74);
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+
+.chef-price-amount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 9px;
+  padding: 8px 16px;
+  border: 1px solid rgba(231, 203, 160, 0.34);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.chef-price-amount:focus-within {
+  border-color: rgba(231, 203, 160, 0.82);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(231, 203, 160, 0.12);
+}
+
+.chef-price-amount.has-error {
+  border-color: rgba(241, 151, 135, 0.75);
+}
+
+.chef-price-currency {
+  flex: none;
+  color: #e7cba0;
+  font-family: var(--font-serif);
+  font-size: 27px;
+  line-height: 1;
+}
+
+.chef-price-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #fbf6e9;
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums lining-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.chef-price-input::-webkit-outer-spin-button,
+.chef-price-input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.chef-price-input::placeholder {
+  color: rgba(247, 243, 232, 0.28);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.chef-price-unit {
+  flex: none;
+  color: rgba(247, 243, 232, 0.55);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.chef-price-range {
+  margin: 0 0 13px;
+  color: rgba(247, 243, 232, 0.5);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.chef-price-error {
+  margin: 0 0 12px;
+  padding: 8px 11px;
+  border: 1px solid rgba(241, 151, 135, 0.3);
+  border-radius: 10px;
+  background: rgba(241, 151, 135, 0.1);
+  color: #ffc4b8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.chef-price-quick-wrap {
+  margin-bottom: 18px;
+}
+
+.chef-price-quick-label {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(247, 243, 232, 0.42);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.chef-price-quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.chef-price-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid rgba(231, 203, 160, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(247, 243, 232, 0.82);
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.chef-price-quick-btn:hover {
+  border-color: rgba(231, 203, 160, 0.55);
+  background: rgba(231, 203, 160, 0.12);
+}
+
+.chef-price-quick-btn.is-selected,
+.chef-price-quick-btn[aria-pressed="true"] {
+  border-color: #e7cba0;
+  background: #e7cba0;
+  color: #0c251d;
+  font-weight: 700;
+}
+
+.chef-price-card .chef-price-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  margin: 0 0 9px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f0dcb6 0%, #d8b47c 100%);
+  color: #0b241c;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.chef-price-card .chef-price-confirm:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+  transform: translateY(-1px);
+}
+
+.chef-price-confirm-arrow {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(11, 36, 28, 0.22);
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.chef-price-later {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(247, 243, 232, 0.56);
+  font: inherit;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.chef-price-later:hover {
+  background: rgba(247, 243, 232, 0.06);
+  color: rgba(247, 243, 232, 0.9);
+}
+
+@media (max-width: 520px) {
+  .chef-price-card {
+    padding: 30px 20px 22px;
+    border-radius: 24px;
+  }
+
+  .chef-price-card h2 {
+    font-size: 25px;
+  }
+
+  .chef-price-input {
+    height: 52px;
+    font-size: 39px;
+  }
+
+  .chef-price-lead {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .chef-price-currency {
+    font-size: 23px;
+  }
+
+  .chef-price-quick-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chef-price-card .chef-price-confirm,
+  .chef-price-quick-btn,
+  .chef-price-amount {
+    transition: none !important;
+  }
+
+  .chef-price-card .chef-price-confirm:hover {
+    transform: none;
+  }
+}

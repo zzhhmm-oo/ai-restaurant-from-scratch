@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#071c16">
+  <title>储值账房 · 悠然 YOURAN 商户后台</title>
+  <script>if (new URLSearchParams(location.search).get('embed') === 'original') document.documentElement.classList.add('is-embedded');</script>
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/cards.css?v=20261226-v6-cloud">
+<link rel="stylesheet" href="./css/admin.css?v=20261226-v6-infinite">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="admin-header__inner">
+      <a class="brand admin-brand" href="./" aria-label="悠然 YOURAN">
+        <img class="brand__badge" src="./assets/youran-badge-sm.png" width="48" height="48" alt="">
+        <span class="brand__copy">
+          <span class="brand__name">悠然</span>
+          <span class="brand__tagline">融合百味 · 悠然自得</span>
+        </span>
+      </a>
+      <span class="admin-header__divider" aria-hidden="true"></span>
+      <span class="admin-header__title">储值账房</span>
+      <span class="admin-header__latin">MERCHANT CONSOLE</span>
+      <div class="admin-header__actions">
+        <span class="env-pill" id="adminEnvPill" hidden>体验模式</span>
+        <span class="admin-who" id="adminWho" hidden></span>
+        <a class="admin-header__link" href="./">储值会员端 <span aria-hidden="true">↗</span></a>
+        <button class="admin-header__logout" id="adminLogoutBtn" type="button" hidden>退出后台</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       工作人员登录
+       ===================================================================== -->
+  <main class="admin-login-view" id="adminLoginView">
+    <section class="admin-login-card" aria-labelledby="adminLoginTitle">
+      <div class="admin-login-art">
+        <div class="admin-login-art__rings" aria-hidden="true"></div>
+        <div class="admin-login-art__glyph" aria-hidden="true">账</div>
+        <div class="admin-login-art__content">
+          <div class="admin-login-art__seal" aria-hidden="true">悠</div>
+          <p class="eyebrow">YOURAN BACK OFFICE</p>
+          <h1>储值账房</h1>
+          <p class="admin-login-art__lead">每一笔储值，每一次焕新，每一位藏境持卡人。<br>都在同一本清清楚楚的账里。</p>
+          <ul class="admin-login-art__points">
+            <li><span aria-hidden="true">✦</span>储值订单核销与卡等实时更新</li>
+            <li><span aria-hidden="true">✦</span>藏境卡首批十席名额全程留痕</li>
+            <li><span aria-hidden="true">✦</span>会员余额、累计储值一目了然</li>
+          </ul>
+        </div>
+      </div>
+      <div class="admin-login-form">
+        <p class="eyebrow eyebrow--dark">STAFF SIGN IN · 工作人员入口</p>
+        <h2 id="adminLoginTitle">欢迎回到账房</h2>
+        <p class="admin-login-form__lead">请输入管理员账号与密码。不同角色各司其职：收银核销、财务退款、审计导出，账目清清楚楚。</p>
+        <p style="margin:12px 0;font-size:14px">本机演示账号 · Local credentials<br><code>data/local-accounts.json</code></p>
+        <form id="adminLoginForm" novalidate>
+          <div class="field">
+            <label for="adminUsername">管理员账号</label>
+            <input id="adminUsername" name="username" type="text" autocomplete="username" maxlength="24" value="admin" placeholder="例如 admin" required>
+          </div>
+          <div class="field">
+            <label for="adminPassword">登录密码</label>
+            <div class="admin-password-wrap">
+              <input id="adminPassword" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="请输入管理密码" required>
+              <button class="admin-password-toggle" id="adminPasswordToggle" type="button" aria-label="显示或隐藏密码" aria-pressed="false">显示</button>
+            </div>
+          </div>
+          <p class="form-error" id="adminLoginError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block admin-login-submit" id="adminLoginBtn" type="submit">进入商户后台 <span class="btn__arrow" aria-hidden="true">→</span></button>
+        </form>
+        <p class="admin-login-hint" id="adminLoginHint" hidden></p>
+        <p class="admin-login-note">本后台仅限授权工作人员使用。所有核销、退款、撤销与扣款操作均写入账本与操作日志留痕；系统按角色隔离权限，请勿共用账号。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       后台工作台
+       ===================================================================== -->
+  <main class="admin-main" id="adminApp" hidden>
+    <div class="admin-app-head">
+      <div>
+        <p class="eyebrow eyebrow--dark">STORED VALUE OPERATIONS · 储值运营</p>
+        <h1>储值经营概览</h1>
+        <p class="admin-app-head__sub" id="adminOverviewSub">实时掌握每一笔储值、会员余额与藏境名额。</p>
+      </div>
+      <button class="btn btn-outline admin-refresh-btn" id="adminRefreshBtn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 8.5A8.3 8.3 0 1 0 20 14"/><path d="M19.8 4.5v4.2h-4.2"/></svg>
+        刷新数据
+      </button>
+    </div>
+
+    <div class="supreme-workspace-tabs" id="supremeWorkspaceTabs" hidden>
+      <button type="button" class="is-active" data-supreme-workspace="stored"><span aria-hidden="true">✦</span><strong>储值账房</strong><small>全部储值运营：订单 · 会员 · 充值 · 拉黑 · 删卡 · 对账 · 权限 · 日志</small></button>
+      <button type="button" data-supreme-workspace="original"><span aria-hidden="true">🏛</span><strong>原网站</strong><small>原网站后台 · 预订 · 菜品 · 分类 · 点餐 · 留言 · 流水 · 会员 · 活动 · 通知</small></button>
+    </div>
+
+    <section id="originalOpsPanel" class="original-ops-panel" aria-label="原网站后台" hidden>
+      <div class="original-ops-panel__bar"><span class="original-ops-panel__dot" aria-hidden="true"></span><strong>原网站</strong><small>原网站后台 · 已随最高权限免密进入</small><button type="button" id="originalOpsReload">刷新原网站后台</button></div>
+      <iframe id="originalOpsFrame" title="原网站后台"></iframe>
+    </section>
+
+    <nav class="admin-jumpnav" id="adminJumpNav" aria-label="后台分区导航">
+      <a href="#adminOverviewSection">经营概览</a>
+      <a href="#adminOrdersSection">储值订单</a>
+      <a href="#adminMembersSection">会员余额</a>
+      <a href="#adminReconSection" data-need-perm="reconciliation.export" hidden>对账中心</a>
+      <a href="#adminLedgerSection" data-need-perm="ledger.reverse" hidden>资金流水</a>
+      <a href="#adminAdminsSection" data-need-perm="admins.manage" hidden>管理员与权限</a>
+      <a href="#adminAuditSection" data-need-perm="audit.view" hidden>操作日志</a>
+    </nav>
+
+    <section id="adminOverviewSection" aria-label="经营数据">
+      <div id="supremeIdentityMount" hidden></div>
+      <div class="admin-stats" id="adminStats"></div>
+      <div id="adminQuotaMount" aria-label="藏境卡名额"></div>
+    </section>
+
+    <section class="admin-panel" id="adminOrdersSection" aria-labelledby="adminOrdersTitle">
+      <header class="admin-panel__head">
+        <div>
+          <p class="eyebrow eyebrow--dark">RECHARGE ORDERS</p>
+          <h2 id="adminOrdersTitle">储值订单</h2>
+          <p class="admin-panel__sub" id="adminOrdersSub">等待核销的线下订单确认到账后，储值金才会入账并计算卡等。</p>
+        </div>
+        <div class="admin-filters" id="orderFilters" role="group" aria-label="筛选订单状态"></div>
+      </header>
+      <div class="admin-table-wrap" id="adminOrdersMount"></div>
+    </section>
+
+    <section class="admin-panel" id="adminMembersSection" aria-labelledby="adminMembersTitle">
+      <header class="admin-panel__head">
+        <div>
+          <p class="eyebrow eyebrow--dark">MEMBERS &amp; CARDS</p>
+          <h2 id="adminMembersTitle">会员与储值卡</h2>
+          <p class="admin-panel__sub">卡等按累计成功储值计算；在此登记的到店消费扣款不会降低会员卡等。</p>
+        </div>
+        <span class="admin-count-pill" id="adminMembersCount"></span>
+      </header>
+      <div class="admin-table-wrap" id="adminMembersMount"></div>
+    </section>
+
+    <section class="admin-panel admin-panel--recon" id="adminReconSection" aria-labelledby="adminReconTitle" data-need-perm="reconciliation.export" hidden>
+      <header class="admin-panel__head">
+        <div>
+          <p class="eyebrow eyebrow--dark">RECONCILIATION · 对账中心</p>
+          <h2 id="adminReconTitle">按日对账与导出</h2>
+          <p class="admin-panel__sub">以北京时间（UTC+8）自然日汇总。净实收 = 储值入账 − 退款 − 撤销入账；净余额变动包含消费扣款与撤销退回，与会员余额负债严格勾稽。</p>
+        </div>
+      </header>
+      <div class="recon-toolbar">
+        <label>开始日期<input type="date" id="reconStart"></label>
+        <span class="recon-toolbar__tilde">至</span>
+        <label>结束日期<input type="date" id="reconEnd"></label>
+        <button class="btn btn-outline" type="button" id="reconQueryBtn">查询区间</button>
+        <button class="btn btn-outline" type="button" id="reconResetBtn">全部时间</button>
+        <span class="recon-toolbar__spacer"></span>
+        <button class="admin-action is-export" type="button" data-export="summary">导出按日汇总 CSV</button>
+        <button class="admin-action is-export" type="button" data-export="orders">导出订单对账 CSV</button>
+        <button class="admin-action is-export" type="button" data-export="ledger">导出资金流水 CSV</button>
+      </div>
+      <div id="adminReconMount" class="recon-mount"><p class="admin-empty">正在加载对账数据…</p></div>
+    </section>
+
+    <section class="admin-panel" id="adminLedgerSection" aria-labelledby="adminLedgerTitle" data-need-perm="ledger.reverse" hidden>
+      <header class="admin-panel__head">
+        <div>
+          <p class="eyebrow eyebrow--dark">LEDGER &amp; REVERSALS</p>
+          <h2 id="adminLedgerTitle">资金流水与红字冲正</h2>
+          <p class="admin-panel__sub">每一笔余额变动都在此留痕。对误登记的消费扣款可整笔「撤销扣款」退回余额；已退款或已撤销的原流水会标记状态，不能重复冲正。</p>
+        </div>
+        <span class="admin-count-pill" id="adminLedgerCount"></span>
+      </header>
+      <div class="admin-table-wrap" id="adminLedgerMount"></div>
+    </section>
+
+    <section class="admin-panel" id="adminAdminsSection" aria-labelledby="adminAdminsTitle" data-need-perm="admins.manage" hidden>
+      <header class="admin-panel__head">
+        <div>
+          <p class="eyebrow eyebrow--dark">TEAM &amp; PERMISSIONS</p>
+          <h2 id="adminAdminsTitle">管理员与权限</h2>
+          <p class="admin-panel__sub">把核销、退款、撤销、对账导出分开授权。超级管理员可新增账号、调整角色、停用账号与重置密码；被停用或重置密码的账号会立即退出。</p>
+        </div>
+        <button class="btn btn-primary admin-add-admin" type="button" id="adminAddAdminBtn">＋ 新增管理员</button>
+      </header>
+      <div class="role-cards" id="adminRoleCards"></div>
+      <div class="admin-table-wrap" id="adminAdminsMount"></div>
+    </section>
+
+    <section class="admin-panel" id="adminAuditSection" aria-labelledby="adminAuditTitle" data-need-perm="audit.view" hidden>
+      <header class="admin-panel__head">
+        <div>
+          <p class="eyebrow eyebrow--dark">AUDIT TRAIL</p>
+          <h2 id="adminAuditTitle">操作日志</h2>
+          <p class="admin-panel__sub">最近 160 条后台操作，记录操作人、角色、动作与摘要；财务退款、撤销与对账导出均可追溯。</p>
+        </div>
+      </header>
+      <div class="admin-table-wrap" id="adminAuditMount"></div>
+    </section>
+
+    <p class="admin-foot-note">© 2026 悠然 YOURAN · 储值账房　|　净实收、余额负债与消费扣款均来自同一份账本流水；订单退款与撤销采用红字冲回，原记录永久保留可审计。</p>
+  </main>
+
+  <div class="admin-modal" id="adminModal" hidden>
+    <div class="admin-modal__backdrop" data-admin-modal-close></div>
+    <section class="admin-modal__panel" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" tabindex="-1">
+      <button class="admin-modal__close" id="adminModalCloseBtn" type="button" aria-label="关闭窗口">✕</button>
+      <div id="adminModalContent"></div>
+    </section>
+  </div>
+
+  <div class="toast-region" id="adminToastRegion" role="status" aria-live="polite"></div>
+<script type="module" src="./js/admin.js?v=20261226-v6-infinite"></script>
+</body>
+</html>

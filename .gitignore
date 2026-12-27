@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+*.sqlite*
+*.db
+public/uploads/
+*.log
+*.tmp
+*.local
+.DS_Store
+Thumbs.db
+coverage/
+test-results/
+playwright-report/

@@ -1,0 +1,1538 @@
+/* ==========================================================================
+   悠然储值卡 · 卡面系统
+   全部尺寸以容器查询单位 cqw 绘制，同一套卡面可在 200px 迷你卡与 640px 主卡间无损缩放。
+   ========================================================================== */
+
+.sv-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.586 / 1;
+  container-type: inline-size;
+  --rx: 0deg;
+  --ry: 0deg;
+  color-scheme: dark;
+}
+
+.sv-card--interactive {
+  transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.2, 1);
+  will-change: transform;
+}
+
+.sv-card__surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 4.4cqw;
+  color: var(--card-ink);
+  background: var(--card-bg);
+  box-shadow:
+    0 3.6cqw 7.6cqw -1.8cqw rgba(3, 15, 12, 0.6),
+    0 1.1cqw 2.4cqw rgba(3, 15, 12, 0.3),
+    inset 0 0 0 0.22cqw var(--card-edge);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Soft diagonal gloss always present on the lacquer */
+.sv-card__surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 17%, rgba(255, 255, 255, 0) 34%);
+  mix-blend-mode: screen;
+}
+
+.sv-card__art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sv-card__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sv-card__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.52'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.sv-card__glyph {
+  position: absolute;
+  z-index: 2;
+  top: 51%;
+  right: 6.2cqw;
+  transform: translateY(-50%);
+  font-family: var(--font-serif);
+  font-size: 27cqw;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--card-glyph);
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 0 2.8cqw rgba(255, 244, 204, 0.1);
+}
+
+.sv-card__sheen {
+  position: absolute;
+  inset: -30%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.08) 42%,
+    rgba(255, 255, 255, 0.26) 48%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.12) 54%,
+    transparent 61%
+  );
+  mix-blend-mode: screen;
+}
+
+.sv-card--interactive .sv-card__sheen {
+  animation: svCardSweep 8.5s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
+}
+
+@keyframes svCardSweep {
+  0%, 16% { opacity: 0; transform: translateX(-78%); }
+  24% { opacity: 0.85; }
+  48%, 100% { opacity: 0; transform: translateX(78%); }
+}
+
+.sv-card__content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6cqw 6.6cqw 5.5cqw;
+}
+
+/* ---------- Top row ---------- */
+.sv-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+}
+
+.sv-card__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.05cqw;
+  min-width: 0;
+}
+
+.sv-card__monogram {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 8.2cqw;
+  height: 8.2cqw;
+  border: 0.2cqw solid var(--card-line);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 4.35cqw;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--card-title);
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.17), transparent 62%);
+  box-shadow: inset 0 0 1.8cqw rgba(255, 240, 207, 0.08);
+}
+
+.sv-card__brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62cqw;
+  min-width: 0;
+}
+
+.sv-card__brand-copy strong {
+  font-family: var(--font-serif);
+  font-size: 3.6cqw;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  color: var(--card-title);
+  white-space: nowrap;
+}
+
+.sv-card__brand-copy small {
+  font-family: var(--font-sans);
+  font-size: 1.2cqw;
+  font-weight: 500;
+  letter-spacing: 0.215em;
+  line-height: 1;
+  color: var(--card-soft);
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+.sv-card__edition {
+  flex: 0 1 auto;
+  font-family: var(--font-sans);
+  font-size: 1.46cqw;
+  font-weight: 500;
+  letter-spacing: 0.27em;
+  line-height: 1.45;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--card-accent);
+  opacity: 0.94;
+  white-space: nowrap;
+}
+
+/* ---------- Name block ---------- */
+.sv-card__middle {
+  min-width: 0;
+  padding-bottom: 1.2cqw;
+}
+
+.sv-card__series {
+  margin: 0 0 1.15cqw;
+  font-family: var(--font-sans);
+  font-size: 1.32cqw;
+  font-weight: 500;
+  letter-spacing: 0.31em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--card-accent);
+  opacity: 0.94;
+  white-space: nowrap;
+}
+
+.sv-card__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 6.75cqw;
+  font-weight: 600;
+  letter-spacing: 0.135em;
+  line-height: 1.1;
+  color: var(--card-title);
+  text-shadow: 0 0.18cqw 0.55cqw var(--card-title-shadow, rgba(0, 0, 0, 0.2));
+  white-space: nowrap;
+}
+
+.sv-card__tagline {
+  margin: 1.45cqw 0 0;
+  font-family: var(--font-serif);
+  font-size: 2.15cqw;
+  font-weight: 400;
+  letter-spacing: 0.19em;
+  line-height: 1.4;
+  color: var(--card-soft);
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+/* ---------- Bottom row ---------- */
+.sv-card__bottom {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.55cqw;
+  min-width: 0;
+}
+
+.sv-card__chip {
+  position: relative;
+  flex: 0 0 auto;
+  width: 7.35cqw;
+  height: 5.5cqw;
+  margin-bottom: 0.2cqw;
+  overflow: hidden;
+  border-radius: 1.3cqw;
+  background:
+    radial-gradient(circle at 24% 24%, rgba(255, 253, 235, 0.85), transparent 34%),
+    linear-gradient(135deg, #f5dfad 0%, #c69b5f 34%, #f9ecc9 52%, #b88a50 72%, #eed39b 100%);
+  box-shadow:
+    inset 0 0 0 0.17cqw rgba(255, 248, 222, 0.5),
+    inset 0 -0.5cqw 0.7cqw rgba(86, 49, 16, 0.25),
+    0 0.35cqw 0.8cqw rgba(0, 0, 0, 0.22);
+}
+
+.sv-card__chip i {
+  position: absolute;
+  display: block;
+  background: rgba(78, 49, 19, 0.32);
+  border-radius: 0.3cqw;
+}
+
+.sv-card__chip i:nth-child(1) {
+  left: 0;
+  right: 0;
+  top: 32%;
+  height: 0.2cqw;
+}
+
+.sv-card__chip i:nth-child(2) {
+  left: 0;
+  right: 0;
+  top: 65%;
+  height: 0.2cqw;
+}
+
+.sv-card__chip i:nth-child(3) {
+  top: 0;
+  bottom: 0;
+  left: 34%;
+  width: 0.2cqw;
+  box-shadow: 2.1cqw 0 0 rgba(78, 49, 19, 0.32);
+}
+
+.sv-card__label {
+  display: block;
+  margin-bottom: 0.95cqw;
+  font-family: var(--font-sans);
+  font-size: 1.24cqw;
+  font-weight: 500;
+  letter-spacing: 0.19em;
+  line-height: 1;
+  color: var(--card-accent);
+  opacity: 0.88;
+  white-space: nowrap;
+}
+
+.sv-card__number {
+  min-width: 0;
+}
+
+.sv-card__number-value {
+  display: block;
+  font-family: "Noto Sans SC", "Segoe UI", sans-serif;
+  font-size: 2.52cqw;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.105em;
+  line-height: 1;
+  color: var(--card-ink);
+  white-space: nowrap;
+  text-shadow: 0 0.12cqw 0.32cqw rgba(0, 0, 0, 0.22);
+}
+
+.sv-card__holder {
+  margin-left: auto;
+  min-width: 0;
+  text-align: right;
+}
+
+.sv-card__holder-name {
+  display: block;
+  overflow: hidden;
+  max-width: 22cqw;
+  font-family: var(--font-serif);
+  font-size: 2.5cqw;
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  line-height: 1;
+  color: var(--card-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 0.12cqw 0.32cqw rgba(0, 0, 0, 0.22);
+}
+
+.sv-card__serial-value {
+  max-width: none;
+  font-family: var(--font-sans);
+  font-size: 2.42cqw;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.085em;
+  color: var(--serial-ink, var(--card-title));
+  text-shadow: 0 0 1.6cqw var(--serial-glow, rgba(255, 232, 176, 0.4));
+}
+
+/* ==========================================================================
+   Theme 01 · 青岚卡 QINGLAN — 玉色初岚
+   ========================================================================== */
+.sv-card--qinglan {
+  --card-ink: #f8f1df;
+  --card-title: #fdf6e5;
+  --card-soft: rgba(239, 238, 214, 0.8);
+  --card-accent: #ecd3a0;
+  --card-line: rgba(243, 220, 171, 0.48);
+  --card-edge: rgba(246, 228, 183, 0.4);
+  --card-glyph: rgba(208, 247, 225, 0.115);
+  --card-title-shadow: rgba(0, 28, 22, 0.48);
+  --card-bg:
+    radial-gradient(115% 160% at 86% 2%, rgba(145, 229, 195, 0.4) 0%, rgba(68, 158, 132, 0.12) 33%, transparent 56%),
+    radial-gradient(90% 120% at 8% 100%, rgba(8, 37, 33, 0.7), transparent 66%),
+    linear-gradient(132deg, #0e4a40 0%, #176555 43%, #0d3d36 75%, #082a25 100%);
+}
+
+/* ==========================================================================
+   Theme 02 · 知味卡 ZHIWEI — 宣纸茶烟（浅色卡）
+   ========================================================================== */
+.sv-card--zhiwei {
+  color-scheme: light;
+  --card-ink: #223c32;
+  --card-title: #173328;
+  --card-soft: rgba(38, 64, 53, 0.74);
+  --card-accent: #8e6434;
+  --card-line: rgba(128, 89, 42, 0.46);
+  --card-edge: rgba(137, 99, 51, 0.45);
+  --card-glyph: rgba(27, 66, 52, 0.07);
+  --card-title-shadow: transparent;
+  --card-bg:
+    radial-gradient(120% 140% at 4% 0%, rgba(255, 252, 238, 0.98) 0%, rgba(255, 250, 232, 0.35) 36%, transparent 58%),
+    radial-gradient(105% 110% at 98% 100%, rgba(204, 167, 106, 0.34), transparent 48%),
+    linear-gradient(135deg, #f6efdd 0%, #ecdfc3 52%, #f5ead2 100%);
+}
+
+.sv-card--zhiwei .sv-card__surface {
+  box-shadow:
+    0 3.6cqw 7.6cqw -1.8cqw rgba(41, 32, 18, 0.46),
+    0 1.1cqw 2.4cqw rgba(41, 32, 18, 0.18),
+    inset 0 0 0 0.22cqw rgba(137, 99, 51, 0.45),
+    inset 0 0 0 0.58cqw rgba(255, 250, 232, 0.55),
+    inset 0 0 0 0.74cqw rgba(143, 104, 53, 0.16);
+}
+
+.sv-card--zhiwei .sv-card__surface::after {
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.14) 19%, rgba(255, 255, 255, 0) 38%);
+  mix-blend-mode: soft-light;
+}
+
+.sv-card--zhiwei .sv-card__grain {
+  opacity: 0.36;
+  mix-blend-mode: multiply;
+}
+
+.sv-card--zhiwei .sv-card__monogram {
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.72), transparent 64%);
+  box-shadow: inset 0 0 1.6cqw rgba(114, 80, 40, 0.1);
+}
+
+.sv-card--zhiwei .sv-card__chip {
+  background:
+    radial-gradient(circle at 24% 24%, rgba(255, 253, 235, 0.9), transparent 34%),
+    linear-gradient(135deg, #e8cf9f 0%, #b48a55 34%, #f4e1b9 52%, #a67b49 72%, #e2c48c 100%);
+}
+
+.sv-card--zhiwei .sv-card__name {
+  font-weight: 700;
+}
+
+.sv-card--zhiwei .sv-card__tagline {
+  color: #385446;
+}
+
+.sv-card--zhiwei .sv-card__number-value,
+.sv-card--zhiwei .sv-card__holder-name {
+  text-shadow: 0 0.08cqw 0 rgba(255, 252, 238, 0.75);
+}
+
+/* ==========================================================================
+   Theme 03 · 金宴卡 JINYAN — 松石鎏金
+   ========================================================================== */
+.sv-card--jinyan {
+  --card-ink: #fbf1da;
+  --card-title: #fdf3d9;
+  --card-soft: rgba(248, 232, 197, 0.82);
+  --card-accent: #f0ce8a;
+  --card-line: rgba(240, 208, 147, 0.52);
+  --card-edge: rgba(244, 214, 151, 0.47);
+  --card-glyph: rgba(244, 207, 138, 0.145);
+  --card-title-shadow: rgba(0, 19, 15, 0.55);
+  --card-bg:
+    radial-gradient(98% 128% at 83% 17%, rgba(234, 174, 86, 0.36) 0%, rgba(194, 129, 55, 0.12) 34%, transparent 52%),
+    radial-gradient(120% 140% at 0% 100%, rgba(4, 37, 34, 0.76), transparent 58%),
+    linear-gradient(130deg, #0c352d 0%, #155141 48%, #092a25 100%);
+}
+
+/* ==========================================================================
+   Theme 04 · 玄玉卡 XUANYU — 墨玉生辉
+   ========================================================================== */
+.sv-card--xuanyu {
+  --card-ink: #ecf6ef;
+  --card-title: #f1f8f2;
+  --card-soft: rgba(212, 232, 220, 0.76);
+  --card-accent: #b5d9c8;
+  --card-line: rgba(173, 218, 198, 0.4);
+  --card-edge: rgba(188, 220, 203, 0.36);
+  --card-glyph: rgba(158, 223, 196, 0.15);
+  --card-title-shadow: rgba(0, 12, 14, 0.55);
+  --card-bg:
+    radial-gradient(100% 122% at 84% 20%, rgba(70, 146, 123, 0.36) 0%, rgba(39, 93, 81, 0.12) 36%, transparent 50%),
+    radial-gradient(105% 115% at 10% 100%, rgba(11, 28, 27, 0.94), transparent 62%),
+    linear-gradient(135deg, #111d1c 0%, #152d29 47%, #081615 100%);
+}
+
+.sv-card--xuanyu .sv-card__surface {
+  box-shadow:
+    0 3.6cqw 7.6cqw -1.8cqw rgba(0, 9, 8, 0.75),
+    0 1.1cqw 2.4cqw rgba(0, 9, 8, 0.4),
+    0 0 4.5cqw rgba(99, 186, 157, 0.1),
+    inset 0 0 0 0.22cqw var(--card-edge);
+}
+
+.sv-card--xuanyu .sv-card__chip {
+  background:
+    radial-gradient(circle at 24% 24%, rgba(238, 255, 247, 0.9), transparent 34%),
+    linear-gradient(135deg, #e8e1ca 0%, #a7cbb9 34%, #f2f4dd 52%, #80af9c 72%, #dcd9b7 100%);
+}
+
+.sv-card--xuanyu .sv-card__monogram {
+  background: radial-gradient(circle at 34% 28%, rgba(183, 244, 220, 0.22), transparent 66%);
+  box-shadow: inset 0 0 2cqw rgba(128, 218, 189, 0.14);
+}
+
+/* ==========================================================================
+   Theme 05 · 至臻典藏卡 LEGACY — 玄夜流金
+   ========================================================================== */
+.sv-card--legend {
+  --card-ink: #f8ecd4;
+  --card-title: #f8e3b3;
+  --card-soft: rgba(244, 224, 184, 0.83);
+  --card-accent: #edcd90;
+  --card-line: rgba(243, 211, 147, 0.52);
+  --card-edge: rgba(246, 217, 158, 0.48);
+  --card-glyph: rgba(243, 205, 134, 0.13);
+  --card-title-shadow: rgba(0, 0, 0, 0.4);
+  --card-bg:
+    radial-gradient(95% 132% at 81% 24%, rgba(218, 162, 85, 0.25) 0%, rgba(165, 113, 52, 0.08) 33%, transparent 53%),
+    radial-gradient(100% 122% at 0% 100%, rgba(19, 39, 32, 0.85), transparent 60%),
+    linear-gradient(133deg, #1a1c16 0%, #0d1915 42%, #070e0c 100%);
+}
+
+.sv-card--legend .sv-card__surface {
+  box-shadow:
+    0 3.8cqw 8.4cqw -1.8cqw rgba(0, 0, 0, 0.78),
+    0 1.1cqw 2.4cqw rgba(0, 0, 0, 0.45),
+    0 0 4.5cqw rgba(221, 171, 95, 0.11),
+    inset 0 0 0 0.22cqw var(--card-edge),
+    inset 0 0 0 0.55cqw rgba(244, 213, 154, 0.1);
+}
+
+.sv-card--legend .sv-card__name {
+  width: max-content;
+  max-width: 100%;
+  padding-right: 0.135em;
+  background: linear-gradient(180deg, #fff8e6 0%, #f5dca3 36%, #d3a45e 68%, #f7e3b1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0.22cqw 0.5cqw rgba(0, 0, 0, 0.5));
+}
+
+.sv-card--legend .sv-card__monogram {
+  color: #f8dfab;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 230, 173, 0.25), transparent 66%);
+  box-shadow: inset 0 0 1.9cqw rgba(240, 194, 119, 0.15);
+}
+
+.sv-card--legend .sv-card__grain {
+  opacity: 0.28;
+}
+
+/* ==========================================================================
+   Theme 06 · 藏境卡 INNER CIRCLE — 极光幻彩 · 隐藏等级
+   ========================================================================== */
+.sv-card--innercircle {
+  --card-ink: #f7f5ff;
+  --card-title: #f4fbff;
+  --card-soft: rgba(227, 235, 247, 0.86);
+  --card-accent: #b9eee4;
+  --card-line: rgba(212, 239, 247, 0.5);
+  --card-edge: rgba(222, 238, 250, 0.55);
+  --card-glyph: rgba(222, 237, 255, 0.13);
+  --card-title-shadow: rgba(4, 9, 34, 0.55);
+  --serial-ink: #f3fff9;
+  --serial-glow: rgba(143, 240, 229, 0.58);
+  --card-bg:
+    radial-gradient(90% 122% at 13% 4%, rgba(77, 220, 202, 0.37) 0%, rgba(69, 187, 180, 0.1) 38%, transparent 52%),
+    radial-gradient(102% 122% at 90% 10%, rgba(139, 112, 238, 0.42) 0%, rgba(114, 91, 211, 0.1) 38%, transparent 52%),
+    radial-gradient(122% 132% at 54% 112%, rgba(242, 143, 198, 0.36) 0%, rgba(199, 124, 191, 0.08) 42%, transparent 58%),
+    linear-gradient(135deg, #071a2b 0%, #15173d 47%, #061c27 100%);
+}
+
+.sv-card--innercircle .sv-card__surface {
+  box-shadow:
+    0 4cqw 9cqw -1.8cqw rgba(2, 10, 25, 0.78),
+    0 0 5.2cqw rgba(126, 220, 235, 0.2),
+    0 0 8cqw rgba(182, 134, 245, 0.1),
+    inset 0 0 0 0.22cqw var(--card-edge),
+    inset 0 0 4.2cqw rgba(172, 157, 255, 0.13);
+}
+
+.sv-card--innercircle .sv-card__surface::after {
+  background:
+    linear-gradient(118deg, rgba(207, 251, 255, 0.25) 0%, rgba(189, 225, 255, 0.08) 18%, rgba(255, 255, 255, 0) 36%),
+    radial-gradient(90% 90% at 92% 108%, rgba(255, 193, 228, 0.18), transparent 55%);
+  mix-blend-mode: screen;
+}
+
+.sv-card--innercircle .sv-card__grain {
+  opacity: 0.32;
+  mix-blend-mode: soft-light;
+}
+
+.sv-card--innercircle .sv-card__glyph {
+  top: 46%;
+  right: 8.6cqw;
+  font-size: 27cqw;
+  font-weight: 600;
+  text-shadow: 0 0 3.2cqw rgba(191, 236, 255, 0.26);
+}
+
+.sv-card--innercircle .sv-card__name {
+  width: max-content;
+  max-width: 100%;
+  padding-right: 0.2em;
+  font-size: 7.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  background: linear-gradient(112deg, #ffffff 0%, #bffbf0 24%, #e4dcff 49%, #ffd8ec 72%, #fff1cd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0.22cqw 0.6cqw rgba(2, 10, 32, 0.64)) drop-shadow(0 0 1.6cqw rgba(153, 230, 255, 0.22));
+}
+
+.sv-card--innercircle .sv-card__monogram {
+  color: #f0fdff;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.36), transparent 50%),
+    linear-gradient(140deg, rgba(108, 234, 218, 0.23), rgba(174, 146, 255, 0.22), rgba(255, 172, 214, 0.2));
+  box-shadow: inset 0 0 2cqw rgba(222, 245, 255, 0.26), 0 0 2cqw rgba(161, 227, 248, 0.15);
+}
+
+.sv-card--innercircle .sv-card__series {
+  color: #c7f5ee;
+}
+
+.sv-card--innercircle .sv-card__chip {
+  background:
+    radial-gradient(circle at 24% 24%, rgba(255, 255, 255, 0.95), transparent 34%),
+    linear-gradient(135deg, #b9fbea 0%, #9fbbff 31%, #f2e8ff 50%, #e7a9e2 69%, #ffe3b5 100%);
+  box-shadow:
+    inset 0 0 0 0.17cqw rgba(255, 255, 255, 0.65),
+    inset 0 -0.5cqw 0.7cqw rgba(45, 47, 109, 0.25),
+    0 0 1.5cqw rgba(181, 238, 255, 0.38);
+}
+
+.sv-card--innercircle .sv-card__number-value,
+.sv-card--innercircle .sv-card__holder-name {
+  text-shadow: 0 0.12cqw 0.36cqw rgba(0, 4, 22, 0.55);
+}
+
+.sv-card--innercircle .sv-card__holder {
+  margin-left: 0;
+}
+
+.sv-card--innercircle .sv-card__number {
+  margin-right: auto;
+}
+
+.sv-card__holder--serial {
+  margin-left: 2cqw;
+}
+
+/* Public sealed variant: the real inner-circle face is reserved for the ten holders */
+.sv-card.is-sealed .sv-card__surface {
+  filter: saturate(0.76) brightness(0.82);
+}
+
+.sv-card.is-sealed .sv-card__art {
+  opacity: 0.74;
+  filter: blur(0.06cqw);
+}
+
+.sv-card.is-sealed .sv-card__glyph {
+  opacity: 0.34;
+}
+
+.sv-card.is-sealed .sv-card__edition {
+  font-size: 1.32cqw;
+  color: #e6dfc4;
+}
+
+.sv-card__seal {
+  position: absolute;
+  z-index: 4;
+  top: 43%;
+  right: 11.4cqw;
+  display: grid;
+  place-items: center;
+  width: 20.5cqw;
+  height: 20.5cqw;
+  transform: translateY(-50%);
+  border: 0.2cqw solid rgba(240, 225, 189, 0.62);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 247, 226, 0.2), transparent 44%),
+    radial-gradient(circle at 50% 50%, rgba(19, 38, 55, 0.52) 0%, rgba(7, 20, 32, 0.76) 100%);
+  box-shadow:
+    0 0 0 0.9cqw rgba(236, 221, 182, 0.07),
+    0 0 0 1.05cqw rgba(236, 221, 182, 0.15),
+    0 0 3.6cqw rgba(156, 218, 244, 0.28),
+    inset 0 0 2.6cqw rgba(187, 233, 255, 0.2);
+  backdrop-filter: blur(0.7cqw);
+}
+
+.sv-card__seal::before {
+  content: "";
+  position: absolute;
+  inset: 1.45cqw;
+  border: 0.12cqw dashed rgba(240, 225, 189, 0.45);
+  border-radius: 50%;
+}
+
+.sv-card__seal span {
+  font-family: var(--font-serif);
+  font-size: 9cqw;
+  font-weight: 600;
+  line-height: 1;
+  color: #f8e9c7;
+  text-shadow: 0 0 2.2cqw rgba(246, 217, 159, 0.45);
+}
+
+.sv-card.is-sealed .sv-card__tagline {
+  color: #ede6d1;
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   Locked preview (locked higher regular tiers in the member album)
+   ========================================================================== */
+.sv-card.is-locked .sv-card__surface {
+  filter: saturate(0.42) brightness(0.7) contrast(0.96);
+}
+
+.sv-card.is-locked .sv-card__surface::after {
+  background: linear-gradient(175deg, rgba(7, 24, 19, 0.08) 0%, rgba(7, 24, 19, 0.42) 100%);
+  mix-blend-mode: multiply;
+}
+
+.sv-card.is-locked .sv-card__grain,
+.sv-card.is-locked .sv-card__glyph {
+  opacity: 0.5;
+}
+
+.sv-card.is-locked .sv-card__content {
+  opacity: 0.88;
+}
+
+.sv-card.is-locked .sv-card__edition {
+  visibility: hidden;
+}
+
+.sv-card__lock {
+  position: absolute;
+  top: 5.15cqw;
+  right: 6.2cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 1.05cqw 1.8cqw 1.05cqw 1.5cqw;
+  border: 0.12cqw solid rgba(243, 228, 192, 0.4);
+  border-radius: 99cqw;
+  font-family: var(--font-sans);
+  font-size: 1.55cqw;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: #f8efd9;
+  background: rgba(6, 24, 19, 0.56);
+  box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(0.7cqw);
+}
+
+.sv-card__lock svg {
+  width: 2.55cqw;
+  height: 2.55cqw;
+  flex: 0 0 auto;
+}
+
+/* ==========================================================================
+   Pending / not-yet-activated card
+   ========================================================================== */
+.sv-card--pending {
+  --card-ink: #f2ead7;
+  --card-title: #faf2df;
+  --card-soft: rgba(235, 223, 194, 0.76);
+  --card-accent: #deccA2;
+  --card-line: rgba(232, 211, 168, 0.44);
+  --card-edge: rgba(236, 217, 173, 0.34);
+  --card-glyph: rgba(234, 222, 186, 0.09);
+  --card-title-shadow: rgba(0, 20, 15, 0.5);
+  --card-bg:
+    radial-gradient(95% 130% at 82% 18%, rgba(222, 196, 143, 0.17) 0%, rgba(130, 146, 118, 0.06) 36%, transparent 55%),
+    radial-gradient(100% 120% at 8% 100%, rgba(4, 24, 19, 0.85), transparent 62%),
+    linear-gradient(135deg, #153b30 0%, #0d2b22 50%, #071b16 100%);
+}
+
+.sv-card--pending .sv-card__name {
+  font-size: 6.3cqw;
+  letter-spacing: 0.11em;
+}
+
+.sv-card--pending .sv-card__surface {
+  box-shadow:
+    0 3.6cqw 7.6cqw -1.8cqw rgba(3, 15, 12, 0.6),
+    0 1.1cqw 2.4cqw rgba(3, 15, 12, 0.3),
+    inset 0 0 0 0.22cqw var(--card-edge);
+}
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sv-card--interactive {
+    transform: none;
+    transition: none;
+  }
+
+  .sv-card--interactive .sv-card__sheen {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   2026 高定卡面 · 螺钿金线（Ornate Lacquer & Filigree Edition）
+   在同一容器查询坐标系内叠加：双层金线边框、四角卷草纹、日冕曼陀罗、
+   贝母珠光与星屑，让六张卡从“平面渐变”升级为可以收藏的珠宝感卡面。
+   ========================================================================== */
+.sv-card {
+  --card-filigree: rgba(244, 225, 180, 0.58);
+  --card-filigree-soft: rgba(244, 225, 180, 0.24);
+  --card-halo: rgba(244, 216, 154, 0.17);
+  --card-halo-strong: rgba(255, 224, 158, 0.34);
+  --card-rim: rgba(250, 231, 190, 0.68);
+  --card-rim-dark: rgba(111, 76, 28, 0.42);
+  --card-spark: rgba(255, 244, 208, 0.86);
+}
+
+.sv-card__surface {
+  border-radius: 4.1cqw;
+  box-shadow:
+    0 4.4cqw 9cqw -2.2cqw rgba(4, 15, 12, 0.68),
+    0 1.3cqw 2.8cqw rgba(3, 15, 12, 0.34),
+    0 0 0 0.18cqw rgba(255, 238, 198, 0.25),
+    inset 0 0 0 0.24cqw var(--card-edge),
+    inset 0 0 2.8cqw rgba(255, 233, 181, 0.09);
+}
+
+.sv-card--interactive:hover .sv-card__surface {
+  box-shadow:
+    0 5.4cqw 10.5cqw -2.4cqw rgba(4, 15, 12, 0.72),
+    0 1.6cqw 3.4cqw rgba(3, 15, 12, 0.36),
+    0 0 0 0.18cqw rgba(255, 238, 198, 0.36),
+    inset 0 0 0 0.24cqw var(--card-edge),
+    inset 0 0 3.2cqw rgba(255, 233, 181, 0.13);
+}
+
+/* Double hairline frame + fine engraved gold thread */
+.sv-card__lattice {
+  position: absolute;
+  inset: 2.6cqw;
+  z-index: 2;
+  pointer-events: none;
+  border: 0.14cqw solid var(--card-filigree);
+  border-radius: 2.45cqw;
+  box-shadow:
+    inset 0 0 0 0.55cqw rgba(0, 0, 0, 0.08),
+    inset 0 0 0 0.68cqw var(--card-filigree-soft),
+    0 0 1.8cqw rgba(0, 0, 0, 0.12);
+  opacity: 0.92;
+}
+
+.sv-card__lattice::before {
+  content: "";
+  position: absolute;
+  inset: 1.05cqw;
+  border-radius: 1.55cqw;
+  border: 0.11cqw solid var(--card-filigree-soft);
+  background:
+    radial-gradient(circle at 0 0, var(--card-halo-strong) 0 0.5cqw, transparent 0.62cqw),
+    radial-gradient(circle at 100% 0, var(--card-halo-strong) 0 0.5cqw, transparent 0.62cqw),
+    radial-gradient(circle at 0 100%, var(--card-halo-strong) 0 0.5cqw, transparent 0.62cqw),
+    radial-gradient(circle at 100% 100%, var(--card-halo-strong) 0 0.5cqw, transparent 0.62cqw);
+}
+
+.sv-card__lattice::after {
+  content: "";
+  position: absolute;
+  inset: 1.8cqw;
+  border-radius: 1.05cqw;
+  opacity: 0.75;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 2.1cqw, var(--card-filigree-soft) 2.1cqw 2.2cqw, transparent 2.2cqw 4.2cqw),
+    repeating-linear-gradient(-45deg, transparent 0 2.1cqw, var(--card-filigree-soft) 2.1cqw 2.2cqw, transparent 2.2cqw 4.2cqw);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 19%, transparent 81%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, transparent 19%, transparent 81%, #000 100%);
+}
+
+/* Art-nouveau corner flourishes */
+.sv-card__corner {
+  position: absolute;
+  z-index: 3;
+  width: 14.2cqw;
+  height: 14.2cqw;
+  color: var(--card-filigree);
+  pointer-events: none;
+  filter: drop-shadow(0 0 0.5cqw rgba(0, 0, 0, 0.18));
+  opacity: 0.98;
+}
+
+.sv-card__corner svg { display: block; width: 100%; height: 100%; }
+.sv-card__corner--tl { top: 1.25cqw; left: 1.25cqw; }
+.sv-card__corner--tr { top: 1.25cqw; right: 1.25cqw; transform: scaleX(-1); }
+.sv-card__corner--bl { bottom: 1.25cqw; left: 1.25cqw; transform: scaleY(-1); }
+.sv-card__corner--br { bottom: 1.25cqw; right: 1.25cqw; transform: scale(-1, -1); }
+
+/* Engraved sun-medallion / pearl halo behind the calligraphic crest */
+.sv-card__rosette {
+  position: absolute;
+  z-index: 1;
+  top: 48%;
+  right: 6.5cqw;
+  width: 52cqw;
+  height: 52cqw;
+  margin-top: -26cqw;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    repeating-conic-gradient(from 0deg, var(--card-halo-strong) 0deg 0.7deg, transparent 0.7deg 9deg),
+    radial-gradient(circle, transparent 0 27%, var(--card-halo-strong) 27.4% 27.9%, transparent 28.3% 37%, var(--card-halo) 37.4% 38.4%, transparent 38.8% 47%, var(--card-halo-strong) 47.5% 48%, transparent 48.5% 62%, var(--card-halo) 62.4% 63.2%, transparent 63.7%);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 22%, #000 23% 68%, transparent 69%);
+  mask-image: radial-gradient(circle, transparent 0 22%, #000 23% 68%, transparent 69%);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 1.4cqw rgba(255, 229, 165, 0.16));
+  animation: svRosetteTurn 60s linear infinite;
+}
+
+.sv-card__rosette::before,
+.sv-card__rosette::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 0.14cqw dashed var(--card-halo-strong);
+}
+
+.sv-card__rosette::after {
+  inset: 16%;
+  border-style: solid;
+  border-color: var(--card-halo);
+}
+
+@keyframes svRosetteTurn {
+  to { transform: rotate(360deg); }
+}
+
+/* Tiny foil stars drifting across the card edge */
+.sv-card__sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  color: var(--card-spark);
+  text-shadow: 0 0 0.9cqw rgba(255, 235, 181, 0.75);
+}
+
+.sv-card__sparkles i {
+  position: absolute;
+  font-style: normal;
+  font-size: 1.35cqw;
+  line-height: 1;
+  opacity: 0.8;
+  animation: svStarTwinkle 5.8s ease-in-out infinite;
+}
+
+.sv-card__sparkles i:nth-child(1) { top: 13%; left: 47%; font-size: 1.1cqw; animation-delay: -1.2s; }
+.sv-card__sparkles i:nth-child(2) { top: 36%; left: 54%; font-size: 1.8cqw; opacity: 0.55; animation-delay: -3s; }
+.sv-card__sparkles i:nth-child(3) { top: 16%; right: 22%; font-size: 1.45cqw; animation-delay: -2s; }
+.sv-card__sparkles i:nth-child(4) { bottom: 12%; left: 53%; font-size: 1.9cqw; opacity: 0.5; animation-delay: -4.2s; }
+.sv-card__sparkles i:nth-child(5) { bottom: 19%; right: 11%; font-size: 1.15cqw; animation-delay: -0.5s; }
+
+@keyframes svStarTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.82) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.12) rotate(18deg); }
+}
+
+.sv-card__glyph {
+  z-index: 2;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 1.2cqw rgba(255, 236, 193, 0.12));
+}
+
+.sv-card__content { z-index: 5; }
+.sv-card__monogram {
+  box-shadow: 0 0 0 0.18cqw var(--card-filigree), 0 0 0 0.55cqw rgba(0, 0, 0, 0.12), inset 0 0 1.2cqw rgba(255, 245, 214, 0.22) !important;
+}
+
+/* Theme 01 · 青岚：翡翠琉璃 + 孔雀羽金线 */
+.sv-card--qinglan {
+  --card-filigree: rgba(251, 226, 171, 0.68);
+  --card-filigree-soft: rgba(243, 215, 156, 0.27);
+  --card-halo: rgba(241, 215, 159, 0.14);
+  --card-halo-strong: rgba(252, 230, 178, 0.34);
+  --card-spark: rgba(255, 242, 199, 0.9);
+}
+.sv-card--qinglan .sv-card__surface {
+  background:
+    radial-gradient(ellipse 56% 80% at 87% 16%, rgba(163, 236, 199, 0.28), transparent 68%),
+    radial-gradient(ellipse 70% 110% at 10% 100%, rgba(2, 39, 30, 0.56), transparent 70%),
+    linear-gradient(132deg, #0d594a 0%, #0a443c 32%, #0b6a58 58%, #073c35 100%);
+}
+.sv-card--qinglan .sv-card__art { opacity: 0.86; }
+
+/* Theme 02 · 知味：鎏金宣纸 + 茶枝螺钿 */
+.sv-card--zhiwei {
+  --card-filigree: rgba(145, 101, 44, 0.65);
+  --card-filigree-soft: rgba(151, 110, 55, 0.25);
+  --card-halo: rgba(149, 110, 54, 0.11);
+  --card-halo-strong: rgba(160, 117, 56, 0.28);
+  --card-spark: rgba(155, 112, 48, 0.74);
+}
+.sv-card--zhiwei .sv-card__surface {
+  background:
+    radial-gradient(ellipse 62% 96% at 12% 8%, rgba(255, 252, 239, 0.96), transparent 70%),
+    radial-gradient(ellipse 64% 90% at 92% 82%, rgba(203, 166, 94, 0.34), transparent 72%),
+    linear-gradient(132deg, #f3e8cd 0%, #ecdcb8 40%, #f8eed5 64%, #dfc894 100%);
+}
+.sv-card--zhiwei .sv-card__glyph { color: rgba(105, 74, 35, 0.07); }
+.sv-card--zhiwei .sv-card__grain { opacity: 0.28; }
+
+/* Theme 03 · 金宴：祖母绿漆器 + 青铜日冕 */
+.sv-card--jinyan {
+  --card-filigree: rgba(255, 224, 153, 0.76);
+  --card-filigree-soft: rgba(250, 216, 143, 0.3);
+  --card-halo: rgba(255, 211, 127, 0.17);
+  --card-halo-strong: rgba(255, 225, 157, 0.4);
+  --card-spark: rgba(255, 241, 199, 0.94);
+}
+.sv-card--jinyan .sv-card__surface {
+  background:
+    radial-gradient(ellipse 56% 88% at 82% 24%, rgba(229, 190, 102, 0.34), transparent 62%),
+    radial-gradient(ellipse 72% 110% at 10% 100%, rgba(1, 45, 36, 0.62), transparent 70%),
+    linear-gradient(132deg, #0d4d3f 0%, #0b3a30 36%, #115a47 61%, #052c25 100%);
+}
+
+/* Theme 04 · 玄玉：黑曜墨玉 + 冰裂金丝 */
+.sv-card--xuanyu {
+  --card-filigree: rgba(225, 211, 172, 0.63);
+  --card-filigree-soft: rgba(198, 221, 199, 0.22);
+  --card-halo: rgba(95, 217, 183, 0.12);
+  --card-halo-strong: rgba(148, 234, 208, 0.29);
+  --card-spark: rgba(211, 245, 228, 0.86);
+}
+.sv-card--xuanyu .sv-card__surface {
+  background:
+    radial-gradient(ellipse 58% 88% at 84% 14%, rgba(72, 178, 146, 0.3), transparent 64%),
+    radial-gradient(ellipse 58% 84% at 4% 96%, rgba(15, 70, 59, 0.54), transparent 70%),
+    linear-gradient(132deg, #092b27 0%, #051e1c 36%, #0b3a32 62%, #041514 100%);
+}
+
+/* Theme 05 · 至臻典藏：曜石黑金 + 星轨金箔 */
+.sv-card--legend {
+  --card-filigree: rgba(255, 224, 153, 0.8);
+  --card-filigree-soft: rgba(245, 205, 125, 0.3);
+  --card-halo: rgba(250, 203, 105, 0.15);
+  --card-halo-strong: rgba(255, 222, 143, 0.4);
+  --card-spark: rgba(255, 239, 188, 0.95);
+}
+.sv-card--legend .sv-card__surface {
+  background:
+    radial-gradient(ellipse 58% 84% at 82% 18%, rgba(193, 148, 63, 0.32), transparent 62%),
+    radial-gradient(ellipse 52% 80% at 45% 50%, rgba(54, 46, 29, 0.3), transparent 76%),
+    linear-gradient(132deg, #16140e 0%, #0b0b09 38%, #1e1a11 65%, #080806 100%);
+}
+.sv-card--legend .sv-card__grain { opacity: 0.32; }
+
+/* Theme 06 · 藏境：极光贝母 + 星云幻彩 */
+.sv-card--innercircle {
+  --card-filigree: rgba(255, 239, 208, 0.82);
+  --card-filigree-soft: rgba(255, 233, 207, 0.32);
+  --card-halo: rgba(215, 174, 255, 0.16);
+  --card-halo-strong: rgba(255, 207, 231, 0.36);
+  --card-spark: rgba(255, 250, 224, 0.95);
+}
+.sv-card--innercircle .sv-card__surface {
+  background:
+    radial-gradient(ellipse 46% 78% at 16% 16%, rgba(87, 232, 203, 0.48), transparent 68%),
+    radial-gradient(ellipse 48% 78% at 84% 22%, rgba(166, 129, 252, 0.52), transparent 68%),
+    radial-gradient(ellipse 60% 72% at 72% 92%, rgba(255, 155, 205, 0.42), transparent 70%),
+    radial-gradient(ellipse 46% 68% at 25% 90%, rgba(108, 185, 255, 0.32), transparent 70%),
+    linear-gradient(132deg, #103e3f 0%, #182a54 38%, #2c245b 64%, #1b1b41 100%);
+}
+.sv-card--innercircle .sv-card__rosette { opacity: 1; animation-duration: 38s; }
+.sv-card--innercircle .sv-card__lattice { box-shadow: inset 0 0 0 0.55cqw rgba(0, 0, 0, 0.06), inset 0 0 0 0.68cqw rgba(255, 240, 211, 0.42), 0 0 2.4cqw rgba(226, 179, 255, 0.26); }
+
+/* Locked / sealed editions remain mysterious: dim the engraved metal, keep the aura. */
+.sv-card.is-locked .sv-card__rosette,
+.sv-card.is-sealed .sv-card__rosette { opacity: 0.42; }
+.sv-card.is-locked .sv-card__corner,
+.sv-card.is-locked .sv-card__lattice { opacity: 0.52; }
+.sv-card.is-sealed .sv-card__corner,
+.sv-card.is-sealed .sv-card__lattice { opacity: 0.72; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-card__rosette { animation: none; }
+  .sv-card__sparkles i { animation: none; opacity: 0.65; }
+}
+
+/* ==========================================================================
+   至尊三阶 · 玄玉 / 至臻典藏 / 藏境
+   更高密度的金属浮雕、皇冠日冕、宝石镶钉与多层螺钿珠光，
+   让高阶卡不只是颜色更深，而是材质、纹样与光的层次都更尊贵。
+   ========================================================================== */
+.sv-card__corona {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.96;
+}
+
+.sv-card__corona::before,
+.sv-card__corona::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.sv-card__corona::before {
+  top: -24cqw;
+  right: -21cqw;
+  width: 82cqw;
+  height: 82cqw;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, var(--crown-ray, rgba(255, 224, 154, 0.46)) 0deg 0.55deg, transparent 0.55deg 4.4deg),
+    repeating-conic-gradient(from 0deg, var(--crown-ray, rgba(255, 224, 154, 0.22)) 0deg 0.4deg, transparent 0.4deg 13deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 24%, #000 25% 66%, transparent 67%);
+  mask-image: radial-gradient(circle, transparent 0 24%, #000 25% 66%, transparent 67%);
+  animation: svCrownBreath 10s ease-in-out infinite alternate;
+}
+
+.sv-card__corona::after {
+  left: -20cqw;
+  bottom: -32cqw;
+  width: 84cqw;
+  height: 68cqw;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 100%, transparent 0 48%, var(--crown-arc, rgba(255, 229, 166, 0.42)) 48.5% 49%, transparent 49.5% 57%, var(--crown-arc-soft, rgba(255, 229, 166, 0.18)) 57.5% 58%, transparent 58.5%),
+    repeating-conic-gradient(from -88deg at 50% 100%, var(--crown-ray, rgba(255, 224, 154, 0.3)) 0deg 0.7deg, transparent 0.7deg 5deg);
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, #000 44%, transparent 86%);
+  mask-image: linear-gradient(0deg, #000 0%, #000 44%, transparent 86%);
+}
+
+@keyframes svCrownBreath {
+  from { transform: rotate(-2deg) scale(0.985); opacity: 0.8; }
+  to { transform: rotate(2.5deg) scale(1.025); opacity: 1; }
+}
+
+.sv-card__jewels {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.sv-card__jewels i {
+  position: absolute;
+  width: 1.05cqw;
+  height: 1.05cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fffdf1 0 12%, var(--jewel, #f1d38a) 35%, var(--jewel-deep, #a77a2c) 78%, #fff3c9 100%);
+  box-shadow: 0 0 0 0.22cqw rgba(255, 248, 216, 0.14), 0 0 1.3cqw 0.22cqw var(--jewel-glow, rgba(255, 223, 150, 0.75));
+}
+.sv-card__jewels i::before,
+.sv-card__jewels i::after {
+  content: "";
+  position: absolute;
+  inset: -1.1cqw;
+  border-radius: 50%;
+  border: 0.11cqw solid var(--jewel, #f1d38a);
+  opacity: 0.55;
+}
+.sv-card__jewels i::after { inset: -1.9cqw; opacity: 0.26; }
+.sv-card__jewels i:nth-child(1) { top: 7.4%; left: 50%; }
+.sv-card__jewels i:nth-child(2) { top: 22%; left: 7.2%; width: 0.8cqw; height: 0.8cqw; }
+.sv-card__jewels i:nth-child(3) { top: 17%; right: 7.8%; width: 0.9cqw; height: 0.9cqw; }
+.sv-card__jewels i:nth-child(4) { bottom: 8.2%; left: 38%; width: 0.72cqw; height: 0.72cqw; }
+.sv-card__jewels i:nth-child(5) { bottom: 13%; right: 12%; width: 0.68cqw; height: 0.68cqw; }
+
+/* ---- 04 玄玉 · 墨玉夜宴：冰裂翠玉、双层铂金线、冷光金镶 ---- */
+.sv-card--xuanyu {
+  --crown-ray: rgba(145, 240, 213, 0.4);
+  --crown-arc: rgba(198, 246, 228, 0.47);
+  --crown-arc-soft: rgba(183, 229, 211, 0.19);
+  --jewel: #bdeedb;
+  --jewel-deep: #2f8d79;
+  --jewel-glow: rgba(134, 244, 213, 0.84);
+  --card-filigree: rgba(231, 224, 190, 0.72);
+  --card-filigree-soft: rgba(192, 233, 216, 0.29);
+  --card-halo: rgba(108, 230, 198, 0.15);
+  --card-halo-strong: rgba(169, 246, 222, 0.37);
+  --card-spark: rgba(229, 255, 243, 0.95);
+}
+.sv-card--xuanyu .sv-card__surface {
+  background:
+    radial-gradient(ellipse 47% 74% at 83% 20%, rgba(64, 196, 157, 0.44), transparent 66%),
+    radial-gradient(ellipse 43% 60% at 70% 80%, rgba(28, 118, 108, 0.37), transparent 74%),
+    radial-gradient(ellipse 62% 92% at 0% 100%, rgba(19, 24, 21, 0.88), transparent 70%),
+    linear-gradient(132deg, #061c1a 0%, #062b26 30%, #0a4339 55%, #041513 100%);
+  box-shadow:
+    0 4.8cqw 10cqw -2.2cqw rgba(0, 14, 12, 0.78),
+    0 0 0 0.20cqw rgba(206, 238, 224, 0.35),
+    0 0 0 0.55cqw rgba(8, 36, 31, 0.55),
+    0 0 0 0.67cqw rgba(205, 238, 221, 0.33),
+    inset 0 0 3.8cqw rgba(187, 250, 229, 0.13);
+}
+.sv-card--xuanyu .sv-card__rosette {
+  width: 61cqw;
+  height: 61cqw;
+  margin-top: -30.5cqw;
+  right: 3.5cqw;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(214, 255, 240, 0.36) 0deg 0.55deg, transparent 0.55deg 5.7deg),
+    repeating-conic-gradient(from 3deg, transparent 0deg 8deg, rgba(138, 239, 211, 0.17) 8deg 9deg),
+    radial-gradient(circle, transparent 0 23%, rgba(214, 255, 241, 0.55) 23.4% 24%, transparent 24.5% 33%, rgba(146, 235, 209, 0.25) 33.4% 34.2%, transparent 34.6% 44%, rgba(222, 255, 246, 0.6) 44.4% 45%, transparent 45.4% 58%, rgba(151, 237, 214, 0.3) 58.4% 59.3%, transparent 60%);
+  opacity: 0.95;
+}
+.sv-card--xuanyu .sv-card__glyph {
+  color: transparent;
+  background: linear-gradient(155deg, rgba(234, 255, 247, 0.62), rgba(79, 187, 160, 0.3) 44%, rgba(219, 249, 239, 0.5));
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.84;
+  filter: drop-shadow(0 0 1.8cqw rgba(147, 250, 220, 0.34));
+}
+.sv-card--xuanyu .sv-card__corner { width: 15.4cqw; height: 15.4cqw; color: rgba(233, 226, 190, 0.8); }
+.sv-card--xuanyu .sv-card__corner svg path:nth-child(n+3) { stroke: rgba(157, 246, 220, 0.8); }
+.sv-card--xuanyu .sv-card__lattice { border-color: rgba(233, 225, 188, 0.8); box-shadow: inset 0 0 0 0.55cqw rgba(0, 15, 12, 0.22), inset 0 0 0 0.68cqw rgba(193, 241, 222, 0.46), 0 0 2.9cqw rgba(97, 230, 193, 0.26); }
+.sv-card--xuanyu .sv-card__sparkles i:nth-child(3),
+.sv-card--xuanyu .sv-card__sparkles i:nth-child(5) { color: #d8fff0; font-size: 1.65cqw; }
+
+/* ---- 05 至臻典藏 · 帝王黑金：曜石漆器、鎏金日芒、黑钻金镶 ---- */
+.sv-card--legend {
+  --crown-ray: rgba(255, 217, 133, 0.48);
+  --crown-arc: rgba(255, 228, 163, 0.55);
+  --crown-arc-soft: rgba(255, 219, 141, 0.23);
+  --jewel: #ffe4a1;
+  --jewel-deep: #b07c28;
+  --jewel-glow: rgba(255, 206, 106, 0.9);
+  --card-filigree: rgba(255, 225, 157, 0.88);
+  --card-filigree-soft: rgba(245, 200, 108, 0.35);
+  --card-halo: rgba(255, 199, 91, 0.19);
+  --card-halo-strong: rgba(255, 225, 157, 0.48);
+  --card-spark: rgba(255, 244, 206, 0.99);
+}
+.sv-card--legend .sv-card__surface {
+  background:
+    radial-gradient(ellipse 44% 70% at 82% 24%, rgba(222, 170, 71, 0.4), transparent 64%),
+    radial-gradient(ellipse 45% 62% at 65% 84%, rgba(117, 84, 30, 0.34), transparent 76%),
+    radial-gradient(ellipse 70% 100% at 0% 100%, rgba(0, 0, 0, 0.78), transparent 70%),
+    linear-gradient(132deg, #1d1a11 0%, #0d0b07 34%, #241b0d 58%, #070604 100%);
+  box-shadow:
+    0 5cqw 10.5cqw -2.2cqw rgba(0, 0, 0, 0.78),
+    0 0 0 0.20cqw rgba(255, 226, 165, 0.46),
+    0 0 0 0.56cqw rgba(30, 21, 8, 0.7),
+    0 0 0 0.68cqw rgba(255, 211, 121, 0.46),
+    0 0 4.2cqw rgba(255, 194, 83, 0.16),
+    inset 0 0 4.4cqw rgba(255, 209, 112, 0.15);
+}
+.sv-card--legend .sv-card__rosette {
+  width: 64cqw;
+  height: 64cqw;
+  margin-top: -32cqw;
+  right: 2.2cqw;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255, 237, 190, 0.49) 0deg 0.6deg, transparent 0.6deg 4.8deg),
+    repeating-conic-gradient(from 1.5deg, transparent 0deg 11deg, rgba(255, 203, 105, 0.24) 11deg 12.2deg),
+    radial-gradient(circle, transparent 0 22%, rgba(255, 229, 163, 0.63) 22.4% 23.1%, transparent 23.5% 31%, rgba(255, 193, 88, 0.34) 31.4% 32.2%, transparent 32.6% 42%, rgba(255, 232, 175, 0.72) 42.4% 43.1%, transparent 43.5% 55%, rgba(245, 187, 74, 0.42) 55.4% 56.2%, transparent 56.6% 66%, rgba(255, 235, 187, 0.5) 66.3% 66.9%, transparent 67.3%);
+  opacity: 1;
+  filter: drop-shadow(0 0 2.2cqw rgba(255, 197, 86, 0.42));
+}
+.sv-card--legend .sv-card__rosette::before { inset: 5%; border-style: double; border-width: 0.28cqw; border-color: rgba(255, 229, 167, 0.68); }
+.sv-card--legend .sv-card__rosette::after { inset: 12%; border-color: rgba(255, 214, 131, 0.4); box-shadow: 0 0 0 0.8cqw rgba(255, 205, 106, 0.08); }
+.sv-card--legend .sv-card__glyph {
+  color: transparent;
+  background: linear-gradient(160deg, #fff5d3 0%, #f5d184 24%, #9c6c21 52%, #ffe5a1 75%, #c18e39 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 2.2cqw rgba(255, 200, 94, 0.48));
+}
+.sv-card--legend .sv-card__corner { width: 16.2cqw; height: 16.2cqw; color: rgba(255, 227, 161, 0.93); filter: drop-shadow(0 0 0.7cqw rgba(255, 193, 83, 0.4)); }
+.sv-card--legend .sv-card__lattice { border-color: rgba(255, 224, 154, 0.9); box-shadow: inset 0 0 0 0.55cqw rgba(0, 0, 0, 0.3), inset 0 0 0 0.7cqw rgba(255, 204, 112, 0.48), 0 0 3.2cqw rgba(255, 188, 69, 0.36); }
+.sv-card--legend .sv-card__lattice::before { border-color: rgba(255, 219, 138, 0.4); }
+.sv-card--legend .sv-card__sparkles i { color: #fff0c1; }
+.sv-card--legend .sv-card__sparkles i:nth-child(3),
+.sv-card--legend .sv-card__sparkles i:nth-child(5) { font-size: 1.8cqw; opacity: 0.95; }
+.sv-card--legend .sv-card__sheen {
+  background: linear-gradient(112deg, transparent 34%, rgba(255, 241, 200, 0.11) 41%, rgba(255, 244, 208, 0.4) 48%, rgba(255, 250, 227, 0.58) 50%, rgba(255, 222, 143, 0.18) 55%, transparent 63%);
+}
+
+/* ---- 06 藏境 · 星穹极光：幻彩贝母、虹霓星云、白金光镶 ---- */
+.sv-card--innercircle {
+  --crown-ray: rgba(255, 222, 250, 0.48);
+  --crown-arc: rgba(255, 239, 208, 0.58);
+  --crown-arc-soft: rgba(167, 236, 255, 0.29);
+  --jewel: #fff0f6;
+  --jewel-deep: #9297ff;
+  --jewel-glow: rgba(238, 195, 255, 0.94);
+  --card-filigree: rgba(255, 243, 219, 0.92);
+  --card-filigree-soft: rgba(255, 236, 213, 0.38);
+  --card-halo: rgba(255, 200, 236, 0.16);
+  --card-halo-strong: rgba(225, 242, 255, 0.46);
+  --card-spark: rgba(255, 252, 231, 0.99);
+}
+.sv-card--innercircle .sv-card__surface {
+  background:
+    radial-gradient(ellipse 42% 76% at 13% 14%, rgba(73, 255, 209, 0.58), transparent 66%),
+    radial-gradient(ellipse 48% 82% at 87% 20%, rgba(176, 132, 255, 0.65), transparent 68%),
+    radial-gradient(ellipse 62% 72% at 72% 96%, rgba(255, 142, 204, 0.52), transparent 70%),
+    radial-gradient(ellipse 48% 64% at 24% 94%, rgba(85, 188, 255, 0.44), transparent 72%),
+    radial-gradient(ellipse 44% 58% at 52% 48%, rgba(255, 226, 164, 0.24), transparent 74%),
+    linear-gradient(132deg, #103e3f 0%, #182a54 34%, #342366 62%, #1b1b41 100%);
+  box-shadow:
+    0 5cqw 11cqw -2cqw rgba(4, 11, 21, 0.7),
+    0 0 0 0.20cqw rgba(255, 247, 225, 0.55),
+    0 0 0 0.56cqw rgba(26, 24, 66, 0.5),
+    0 0 0 0.68cqw rgba(244, 228, 255, 0.5),
+    0 0 5.4cqw rgba(191, 149, 255, 0.3),
+    inset 0 0 5cqw rgba(255, 215, 244, 0.18);
+}
+.sv-card--innercircle .sv-card__rosette {
+  width: 68cqw;
+  height: 68cqw;
+  margin-top: -34cqw;
+  right: 0.5cqw;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255, 248, 225, 0.52) 0deg 0.58deg, transparent 0.58deg 4.6deg),
+    repeating-conic-gradient(from 2deg, rgba(150, 255, 233, 0.22) 0deg 4deg, transparent 4deg 9deg, rgba(203, 164, 255, 0.25) 9deg 13deg, transparent 13deg 18deg, rgba(255, 179, 220, 0.22) 18deg 22deg, transparent 22deg 27deg),
+    radial-gradient(circle, transparent 0 22%, rgba(255, 249, 229, 0.7) 22.4% 23.1%, transparent 23.5% 32%, rgba(176, 242, 255, 0.34) 32.4% 33.2%, transparent 33.6% 43%, rgba(255, 239, 220, 0.7) 43.4% 44.1%, transparent 44.5% 56%, rgba(206, 172, 255, 0.44) 56.4% 57.3%, transparent 57.7% 67%, rgba(255, 226, 244, 0.46) 67.3% 68%, transparent 68.4%);
+  opacity: 1;
+  animation-duration: 30s;
+  filter: drop-shadow(0 0 2.6cqw rgba(208, 170, 255, 0.48)) saturate(1.2);
+}
+.sv-card--innercircle .sv-card__rosette::before { border-color: rgba(255, 241, 219, 0.65); border-width: 0.2cqw; }
+.sv-card--innercircle .sv-card__glyph {
+  color: transparent;
+  background: linear-gradient(155deg, #f7fffb 0%, #a5f7e1 23%, #b5bcff 48%, #f2b2e4 72%, #fff3c8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 2.6cqw rgba(205, 190, 255, 0.64));
+}
+.sv-card--innercircle .sv-card__corner { width: 16.8cqw; height: 16.8cqw; color: rgba(255, 247, 227, 0.94); filter: drop-shadow(0 0 0.8cqw rgba(222, 191, 255, 0.58)); }
+.sv-card--innercircle .sv-card__lattice { border-color: rgba(255, 244, 221, 0.94); box-shadow: inset 0 0 0 0.55cqw rgba(11, 12, 47, 0.2), inset 0 0 0 0.7cqw rgba(255, 235, 215, 0.5), 0 0 3.6cqw rgba(200, 165, 255, 0.5); }
+.sv-card--innercircle .sv-card__lattice::before { border-color: rgba(255, 238, 218, 0.48); }
+.sv-card--innercircle .sv-card__corona::before {
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255, 245, 224, 0.46) 0deg 0.55deg, transparent 0.55deg 4.2deg),
+    conic-gradient(from 0deg, rgba(111, 255, 220, 0.27), rgba(157, 167, 255, 0.33), rgba(255, 160, 226, 0.3), rgba(255, 232, 167, 0.28), rgba(111, 255, 220, 0.27));
+}
+.sv-card--innercircle .sv-card__sheen {
+  background: linear-gradient(112deg, transparent 32%, rgba(174, 255, 246, 0.13) 40%, rgba(255, 248, 225, 0.46) 48%, rgba(255, 255, 255, 0.62) 50%, rgba(255, 200, 242, 0.24) 56%, transparent 65%);
+}
+
+.sv-card--xuanyu .sv-card__corona::before { animation-duration: 13s; }
+.sv-card--legend .sv-card__corona::before { animation-duration: 9s; }
+.sv-card--innercircle .sv-card__corona::before { animation-duration: 11s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-card__corona::before { animation: none; }
+}
+
+
+/* ==========================================================================
+   天御 · 九龙鎏金至尊卡 — 云海金龙 · GOLDEN DRAGON IN THE CLOUDS
+   采用用户提供的九爪金龙云海仙宫模板图：青蓝云海、鎏金龙身与月色暖金同色系。
+   ========================================================================== */
+.sv-card--supreme {
+  --card-ink: #fff4d6;
+  --card-title: #fff7df;
+  --card-soft: rgba(255, 240, 204, 0.88);
+  --card-accent: #f3d58e;
+  --card-line: rgba(249, 222, 155, 0.62);
+  --card-edge: rgba(252, 231, 173, 0.92);
+  --card-glyph: transparent;
+  --card-title-shadow: rgba(0, 10, 17, 0.75);
+  --serial-ink: #fff5d7;
+  --serial-glow: rgba(255, 221, 145, 0.92);
+  --card-filigree: rgba(249, 224, 157, 0.5);
+  --card-filigree-soft: rgba(249, 224, 157, 0.22);
+  --card-halo: rgba(249, 224, 157, 0.18);
+  --card-halo-strong: rgba(255, 241, 193, 0.58);
+  --crown-ray: rgba(255, 232, 164, 0.4);
+  --crown-arc: rgba(255, 232, 164, 0.32);
+  --crown-arc-soft: rgba(255, 232, 164, 0.16);
+  --jewel: #ffe7a5;
+  --jewel-deep: #a3691b;
+  --jewel-glow: rgba(255, 217, 117, 0.7);
+  --card-bg:
+    radial-gradient(70% 85% at 66% 20%, rgba(255, 226, 146, 0.5) 0%, transparent 55%),
+    radial-gradient(90% 100% at 22% 10%, rgba(59, 139, 142, 0.55) 0%, transparent 60%),
+    linear-gradient(140deg, #062a35 0%, #0c4850 42%, #1d3d47 68%, #071e29 100%);
+}
+
+.sv-card--supreme .sv-card__surface {
+  background: var(--card-bg);
+  box-shadow:
+    0 4cqw 9cqw -1.8cqw rgba(0, 11, 19, 0.86),
+    0 0 5.2cqw rgba(246, 197, 94, 0.26),
+    0 0 8cqw rgba(33, 151, 156, 0.17),
+    inset 0 0 0 0.22cqw var(--card-edge),
+    inset 0 0 4.2cqw rgba(255, 220, 140, 0.14);
+}
+
+.sv-card--supreme .sv-card__surface::before {
+  content: "";
+  position: absolute;
+  inset: 2.7cqw;
+  z-index: 4;
+  pointer-events: none;
+  border: 0.16cqw solid rgba(251, 225, 159, 0.58);
+  border-radius: 3.1cqw;
+  box-shadow: 0 0 0 0.28cqw rgba(1, 18, 27, 0.22), inset 0 0 2.8cqw rgba(1, 17, 24, 0.26);
+}
+
+.sv-card--supreme .sv-card__surface::after {
+  background:
+    linear-gradient(112deg, rgba(255, 245, 211, 0.21) 0%, rgba(255, 239, 190, 0.06) 20%, rgba(255, 255, 255, 0) 40%),
+    radial-gradient(88% 90% at 88% 104%, rgba(255, 216, 124, 0.17), transparent 56%);
+  mix-blend-mode: screen;
+}
+
+.sv-card--supreme .sv-card__grain {
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+}
+
+.sv-card--supreme .sv-card__rosette,
+.sv-card--supreme .sv-card__corona,
+.sv-card--supreme .sv-card__glyph { display: none; }
+
+/* Template artwork: full-bleed dragon clouds, with quiet dark lower/left veils for readable copy */
+.sv-card--supreme .sv-card__art { overflow: hidden; }
+.sv-card--supreme .sv-card__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(2, 15, 23, 0.58) 0%, rgba(2, 15, 23, 0.06) 21%, transparent 39%, rgba(2, 13, 21, 0.12) 52%, rgba(2, 12, 20, 0.7) 75%, rgba(1, 8, 14, 0.94) 100%),
+    linear-gradient(90deg, rgba(1, 13, 22, 0.5) 0%, rgba(1, 13, 22, 0.18) 35%, transparent 61%),
+    radial-gradient(82% 72% at 69% 23%, rgba(255, 215, 117, 0.12), transparent 65%);
+}
+.sv-card--supreme .sv-card__supreme-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  user-select: none;
+  pointer-events: none;
+  filter: saturate(1.04) contrast(1.03);
+}
+
+.sv-card--supreme .sv-card__content { z-index: 5; }
+
+/* Title sits low over the darker cloud sea; the dragon and moon remain the hero above */
+.sv-card--supreme .sv-card__middle {
+  position: absolute;
+  left: 6.6cqw;
+  right: 6.6cqw;
+  bottom: 16.9cqw;
+  padding-bottom: 0;
+}
+.sv-card--supreme .sv-card__series { color: #f5dca2; opacity: 1; text-shadow: 0 0.14cqw 0.5cqw rgba(0, 7, 13, 0.8); }
+.sv-card--supreme .sv-card__name {
+  width: max-content;
+  max-width: 100%;
+  padding-right: 0.08em;
+  font-size: 6.1cqw;
+  font-weight: 700;
+  line-height: 1.23;
+  letter-spacing: 0.1em;
+  color: transparent;
+  background: linear-gradient(112deg, #fffdf0 0%, #ffeab0 27%, #ecbf64 48%, #fff0bc 69%, #e8b75b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0.18cqw 0.45cqw rgba(0, 9, 15, 0.86)) drop-shadow(0 0.35cqw 0.9cqw rgba(0, 7, 13, 0.58));
+}
+.sv-card--supreme .sv-card__tagline {
+  margin-top: 0.85cqw;
+  color: #f5e0b0;
+  opacity: 1;
+  text-shadow: 0 0.15cqw 0.5cqw rgba(0, 7, 13, 0.85);
+}
+.sv-card--supreme .sv-card__brand-copy strong { color: #fff6dc; text-shadow: 0 0.14cqw 0.42cqw rgba(0, 7, 13, 0.8); }
+.sv-card--supreme .sv-card__brand-copy small { color: #f6dc9f; opacity: 0.88; text-shadow: 0 0.12cqw 0.36cqw rgba(0, 7, 13, 0.75); }
+.sv-card--supreme .sv-card__edition { color: #ffe7ad; opacity: 0.96; text-shadow: 0 0.12cqw 0.4cqw rgba(0, 7, 13, 0.8); }
+.sv-card--supreme .sv-card__monogram {
+  color: #fff9e4;
+  border-color: rgba(255, 235, 176, 0.72);
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 250, 222, 0.42), transparent 48%),
+    linear-gradient(140deg, rgba(185, 145, 65, 0.92), rgba(72, 62, 34, 0.9));
+  box-shadow: inset 0 0 1.6cqw rgba(255, 239, 178, 0.28), 0 0.35cqw 0.9cqw rgba(0, 8, 14, 0.5);
+}
+.sv-card--supreme .sv-card__chip {
+  background:
+    radial-gradient(circle at 24% 24%, rgba(255, 255, 234, 0.95), transparent 34%),
+    linear-gradient(135deg, #fff0bb 0%, #c9912f 33%, #f8e3a0 52%, #a66e1c 72%, #f1cf74 100%);
+  box-shadow:
+    inset 0 0 0 0.17cqw rgba(255, 249, 222, 0.72),
+    inset 0 -0.5cqw 0.7cqw rgba(55, 39, 6, 0.32),
+    0 0.35cqw 0.9cqw rgba(0, 7, 13, 0.55);
+}
+.sv-card--supreme .sv-card__label { color: #f0d697; opacity: 0.92; text-shadow: 0 0.12cqw 0.36cqw rgba(0, 6, 12, 0.78); }
+.sv-card--supreme .sv-card__number-value,
+.sv-card--supreme .sv-card__holder-name {
+  color: #fff7e2;
+  text-shadow: 0 0.14cqw 0.42cqw rgba(0, 7, 13, 0.86);
+}
+.sv-card--supreme .sv-card__corner {
+  color: rgba(252, 226, 163, 0.78);
+  filter: drop-shadow(0 0 0.8cqw rgba(255, 215, 117, 0.32));
+}
+.sv-card--supreme .sv-card__lattice {
+  border-color: rgba(250, 225, 158, 0.68);
+  box-shadow:
+    inset 0 0 0 0.55cqw rgba(1, 16, 25, 0.22),
+    inset 0 0 0 0.7cqw rgba(255, 234, 173, 0.26),
+    0 0 3.4cqw rgba(255, 204, 99, 0.2);
+}
+.sv-card--supreme .sv-card__lattice::before { border-color: rgba(250, 225, 158, 0.4); }
+.sv-card--supreme .sv-card__sheen {
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 249, 218, 0.1) 42%,
+    rgba(255, 249, 218, 0.36) 48%,
+    rgba(255, 253, 234, 0.58) 50%,
+    rgba(255, 229, 161, 0.16) 55%,
+    transparent 63%
+  );
+}
+
+.sv-member-art .sv-card--supreme .sv-card__name {
+  font-size: 5.6cqw;
+  letter-spacing: 0.07em;
+}

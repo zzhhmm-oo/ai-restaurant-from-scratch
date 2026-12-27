@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-locale="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="悠然融合菜餐厅经营管理后台：预订、菜品与订单管理。">
+  <meta name="theme-color" content="#14324a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>悠然 · 经营管理后台</title>
+  <link rel="icon" href="/assets/brand/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css?v=20261225-events-v16">
+  <link rel="stylesheet" href="/stored-value/integration.css?v=20261226-v6-infinite">
+</head>
+<body class="admin-body">
+  <!-- 登录页 -->
+  <div class="login-shell" id="loginView">
+    <section class="login-visual">
+      <a class="brand brand-light login-brand" href="/">
+        <img class="brand-mark" src="/assets/brand/youran-badge-sm.png" width="48" height="48" alt="" aria-hidden="true">
+        <span class="brand-copy">
+          <span class="brand-name" data-i18n="brand.name">悠然</span>
+          <span class="brand-tagline" data-i18n="brand.tagline">融合百味 · 悠然自得</span>
+        </span>
+      </a>
+
+      <div class="login-visual-content">
+        <p class="eyebrow light" data-i18n="admin.login.eyebrow">YOURAN · ADMIN</p>
+        <h1 data-i18n="admin.login.title">经营管理后台</h1>
+        <p class="login-lede" data-i18n="admin.login.subtitle">管理预订、菜单与订单，让每一次服务从容有序。</p>
+
+        <div class="login-art" aria-hidden="true">
+          <span class="login-art-orbit"></span>
+          <img class="login-art-logo" src="/assets/brand/youran-badge.png" width="280" height="280" alt="">
+          <span class="login-art-caption">YOURAN · SHANGHAI</span>
+        </div>
+      </div>
+
+      <p class="login-visual-foot">
+        <span aria-hidden="true">✦</span>
+        <span data-i18n="footer.tagline">把百味写进菜单，把自在留在悠然。</span>
+      </p>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-topbar">
+        <button class="lang-toggle js-lang-toggle" type="button" aria-label="切换至英文" data-i18n-aria-label="common.switchLanguage">
+          <span class="js-lang-label">EN</span>
+        </button>
+        <a class="admin-back-link" href="/">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="admin.header.viewSite">查看官网</span>
+        </a>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-mark" aria-hidden="true">
+          <img src="/assets/brand/youran-badge-sm.png" width="54" height="54" alt="">
+        </div>
+        <p class="eyebrow" data-i18n="admin.login.eyebrow">YOURAN · ADMIN</p>
+        <h2 data-i18n="admin.login.title">经营管理后台</h2>
+        <p class="login-card-subtitle" data-i18n="admin.login.subtitle">管理预订、菜单与订单，让每一次服务从容有序。</p>
+
+        <p style="margin:12px 0;font-size:14px">本机演示账号 · Local credentials<br><code>data/local-accounts.json</code></p>
+        <form class="login-form" id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginUsername" data-i18n="admin.login.username">用户名</label>
+            <input id="loginUsername" name="username" type="text" autocomplete="username" maxlength="60" placeholder="请输入管理员用户名" data-i18n-placeholder="admin.login.usernamePlaceholder" required>
+          </div>
+          <div class="field">
+            <label for="loginPassword" data-i18n="admin.login.password">密码</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="100" placeholder="请输入管理员密码" data-i18n-placeholder="admin.login.passwordPlaceholder" required>
+          </div>
+          <p class="form-error" id="loginError" role="alert" hidden></p>
+          <button class="btn btn-gold btn-block" id="loginBtn" type="submit" data-i18n="admin.login.submit">登录后台</button>
+        </form>
+
+      </div>
+
+    </section>
+  </div>
+
+  <!-- 管理后台 -->
+  <div class="admin-shell" id="dashboardView" hidden>
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <a class="brand admin-brand" href="/">
+          <img class="brand-mark" src="/assets/brand/youran-badge-sm.png" width="48" height="48" alt="" aria-hidden="true">
+          <span class="brand-copy">
+            <span class="brand-name" data-i18n="brand.name">悠然</span>
+            <span class="brand-tagline" data-i18n="admin.header.title">悠然管理后台</span>
+          </span>
+        </a>
+
+        <div class="admin-header-actions">
+          <span class="admin-header-note" data-i18n="admin.header.subtitle">今日事，今日毕。</span>
+          <button class="lang-toggle js-lang-toggle" type="button" aria-label="切换至英文" data-i18n-aria-label="common.switchLanguage">
+            <span class="js-lang-label">EN</span>
+          </button>
+          <a class="admin-ghost-link" href="/">
+            <span aria-hidden="true">↗</span>
+            <span data-i18n="admin.header.viewSite">查看官网</span>
+          </a>
+          <button class="admin-logout" id="logoutBtn" type="button">
+            <span aria-hidden="true">⏻</span>
+            <span data-i18n="admin.header.logout">退出登录</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <p class="sidebar-label" data-i18n="admin.header.title">悠然管理后台</p>
+        <nav class="admin-nav" aria-label="后台导航" data-i18n-aria-label="nav.mainLabel">
+          <button class="admin-nav-btn is-active" type="button" data-admin-view="reservations">
+            <span class="admin-nav-icon" aria-hidden="true">📅</span>
+            <span class="admin-nav-text" data-i18n="admin.tabs.reservations">预订管理</span>
+            <span class="admin-nav-count" id="reservationTabCount">0</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-view="menu">
+            <span class="admin-nav-icon" aria-hidden="true">🍽️</span>
+            <span class="admin-nav-text" data-i18n="admin.tabs.menu">菜品管理</span>
+            <span class="admin-nav-count" id="menuTabCount">0</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-view="categories">
+            <span class="admin-nav-icon" aria-hidden="true">🏷️</span>
+            <span class="admin-nav-text" data-i18n="admin.tabs.categories">分类管理</span>
+            <span class="admin-nav-count" id="categoryTabCount">0</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-view="orders">
+            <span class="admin-nav-icon" aria-hidden="true">🧾</span>
+            <span class="admin-nav-text" data-i18n="admin.tabs.orders">点餐记录</span>
+            <span class="admin-nav-count" id="orderTabCount">0</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-view="chefRequests">
+            <span class="admin-nav-icon" aria-hidden="true">📞</span>
+            <span class="admin-nav-text" data-i18n="admin.tabs.chefRequests">主厨留言</span>
+            <span class="admin-nav-count" id="chefRequestTabCount">0</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-view="wallet">
+            <span class="admin-nav-icon" aria-hidden="true">💰</span>
+            <span class="admin-nav-text" data-i18n="admin.tabs.wallet">营业流水</span>
+            <span class="admin-nav-count" id="walletTabCount">0</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-view="members" id="membersNavBtn">
+            <span class="admin-nav-icon" aria-hidden="true">👑</span>
+            <span class="admin-nav-text" data-i18n="adminMembers.tab">会员管理</span>
+            <span class="admin-nav-count" id="memberTabCount">0</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-view="events" id="eventsNavBtn">
+            <span class="admin-nav-icon" aria-hidden="true">🎉</span>
+            <span class="admin-nav-text" data-i18n="adminEvents.tab">私享活动</span>
+            <span class="admin-nav-count" id="eventsTabCount">2</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-view="notifications" id="notificationsNavBtn">
+            <span class="admin-nav-icon" aria-hidden="true">📣</span>
+            <span class="admin-nav-text" data-i18n="adminNotifications.tab">活动通知</span>
+            <span class="admin-nav-count" id="notificationsTabCount">0</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-view="storedValue" id="storedValueNavBtn" title="储值账房：订单核销、退款撤销、会员余额、对账分权（已并入本后台）">
+            <span class="admin-nav-icon" aria-hidden="true">💳</span>
+            <span class="admin-nav-text">储值账房</span>
+            <span class="admin-nav-count" id="storedValueTabCount">储值</span>
+          </button>
+        </nav>
+
+      </aside>
+
+      <main class="admin-main">
+        <!-- 预订管理 -->
+        <section class="admin-panel is-active" id="panel-reservations">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="admin.reservations.eyebrow">RESERVATIONS</p>
+              <h1 data-i18n="admin.reservations.title">预订管理</h1>
+              <p data-i18n="admin.reservations.subtitle">查看并管理所有到店预订。</p>
+            </div>
+            <button class="btn btn-outline btn-small" id="refreshReservations" type="button">
+              <span aria-hidden="true">↻</span>
+              <span data-i18n="admin.reservations.refresh">刷新预订</span>
+            </button>
+          </div>
+
+          <div class="panel-meta">
+            <p class="record-count" id="reservationCountLabel"></p>
+            <span class="capacity-note" id="reservationCapacityNote"></span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.reservations.guest">客人</th>
+                  <th data-i18n="admin.reservations.phone">手机号</th>
+                  <th data-i18n="admin.reservations.dateTime">日期 / 时间</th>
+                  <th data-i18n="admin.reservations.party">人数</th>
+                  <th data-i18n="admin.reservations.seat">座位</th>
+                  <th data-i18n="admin.reservations.note">备注</th>
+                  <th data-i18n="admin.reservations.status">状态</th>
+                  <th data-i18n="admin.reservations.createdAt">提交时间</th>
+                  <th class="align-right" data-i18n="admin.reservations.actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="reservationRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 菜品管理 -->
+        <section class="admin-panel" id="panel-menu" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="admin.menuMgmt.eyebrow">MENU</p>
+              <h1 data-i18n="admin.menuMgmt.title">菜品管理</h1>
+              <p data-i18n="admin.menuMgmt.subtitle">维护中英文菜名、描述、分类、价格与标签。</p>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-outline btn-small" id="refreshMenu" type="button">
+                <span aria-hidden="true">↻</span>
+                <span data-i18n="admin.menuMgmt.refresh">刷新菜单</span>
+              </button>
+              <button class="btn btn-gold btn-small" id="addDishBtn" type="button">
+                <span aria-hidden="true">＋</span>
+                <span data-i18n="admin.menuMgmt.add">新增菜品</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-meta">
+            <p class="record-count" id="menuCountLabel"></p>
+          </div>
+
+          <div class="admin-filter-bar" id="adminMenuFilters" role="group" aria-label="按分类筛选菜品" data-i18n-aria-label="admin.menuMgmt.filterLabel"></div>
+
+          <div class="table-wrap">
+            <table class="admin-table menu-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.menuMgmt.name">菜名</th>
+                  <th data-i18n="admin.menuMgmt.category">分类</th>
+                  <th class="price-column" data-i18n="admin.menuMgmt.price">价格（¥）</th>
+                  <th data-i18n="admin.menuMgmt.tags">标签</th>
+                  <th class="align-right" data-i18n="admin.menuMgmt.actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="dishRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 分类管理 -->
+        <section class="admin-panel" id="panel-categories" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="admin.categories.eyebrow">CATEGORIES</p>
+              <h1 data-i18n="admin.categories.title">分类管理</h1>
+              <p data-i18n="admin.categories.subtitle">新增或编辑菜品分类，分类会同步显示在官网菜单和筛选栏。</p>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-outline btn-small" id="refreshCategories" type="button">
+                <span aria-hidden="true">↻</span>
+                <span data-i18n="admin.categories.refresh">刷新分类</span>
+              </button>
+              <button class="btn btn-gold btn-small" id="addCategoryBtn" type="button">
+                <span aria-hidden="true">＋</span>
+                <span data-i18n="admin.categories.add">新增分类</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-meta">
+            <p class="record-count" id="categoryCountLabel"></p>
+          </div>
+          <p class="category-builtin-hint" data-i18n="admin.categories.builtinHint">内置分类可编辑名称、图标和饮品规格，但不能删除。</p>
+
+          <div class="table-wrap">
+            <table class="admin-table category-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.categories.sort">排序</th>
+                  <th data-i18n="admin.categories.name">分类名称</th>
+                  <th data-i18n="admin.categories.drink">饮品规格</th>
+                  <th data-i18n="admin.categories.dishCount">菜品数</th>
+                  <th data-i18n="admin.categories.actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="categoryRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 订单管理 -->
+        <section class="admin-panel" id="panel-orders" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="admin.orders.eyebrow">ORDER RECORDS</p>
+              <h1 data-i18n="admin.orders.title">点餐记录</h1>
+              <p data-i18n="admin.orders.subtitle">按营业日期查询顾客点餐记录，可保存为每日存档并随时回看。</p>
+            </div>
+            <button class="btn btn-outline btn-small" id="refreshOrders" type="button">
+              <span aria-hidden="true">↻</span>
+              <span data-i18n="admin.orders.refresh">刷新订单</span>
+            </button>
+          </div>
+
+          <div class="record-toolbar" id="orderToolbar">
+            <div class="record-date-field">
+              <label for="orderDateFilter" data-i18n="admin.records.dateLabel">营业日期</label>
+              <input type="date" id="orderDateFilter" class="record-date-input" autocomplete="off">
+            </div>
+            <button class="btn btn-gold btn-small" id="orderDateQuery" type="button" data-i18n="admin.records.query">查询</button>
+            <div class="record-quick" role="group" aria-label="快捷日期" data-i18n-aria-label="admin.records.quickLabel">
+              <button class="date-chip" type="button" data-order-quick="today" data-i18n="admin.records.today">今天</button>
+              <button class="date-chip" type="button" data-order-quick="yesterday" data-i18n="admin.records.yesterday">昨天</button>
+              <button class="date-chip is-active" type="button" data-order-quick="all" data-i18n="admin.records.all">全部</button>
+            </div>
+            <span class="record-toolbar-spacer"></span>
+            <button class="btn btn-outline btn-small" id="saveOrderRecord" type="button" disabled>保存当日记录</button>
+          </div>
+
+          <div class="record-subbar">
+            <div class="record-view-toggle" id="orderViewToggle" role="group" aria-label="记录视图" data-i18n-aria-label="admin.records.viewLabel" hidden>
+              <button class="is-active" type="button" data-order-view="live" data-i18n="admin.records.liveView">实时记录</button>
+              <button type="button" data-order-view="saved" data-i18n="admin.records.savedView">已保存存档</button>
+            </div>
+            <span class="record-live-note" id="orderRecordNote"></span>
+          </div>
+
+          <div class="saved-records-bar" id="orderSavedBar" hidden></div>
+
+          <div class="panel-meta">
+            <p class="record-count" id="orderCountLabel"></p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table order-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.orders.orderNo">订单号</th>
+                  <th data-i18n="admin.orders.customer">客人</th>
+                  <th data-i18n="admin.orders.items">菜品明细</th>
+                  <th class="price-column" data-i18n="admin.orders.amount">金额</th>
+                  <th data-i18n="admin.orders.status">状态</th>
+                  <th data-i18n="admin.orders.served">出餐</th>
+                  <th data-i18n="admin.orders.orderDate">营业日期</th>
+                  <th data-i18n="admin.orders.createdAt">下单时间</th>
+                  <th data-i18n="admin.orders.paidAt">支付时间</th>
+                  <th class="align-right" data-i18n="admin.orders.actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="orderRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 主厨留言 -->
+        <section class="admin-panel" id="panel-chefRequests" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="admin.chefRequests.eyebrow">CHEF'S REQUESTS</p>
+              <h1 data-i18n="admin.chefRequests.title">主厨留言</h1>
+              <p data-i18n="admin.chefRequests.subtitle">顾客在「主厨来电」页面填写的忌口与想吃的菜，会显示在这里，方便主厨安排「主厨的小心情」。</p>
+            </div>
+            <button class="btn btn-outline btn-small" id="refreshChefRequests" type="button">
+              <span aria-hidden="true">↻</span>
+              <span data-i18n="admin.chefRequests.refresh">刷新留言</span>
+            </button>
+          </div>
+
+          <div class="panel-meta chef-request-meta">
+            <p class="record-count" id="chefRequestCountLabel"></p>
+            <span class="chef-request-pending-note" id="chefRequestPendingNote" hidden></span>
+          </div>
+
+          <div class="chef-requests-list" id="chefRequestList"></div>
+
+          <div class="empty-state" id="chefRequestEmpty" hidden>
+            <span class="empty-state-icon" aria-hidden="true">☎</span>
+            <h3 data-i18n="admin.chefRequests.emptyTitle">还没有主厨留言</h3>
+            <p data-i18n="admin.chefRequests.emptyHint">顾客在支付成功后的「主厨来电」里填写忌口与想吃的菜，提交后会出现在这里。</p>
+          </div>
+        </section>
+
+        <!-- 模拟钱包 -->
+        <section class="admin-panel" id="panel-wallet" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="admin.wallet.eyebrow">DAILY LEDGER</p>
+              <h1 data-i18n="admin.wallet.title">营业流水</h1>
+              <p data-i18n="admin.wallet.subtitle">按营业日期查询已支付流水，可保存日结快照，随时回看当日经营数据。</p>
+            </div>
+            <button class="btn btn-outline btn-small" id="refreshWallet" type="button">
+              <span aria-hidden="true">↻</span>
+              <span data-i18n="admin.wallet.refresh">刷新钱包</span>
+            </button>
+          </div>
+
+          <div class="record-toolbar" id="walletToolbar">
+            <div class="record-date-field">
+              <label for="walletDateFilter" data-i18n="admin.records.dateLabel">营业日期</label>
+              <input type="date" id="walletDateFilter" class="record-date-input" autocomplete="off">
+            </div>
+            <button class="btn btn-gold btn-small" id="walletDateQuery" type="button" data-i18n="admin.records.query">查询</button>
+            <div class="record-quick" role="group" aria-label="快捷日期" data-i18n-aria-label="admin.records.quickLabel">
+              <button class="date-chip" type="button" data-wallet-quick="today" data-i18n="admin.records.today">今天</button>
+              <button class="date-chip" type="button" data-wallet-quick="yesterday" data-i18n="admin.records.yesterday">昨天</button>
+            </div>
+            <span class="record-toolbar-spacer"></span>
+            <button class="btn btn-outline btn-small" id="saveLedgerRecord" type="button" disabled>保存当日流水</button>
+          </div>
+
+          <div class="record-subbar">
+            <div class="record-view-toggle" id="walletViewToggle" role="group" aria-label="流水视图" data-i18n-aria-label="admin.records.viewLabel" hidden>
+              <button class="is-active" type="button" data-wallet-view="saved" data-i18n="admin.records.savedView">已保存存档</button>
+              <button type="button" data-wallet-view="live" data-i18n="admin.records.liveCalc">实时计算</button>
+            </div>
+            <span class="record-live-note" id="walletRecordNote"></span>
+          </div>
+
+          <div class="saved-records-bar" id="walletSavedBar" hidden></div>
+
+          <div class="wallet-cards">
+            <article class="wallet-card is-revenue">
+              <span class="wallet-card-label" data-i18n="admin.wallet.revenue">出售金额</span>
+              <strong class="wallet-card-value" id="walletRevenue">¥0</strong>
+              <span class="wallet-card-sub" id="walletRevenueToday"></span>
+            </article>
+            <article class="wallet-card is-profit">
+              <span class="wallet-card-label" data-i18n="admin.wallet.profit">估算利润</span>
+              <strong class="wallet-card-value" id="walletProfit">¥0</strong>
+              <span class="wallet-card-sub" id="walletProfitToday"></span>
+            </article>
+            <article class="wallet-card is-orders">
+              <span class="wallet-card-label" data-i18n="admin.wallet.orders">已支付订单</span>
+              <strong class="wallet-card-value" id="walletOrderCount">0</strong>
+              <span class="wallet-card-sub" id="walletOrderToday"></span>
+            </article>
+          </div>
+
+          <div class="panel-meta">
+            <p class="record-count" id="walletCountLabel"></p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table wallet-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.wallet.orderNo">订单号</th>
+                  <th data-i18n="admin.wallet.customer">客人</th>
+                  <th data-i18n="admin.wallet.paidAt">支付时间</th>
+                  <th class="price-column" data-i18n="admin.wallet.amount">出售金额</th>
+                  <th class="price-column" data-i18n="admin.wallet.profitColumn">利润</th>
+                  <th class="align-right" data-i18n="admin.wallet.actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="walletRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 会员管理 -->
+        <section class="admin-panel" id="panel-members" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="adminMembers.eyebrow">MEMBERS</p>
+              <h1 data-i18n="adminMembers.title">会员管理</h1>
+              <p data-i18n="adminMembers.subtitle">按手机号查询会员，查看等级、累计消费与权益解锁情况，并可修改会员资料或累计消费金额。</p>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-outline btn-small" id="refreshMembers" type="button">
+                <span aria-hidden="true">↻</span>
+                <span data-i18n="adminMembers.refresh">刷新会员</span>
+              </button>
+              <button class="btn btn-gold btn-small" id="addMemberBtn" type="button">
+                <span aria-hidden="true">＋</span>
+                <span data-i18n="adminMembers.add">新增会员</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="member-admin-toolbar">
+            <form class="member-admin-search" id="memberSearchForm" role="search">
+              <label for="memberSearchPhone" data-i18n="adminMembers.searchLabel">按手机号查询</label>
+              <div class="member-admin-search-row">
+                <input id="memberSearchPhone" type="search" inputmode="numeric" autocomplete="off" placeholder="输入手机号或手机号片段" data-i18n-placeholder="adminMembers.searchPlaceholder">
+                <button class="btn btn-gold btn-small" type="submit" data-i18n="adminMembers.search">查询</button>
+                <button class="btn btn-outline btn-small" id="memberSearchClear" type="button" data-i18n="adminMembers.clear">清空</button>
+              </div>
+            </form>
+            <p class="record-count" id="memberCountLabel" aria-live="polite"></p>
+          </div>
+
+          <p class="form-error member-admin-notice" id="memberAdminNotice" role="status" hidden></p>
+
+          <div class="table-wrap">
+            <table class="admin-table member-admin-table">
+              <thead>
+                <tr>
+                  <th data-i18n="adminMembers.phone">手机号</th>
+                  <th data-i18n="adminMembers.name">称呼</th>
+                  <th data-i18n="adminMembers.tier">会员等级</th>
+                  <th class="price-column" data-i18n="adminMembers.spend">累计消费（¥）</th>
+                  <th data-i18n="adminMembers.benefits">权益</th>
+                  <th data-i18n="adminMembers.lastLogin">最近登录</th>
+                  <th class="align-right" data-i18n="adminMembers.actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="memberRows"></tbody>
+            </table>
+          </div>
+          <p class="member-admin-empty" id="memberEmpty" hidden></p>
+        </section>
+
+        <!-- 私享活动管理 -->
+        <section class="admin-panel" id="panel-events" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="adminEvents.eyebrow">PRIVATE EVENTS</p>
+              <h1 data-i18n="adminEvents.title">私享活动管理</h1>
+              <p data-i18n="adminEvents.subtitle">管理主厨的 Party 与米总的午餐：调整活动状态、价格和年度预约机会，查看 Party 购买与午餐预约提醒。</p>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-outline btn-small" id="refreshAdminEvents" type="button">
+                <span aria-hidden="true">↻</span>
+                <span data-i18n="adminEvents.refresh">刷新活动</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="form-error member-admin-notice" id="eventsAdminNotice" role="status" hidden></p>
+
+          <div class="event-admin-stack">
+            <section class="event-admin-card">
+              <div class="event-admin-card-head">
+                <div>
+                  <p class="event-admin-kicker" data-i18n="adminEvents.partyKicker">CHEF'S PARTY</p>
+                  <h2 data-i18n="adminEvents.partyTitle">主厨的 Party</h2>
+                </div>
+                <span class="event-admin-badge" id="partyActiveBadge">开放中</span>
+              </div>
+              <p class="event-admin-desc" data-i18n="adminEvents.partyHint">会员可把 Party 加入购物车购买，每人每月限购 1 次；价格以这里设置的为准。</p>
+              <div class="event-admin-form">
+                <div class="field">
+                  <label for="partyPriceInput" data-i18n="adminEvents.partyPriceLabel">Party 价格（¥）</label>
+                  <input id="partyPriceInput" type="number" min="0" step="0.01">
+                </div>
+                <div class="field">
+                  <label for="partyMonthlyQuotaInput" data-i18n="adminEvents.partyMonthlyQuotaLabel">每月全站名额</label>
+                  <input id="partyMonthlyQuotaInput" type="number" min="0" step="1">
+                </div>
+                <label class="check-field event-admin-check"><input id="partyActiveInput" type="checkbox"><span data-i18n="adminEvents.activeLabel">开放购买</span></label>
+                <button class="btn btn-gold btn-small" id="partySettingsSave" type="button" data-i18n="adminEvents.save">保存设置</button>
+              </div>
+              <p class="event-admin-stats" id="partyStats"></p>
+              <h3 class="event-admin-subtitle" data-i18n="adminEvents.partyPurchasesTitle">Party 购买记录</h3>
+              <div class="table-wrap">
+                <table class="admin-table event-admin-table">
+                  <thead><tr>
+                    <th data-i18n="adminEvents.orderNo">订单号</th>
+                    <th data-i18n="adminEvents.phone">手机号</th>
+                    <th data-i18n="adminEvents.customer">会员</th>
+                    <th class="price-column" data-i18n="adminEvents.amount">金额</th>
+                    <th data-i18n="adminEvents.createdAt">下单时间</th>
+                    <th data-i18n="adminEvents.status">状态</th>
+                    <th data-i18n="adminEvents.actions">操作</th>
+                  </tr></thead>
+                  <tbody id="partyPurchaseRows"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="event-admin-card">
+              <div class="event-admin-card-head">
+                <div>
+                  <p class="event-admin-kicker" data-i18n="adminEvents.lunchKicker">LUNCH WITH MR. MI</p>
+                  <h2 data-i18n="adminEvents.lunchTitle">米总的午餐</h2>
+                </div>
+                <span class="event-admin-badge" id="lunchActiveBadge">开放预约</span>
+              </div>
+              <p class="event-admin-desc" data-i18n="adminEvents.lunchHint">会员点击「预约拍卖座位提醒」后会进入下方预约列表；一年只有 4 次机会，取消预约可释放名额。</p>
+              <div class="event-admin-form">
+                <div class="field">
+                  <label for="lunchQuotaInput" data-i18n="adminEvents.quotaLabel">年度场次</label>
+                  <input id="lunchQuotaInput" type="number" min="0" step="1" readonly aria-readonly="true">
+                </div>
+                <label class="check-field event-admin-check"><input id="lunchActiveInput" type="checkbox"><span data-i18n="adminEvents.activeLabel">开放预约</span></label>
+                <button class="btn btn-gold btn-small" id="lunchSettingsSave" type="button" data-i18n="adminEvents.save">保存设置</button>
+              </div>
+              <p class="event-admin-stats" id="lunchStats"></p>
+              <h3 class="event-admin-subtitle" data-i18n="adminEvents.reservationsTitle">拍卖座位预约提醒</h3>
+              <div class="table-wrap">
+                <table class="admin-table event-admin-table">
+                  <thead><tr>
+                    <th data-i18n="adminEvents.phone">手机号</th>
+                    <th data-i18n="adminEvents.customer">会员</th>
+                    <th data-i18n="adminEvents.session">场次</th>
+                    <th data-i18n="adminEvents.createdAt">提交时间</th>
+                    <th data-i18n="adminEvents.note">备注</th>
+                    <th data-i18n="adminEvents.status">状态</th>
+                    <th data-i18n="adminEvents.actions">操作</th>
+                  </tr></thead>
+                  <tbody id="lunchReservationRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 活动通知 -->
+        <section class="admin-panel" id="panel-notifications" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="adminNotifications.eyebrow">MEMBER ACTIVITY</p>
+              <h1 data-i18n="adminNotifications.title">活动通知</h1>
+              <p data-i18n="adminNotifications.subtitle">发布会员活动通知，立即显示在会员中心与会员礼遇页的「近期活动」面板。</p>
+            </div>
+            <button class="btn btn-outline btn-small" id="refreshNotifications" type="button" data-i18n="adminNotifications.refresh">刷新</button>
+          </div>
+          <p class="form-error member-admin-notice" id="notificationsAdminNotice" role="status" hidden></p>
+          <section class="event-admin-card">
+            <h3 class="event-admin-title" data-i18n="adminNotifications.newTitle">发布新活动通知</h3>
+            <div class="event-admin-form notification-admin-form">
+              <div class="field">
+                <label for="notificationTitleInput" data-i18n="adminNotifications.titleLabel">活动标题</label>
+                <input id="notificationTitleInput" type="text" maxlength="80" placeholder="例如：本月主厨晚宴开放预约" data-i18n-placeholder="adminNotifications.titlePlaceholder">
+              </div>
+              <div class="field">
+                <label for="notificationContentInput" data-i18n="adminNotifications.contentLabel">通知内容</label>
+                <textarea id="notificationContentInput" rows="4" maxlength="500" placeholder="写下活动的时间、内容与温馨提示…" data-i18n-placeholder="adminNotifications.contentPlaceholder"></textarea>
+              </div>
+              <button class="btn btn-gold" id="notificationPublishBtn" type="button" data-i18n="adminNotifications.publish">发布活动通知</button>
+              <p class="field-hint" data-i18n="adminNotifications.formHint">发布后会员立即可见；可随时下线、重新发布或删除。</p>
+            </div>
+          </section>
+          <section class="event-admin-card">
+            <h3 class="event-admin-title" data-i18n="adminNotifications.listTitle">已发布活动</h3>
+            <div class="notification-admin-list" id="notificationAdminList"></div>
+          </section>
+        </section>
+        <!-- 储值账房（已合并进原站后台，免二次登录） -->
+        <section class="admin-panel admin-panel--stored-value" id="panel-storedValue" hidden>
+          <iframe class="sv-merged-frame" id="storedValueFrame" src="/stored-value/admin.html?embed=original" title="储值账房" allow="clipboard-write"></iframe>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 菜品编辑弹窗 -->
+  <div class="modal" id="menuEditorModal" role="dialog" aria-modal="true" aria-labelledby="menuEditorTitle" hidden>
+    <div class="modal-backdrop" data-close-editor></div>
+    <div class="modal-card admin-editor-card">
+      <button class="icon-button modal-close" id="menuEditorClose" type="button" aria-label="关闭" data-i18n-aria-label="common.close">✕</button>
+      <p class="eyebrow" data-i18n="admin.menuMgmt.eyebrow">MENU</p>
+      <h2 id="menuEditorTitle">新增菜品</h2>
+      <p class="editor-hint" id="menuEditorHint">新菜会立即出现在官网菜单中。</p>
+
+      <form class="editor-form" id="menuForm" novalidate>
+        <input id="menuId" type="hidden" value="">
+
+        <div class="field category-field">
+          <span class="field-label" data-i18n="admin.menuMgmt.dishCategory">菜品类型</span>
+          <div class="category-picker" id="menuCategoryPicker" role="radiogroup" aria-label="菜品类型" data-i18n-aria-label="admin.menuMgmt.dishCategory"></div>
+          <p class="field-hint" data-i18n="admin.menuMgmt.categoryHint">分类决定菜品出现在官网的哪个区域；启用饮品规格的分类会自动显示冰量、糖度和温度选项。</p>
+          <input type="hidden" id="menuCategory" name="category" value="">
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="menuNameZh" data-i18n="admin.menuMgmt.nameZh">中文菜名</label>
+            <input id="menuNameZh" type="text" maxlength="80" placeholder="例如：松露野菌塔" data-i18n-placeholder="admin.menuMgmt.nameZhPlaceholder" required>
+          </div>
+          <div class="field">
+            <label for="menuNameEn" data-i18n="admin.menuMgmt.nameEn">英文菜名</label>
+            <input id="menuNameEn" type="text" maxlength="80" placeholder="例如：Truffle Mushroom Tartlets" data-i18n-placeholder="admin.menuMgmt.nameEnPlaceholder" required>
+          </div>
+        </div>
+
+        <div class="field image-field">
+          <span class="field-label" data-i18n="admin.menuMgmt.photo">菜品照片</span>
+          <div class="image-gallery" id="menuImageGallery" aria-live="polite"></div>
+          <div class="image-editor-buttons">
+            <label class="image-pick-button" for="menuImages" id="menuImageAddLabel" data-i18n="admin.menuMgmt.addPhoto">添加照片</label>
+            <input class="visually-hidden" id="menuImages" type="file" name="images" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="menuImageHint">
+          </div>
+          <p class="field-hint" id="menuImageHint" data-i18n="admin.menuMgmt.photoHint">最多 3 张，支持 JPG、PNG、WebP，单张不超过 8 MB。第一张作为列表封面。未上传时使用分类图标占位。</p>
+        </div>
+
+        <div class="form-row">
+          <div class="field price-range-field">
+            <label for="menuPrice" data-i18n="admin.menuMgmt.priceRange">价格区间（¥）</label>
+            <div class="price-range-inputs">
+              <input id="menuPrice" type="number" min="0.01" max="99999" step="0.01" placeholder="最低价" data-i18n-placeholder="admin.menuMgmt.priceMinPlaceholder" required>
+              <span aria-hidden="true">—</span>
+              <input id="menuPriceMax" type="number" min="0.01" max="99999" step="0.01" placeholder="最高价（可选）" data-i18n-placeholder="admin.menuMgmt.priceMaxPlaceholder">
+            </div>
+                <small data-i18n="admin.menuMgmt.priceRangeHint">最低价为线上点单价格，最高价仅用于菜单展示。</small>
+                <small class="price-pending-hint" id="menuPricePendingHint" data-i18n="admin.menuMgmt.pricePendingHint" hidden>当前为「时价」，请在价格栏填写金额后保存开售。</small>
+              </div>
+          <div class="field">
+            <label for="menuTags" data-i18n="admin.menuMgmt.tagsLabel">标签（逗号分隔）</label>
+            <input id="menuTags" type="text" maxlength="200" placeholder="signature, vegetarian" data-i18n-placeholder="admin.menuMgmt.tagsPlaceholder">
+            <small data-i18n="admin.menuMgmt.tagsHint">常用标签会自动翻译，例如：signature、vegetarian、spicy、seafood、sweet、seasonal。</small>
+          </div>
+        </div>
+
+        <div class="field price-tier-field">
+          <span class="field-label" data-i18n="admin.menuMgmt.priceTiers">价格档位（可选）</span>
+          <div class="tier-editor" id="menuTierEditor"></div>
+          <div class="image-editor-buttons">
+            <button class="image-pick-button" id="menuTierAdd" type="button" data-i18n="admin.menuMgmt.addTier">＋ 添加档位</button>
+          </div>
+          <p class="field-hint" data-i18n="admin.menuMgmt.tierHint">设置多个档位后，顾客点单时可以选择具体档位；价格区间自动取最低～最高档。</p>
+        </div>
+
+        <div class="field">
+          <label for="menuDescZh" data-i18n="admin.menuMgmt.descZh">中文描述</label>
+          <textarea id="menuDescZh" rows="3" maxlength="500" placeholder="介绍菜品风味、食材与做法" data-i18n-placeholder="admin.menuMgmt.descZhPlaceholder" required></textarea>
+        </div>
+        <div class="field">
+          <label for="menuDescEn" data-i18n="admin.menuMgmt.descEn">英文描述</label>
+          <textarea id="menuDescEn" rows="3" maxlength="500" placeholder="Describe the flavour and ingredients" data-i18n-placeholder="admin.menuMgmt.descEnPlaceholder" required></textarea>
+        </div>
+
+        <p class="form-error" id="menuFormError" role="alert" hidden></p>
+
+        <div class="editor-actions">
+          <button class="btn btn-outline" id="menuCancel" type="button" data-i18n="common.cancel">取消</button>
+          <button class="btn btn-gold" id="menuSubmit" type="submit" data-i18n="admin.menuMgmt.save">保存菜品</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 分类编辑弹窗 -->
+  <div class="modal" id="categoryEditorModal" role="dialog" aria-modal="true" aria-labelledby="categoryEditorTitle" hidden>
+    <div class="modal-backdrop" data-close-category></div>
+    <div class="modal-card admin-editor-card category-editor-card">
+      <button class="icon-button modal-close" id="categoryEditorClose" type="button" aria-label="关闭" data-i18n-aria-label="common.close">✕</button>
+      <p class="eyebrow" data-i18n="admin.categories.eyebrow">CATEGORIES</p>
+      <h2 id="categoryEditorTitle">新增分类</h2>
+      <p class="editor-hint" id="categoryEditorHint" data-i18n="admin.categories.editHint">修改分类名称后，前台菜单会同步更新。</p>
+
+      <form class="editor-form" id="categoryForm" novalidate>
+        <input id="categoryId" type="hidden" value="">
+
+        <div class="form-row">
+          <div class="field">
+            <label for="categoryNameZh" data-i18n="admin.categories.nameZh">中文分类名</label>
+            <input id="categoryNameZh" type="text" maxlength="40" placeholder="例如：特色菜" data-i18n-placeholder="admin.categories.nameZhPlaceholder" required>
+          </div>
+          <div class="field">
+            <label for="categoryNameEn" data-i18n="admin.categories.nameEn">英文分类名</label>
+            <input id="categoryNameEn" type="text" maxlength="40" placeholder="e.g. Chef's Specials" data-i18n-placeholder="admin.categories.nameEnPlaceholder" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="categoryIcon" data-i18n="admin.categories.iconLabel">图标（emoji）</label>
+            <input id="categoryIcon" type="text" maxlength="16" placeholder="🍽️">
+            <small data-i18n="admin.categories.iconHint">例如 🥘、🍜、🍹；留空使用默认图标。</small>
+          </div>
+          <div class="field category-drink-field">
+            <label class="check-field" for="categoryIsDrink">
+              <input id="categoryIsDrink" type="checkbox">
+              <span data-i18n="admin.categories.drink">饮品规格</span>
+            </label>
+            <small data-i18n="admin.categories.drinkHint">启用后，该分类下的菜品会显示温度、冰量和糖度选项。</small>
+          </div>
+        </div>
+
+        <p class="form-error" id="categoryFormError" role="alert" hidden></p>
+
+        <div class="editor-actions">
+          <button class="btn btn-outline" id="categoryCancel" type="button" data-i18n="common.cancel">取消</button>
+          <button class="btn btn-gold" id="categorySubmit" type="submit" data-i18n="admin.categories.save">保存分类</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 会员编辑弹窗 -->
+  <div class="modal" id="memberEditorModal" role="dialog" aria-modal="true" aria-labelledby="memberEditorTitle" hidden>
+    <div class="modal-backdrop" id="memberEditorBackdrop"></div>
+    <div class="modal-card admin-editor-card member-editor-card">
+      <button class="modal-close" id="memberEditorClose" type="button" aria-label="关闭" data-i18n-aria-label="common.close">✕</button>
+      <p class="eyebrow" data-i18n="adminMembers.editorEyebrow">MEMBER PROFILE</p>
+      <h2 id="memberEditorTitle" data-i18n="adminMembers.editTitle">查看 / 修改会员</h2>
+      <p id="memberEditorHint" data-i18n="adminMembers.editHint">可直接修改手机号、称呼、累计消费与备注。修改累计消费后，等级和权益会即时重新计算。</p>
+      <form id="memberEditorForm" novalidate>
+        <input type="hidden" id="memberOriginalPhone">
+        <div class="field">
+          <label for="memberEditorPhone" data-i18n="adminMembers.editorPhone">手机号</label>
+          <input id="memberEditorPhone" type="tel" inputmode="numeric" maxlength="11" required placeholder="11 位手机号" data-i18n-placeholder="adminMembers.editorPhonePlaceholder">
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="memberEditorName" data-i18n="adminMembers.editorName">称呼</label>
+            <input id="memberEditorName" type="text" maxlength="30" placeholder="例如：米先生" data-i18n-placeholder="adminMembers.editorNamePlaceholder">
+          </div>
+          <div class="field">
+            <label for="memberEditorSpend" data-i18n="adminMembers.editorSpend">累计消费（¥）</label>
+            <input id="memberEditorSpend" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如：100000" data-i18n-placeholder="adminMembers.editorSpendPlaceholder">
+          </div>
+        </div>
+        <p class="member-editor-tier-preview" id="memberEditorTierPreview"></p>
+        <div class="field">
+          <label for="memberEditorNotes" data-i18n="adminMembers.editorNotes">后台备注</label>
+          <textarea id="memberEditorNotes" rows="3" maxlength="500" placeholder="选填：到店偏好、联系记录等" data-i18n-placeholder="adminMembers.editorNotesPlaceholder"></textarea>
+        </div>
+        <label class="check-field member-editor-reset" id="memberEditorResetWrap">
+          <input type="checkbox" id="memberEditorResetNotices">
+          <span data-i18n="adminMembers.resetNotices">保存后重置当前已达标权益的提醒，让会员下次登录时再次弹出提示</span>
+        </label>
+        <p class="form-error" id="memberEditorError" role="alert" hidden></p>
+        <div class="editor-actions member-editor-actions">
+          <button class="btn btn-outline member-editor-delete" id="memberEditorDelete" type="button" data-i18n="adminMembers.delete">删除会员</button>
+          <button class="btn btn-outline" id="memberEditorCancel" type="button" data-i18n="adminMembers.cancel">取消</button>
+          <button class="btn btn-gold" id="memberEditorSave" type="submit" data-i18n="adminMembers.save">保存会员</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="adminToastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/admin.js?v=20261226-v5-supreme2" defer></script>
+  <script src="/admin-members.js?v=20261225-admin-delete" defer></script>
+    <script src="/admin-events.js?v=20261225-events-v4" defer></script>
+    <script src="/admin-notifications.js?v=20261225-notif-1" defer></script>
+  <script src="/admin-stored-value.js?v=20261226-v6-login" defer></script>
+</body>
+</html>

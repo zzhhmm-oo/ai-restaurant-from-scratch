@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-locale="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="悠然融合菜餐厅菜品详情">
+  <meta name="theme-color" content="#102a40">
+  <title>菜品详情 · 悠然</title>
+  <link rel="icon" href="/assets/brand/favicon.png">
+  <link rel="stylesheet" href="/style.css?v=20261225-events-v16">
+<link rel="stylesheet" href="/chef-price.css?v=20261224-price">
+</head>
+<body class="dish-detail-body">
+  <a class="skip-link" href="#detailMain" data-i18n="common.skipToContent">跳至主要内容</a>
+
+  <header class="site-header detail-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="悠然 YOURAN">
+        <img class="brand-mark" src="/assets/brand/youran-badge-sm.png" width="48" height="48" alt="" aria-hidden="true">
+        <span class="brand-copy">
+          <span class="brand-name" data-i18n="brand.name">悠然</span>
+          <span class="brand-tagline" data-i18n="brand.tagline">融合百味 · 悠然自得</span>
+        </span>
+      </a>
+
+      <div class="header-actions detail-header-actions">
+        <a class="detail-back-link" href="/#menu">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="detail.back">返回菜单</span>
+        </a>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="切换至英文" data-i18n-aria-label="common.switchLanguage">
+          <span id="langToggleText">EN</span>
+        </button>
+        <a class="cart-trigger" href="/?cart=open#menu" aria-label="购物车" data-i18n-aria-label="nav.cart">
+          <span class="cart-trigger-icon" aria-hidden="true">🛒</span>
+          <span class="cart-trigger-label" data-i18n="nav.cart">购物车</span>
+          <span class="cart-count" id="detailCartCount" hidden>0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="detail-main" id="detailMain">
+    <div class="container">
+      <nav class="detail-breadcrumb" aria-label="面包屑导航" data-i18n-aria-label="detail.breadcrumb">
+        <a href="/" data-i18n="brand.name">悠然</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#menu" data-i18n="nav.menu">菜单</a>
+        <span aria-hidden="true">/</span>
+        <span id="detailBreadcrumbName"></span>
+      </nav>
+
+      <div class="detail-loading" id="detailLoading">
+        <span class="detail-spinner" aria-hidden="true"></span>
+        <p data-i18n="detail.loading">正在加载菜品…</p>
+      </div>
+
+      <section class="dish-detail-content" id="detailContent" hidden>
+        <div class="detail-grid">
+          <div class="detail-visual-wrap">
+            <div class="detail-visual" id="detailVisual">
+              <img id="detailImage" alt="" hidden>
+              <span class="detail-emoji" id="detailEmoji" aria-hidden="true">🍽️</span>
+              <span class="detail-category-badge" id="detailCategoryBadge"></span>
+            </div>
+            <div class="detail-thumbs" id="detailThumbs" hidden></div>
+          </div>
+
+          <div class="detail-info">
+            <p class="eyebrow" id="detailCategory"></p>
+            <h1 id="detailName">—</h1>
+            <p class="detail-description" id="detailDescription"></p>
+            <ul class="detail-tags" id="detailTags"></ul>
+            <p class="detail-price" id="detailPrice"></p>
+            <p class="detail-price-note" id="detailPriceNote" data-i18n="detail.priceRangeNote" hidden>展示为价格区间，线上点单按最低价计算。</p>
+
+            <div class="detail-options" id="detailOptions" hidden>
+              <div class="detail-options-heading">
+                <h2 id="detailOptionsTitle" data-i18n="drinkOptions.title">选择饮品规格</h2>
+                <p id="detailOptionsHint" data-i18n="detail.drinkHint">请选择温度、冰量和糖度</p>
+              </div>
+              <div id="detailOptionsGroups"></div>
+            </div>
+
+            <div class="detail-purchase">
+              <div class="detail-quantity">
+                <span data-i18n="detail.quantity">数量</span>
+                <div class="detail-stepper">
+                  <button id="detailQtyMinus" type="button" aria-label="减少数量">−</button>
+                  <span id="detailQty" aria-live="polite">1</span>
+                  <button id="detailQtyPlus" type="button" aria-label="增加数量">+</button>
+                </div>
+              </div>
+              <button class="btn btn-gold detail-add-button" id="detailAdd" type="button">
+                <span data-i18n="detail.addToCart">加入购物车</span>
+              </button>
+            </div>
+
+            <p class="detail-cart-hint">
+              <span data-i18n="detail.cartHint">加入购物车后，可回到菜单继续点单并结算。</span>
+              <a href="/?cart=open#menu" data-i18n="detail.viewCart">查看购物车</a>
+            </p>
+          </div>
+        </div>
+
+        <section class="detail-related" id="relatedSection" hidden>
+          <div class="section-heading split-heading">
+            <div>
+              <p class="eyebrow" data-i18n="menu.eyebrow">THE MENU</p>
+              <h2 class="section-title" data-i18n="detail.related">你可能也喜欢</h2>
+            </div>
+          </div>
+          <div class="related-grid" id="relatedGrid"></div>
+        </section>
+      </section>
+
+      <section class="detail-error" id="detailError" hidden>
+        <span class="detail-error-icon" aria-hidden="true">🍃</span>
+        <h1 data-i18n="detail.notFound">菜品不存在或已下架</h1>
+        <p data-i18n="detail.notFoundHint">返回菜单看看其他菜品吧。</p>
+        <a class="btn btn-gold" href="/#menu" data-i18n="detail.back">返回菜单</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="detail-footer">
+    <div class="container detail-footer-inner">
+      <a class="brand detail-footer-brand" href="/">
+        <img class="brand-mark" src="/assets/brand/youran-badge-sm.png" width="42" height="42" alt="" aria-hidden="true">
+        <span class="brand-copy">
+          <span class="brand-name" data-i18n="brand.name">悠然</span>
+          <span class="brand-tagline" data-i18n="brand.tagline">融合百味 · 悠然自得</span>
+        </span>
+      </a>
+      <a href="/" data-i18n="detail.backHome">返回首页</a>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<script src="/chef-price.js?v=20261224-price" defer></script>
+  <script src="/dish.js?v=20261225-order-login" defer></script>
+</body>
+</html>

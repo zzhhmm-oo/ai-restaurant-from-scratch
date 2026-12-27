@@ -1,0 +1,670 @@
+/* ==========================================================================
+   悠然 · 储值礼遇 ↔ 原站融合层
+   仅使用 sv- 前缀，不修改原站既有组件的样式。
+   ========================================================================== */
+
+/* 主导航里的储值礼遇入口：沿用原站字体与下划线，只以暖金强调 */
+.main-nav a.sv-nav-link {
+  color: #896533;
+  font-weight: 650;
+}
+
+.main-nav a.sv-nav-link:hover {
+  color: var(--green-900, #10241e);
+}
+
+/* 原站桌面导航原本为 8 项。新增第 9 项后：桌面端保持单行、略收紧间距；
+   中等宽度先隐藏这一项（页脚、会员抽屉与储值专页入口仍然可达），不挤压原导航。 */
+.site-header .header-actions {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.site-header .header-actions > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (min-width: 961px) {
+  .site-header .main-nav {
+    gap: clamp(15px, 1.95vw, 28px);
+    white-space: nowrap;
+  }
+
+  .site-header .main-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1199px) {
+  .site-header .main-nav a.sv-nav-link {
+    display: none;
+  }
+}
+
+/* 原站后台侧栏的储值账房入口 */
+.admin-nav-btn.sv-admin-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-nav-btn.sv-admin-link .admin-nav-count {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+/* --------------------------------------------------------------------------
+   登录后的会员抽屉：我的储值卡
+   -------------------------------------------------------------------------- */
+.sv-member-panel {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 17px 16px 15px;
+  overflow: hidden;
+  border: 1px solid rgba(156, 119, 63, 0.26);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 72% 52% at 100% 0%, rgba(222, 194, 145, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 62% 48% at 0% 100%, rgba(167, 196, 178, 0.17) 0%, transparent 72%),
+    linear-gradient(155deg, #fffefb 0%, #fbf7ee 100%);
+  box-shadow: 0 22px 40px -32px rgba(9, 38, 28, 0.46), inset 0 1px 0 #ffffff;
+  animation: svWidgetReveal 0.52s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+@keyframes svWidgetReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sv-member-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+.sv-member-panel__eyebrow {
+  margin: 0;
+  font-family: var(--font-sans, "Microsoft YaHei", sans-serif);
+  font-size: 8.5px;
+  font-weight: 650;
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+  color: #9a743c;
+}
+
+.sv-member-panel__head h3 {
+  margin: 5px 0 0;
+  font-family: var(--font-serif, "Noto Serif SC", serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.085em;
+  line-height: 1.3;
+  color: #143024;
+}
+
+.sv-member-quota {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 24px;
+  margin-top: 2px;
+  padding: 0 10px;
+  border: 1px solid rgba(47, 125, 131, 0.24);
+  border-radius: 999px;
+  font-family: var(--font-sans, "Microsoft YaHei", sans-serif);
+  font-size: 9.6px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #1f6670;
+  background: linear-gradient(135deg, rgba(113, 215, 205, 0.12), rgba(178, 154, 243, 0.13));
+  white-space: nowrap;
+}
+
+.sv-member-quota b {
+  margin-left: 3px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: #124d59;
+}
+
+.sv-member-quota.is-aurora {
+  border-color: rgba(83, 151, 177, 0.36);
+  color: #17566a;
+  background: linear-gradient(135deg, rgba(108, 224, 211, 0.2), rgba(177, 152, 246, 0.2) 55%, rgba(255, 195, 220, 0.19));
+}
+
+.sv-member-quota.is-aurora b {
+  color: #103f52;
+}
+
+.sv-member-quota.is-full {
+  border-color: rgba(157, 136, 100, 0.25);
+  color: #776c59;
+  background: rgba(215, 200, 170, 0.17);
+}
+
+.sv-member-art {
+  position: relative;
+  width: 100%;
+  transform: rotate(-1.15deg);
+  transform-origin: 50% 55%;
+}
+
+.sv-member-art .sv-card {
+  width: 100%;
+}
+
+/* 原站抽屉为浅色底，卡面里的小字使用卡自身的配色，不继承原站链接样式 */
+.sv-member-art .sv-card__name,
+.sv-member-art .sv-card__tagline,
+.sv-member-art .sv-card__series,
+.sv-member-art .sv-card__edition,
+.sv-member-art .sv-card__brand-copy strong,
+.sv-member-art .sv-card__brand-copy small {
+  text-decoration: none;
+}
+
+.sv-member-summary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 17px;
+  padding: 0 3px;
+}
+
+.sv-member-label {
+  display: block;
+  font-family: var(--font-sans, "Microsoft YaHei", sans-serif);
+  font-size: 9.8px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.6;
+  color: #7a8b80;
+}
+
+.sv-member-balance__value {
+  display: flex;
+  align-items: baseline;
+  margin-top: 3px;
+  font-family: var(--font-serif, "Noto Serif SC", serif);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+  color: #123126;
+  white-space: nowrap;
+}
+
+.sv-member-balance__currency {
+  margin-right: 3px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #96703a;
+}
+
+.sv-member-balance__value strong {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.004em;
+}
+
+.sv-member-balance__value small {
+  margin-left: 1px;
+  font-family: var(--font-serif, "Noto Serif SC", serif);
+  font-size: 16px;
+  font-weight: 400;
+  color: #7b8b80;
+}
+
+.sv-member-tier {
+  flex: 0 0 auto;
+  padding-bottom: 3px;
+  text-align: right;
+}
+
+.sv-member-tier strong {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-serif, "Noto Serif SC", serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  line-height: 1.35;
+  color: #1b4e3c;
+  white-space: nowrap;
+}
+
+.sv-member-panel[data-tier="innercircle"] .sv-member-tier strong {
+  color: #165269;
+}
+
+.sv-member-panel[data-tier="pending"] .sv-member-tier strong {
+  font-weight: 500;
+  color: #617a6e;
+}
+
+.sv-member-progress {
+  margin-top: 14px;
+  padding: 0 3px;
+}
+
+.sv-member-progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-sans, "Microsoft YaHei", sans-serif);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 1.6;
+  color: #536c5f;
+}
+
+.sv-member-progress__head span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sv-member-progress__head em {
+  flex: 0 0 auto;
+  font-family: var(--font-serif, "Noto Serif SC", serif);
+  font-size: 13.5px;
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: #8d6631;
+}
+
+.sv-member-progress__track {
+  height: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(22, 57, 45, 0.1);
+}
+
+.sv-member-progress__track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2d8a6d, #7cc2a3 48%, #d7b675);
+  box-shadow: 0 0 10px rgba(119, 184, 155, 0.38);
+  transition: width 0.9s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.sv-member-progress__track i[data-tier="legend"] {
+  background: linear-gradient(90deg, #9d7c44, #e3c386 52%, #f8e7bd);
+  box-shadow: 0 0 10px rgba(221, 184, 112, 0.42);
+}
+
+.sv-member-progress__track i[data-tier="innercircle"] {
+  background: linear-gradient(90deg, #58d4c3, #a7b6ff 42%, #d7aef4 70%, #ffd0de);
+  box-shadow: 0 0 11px rgba(156, 207, 247, 0.5);
+}
+
+.sv-member-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.sv-member-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 43px;
+  border-radius: 999px;
+  font-family: var(--font-sans, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.065em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.3s cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease, filter 0.3s ease;
+}
+
+.sv-member-btn--gold {
+  flex: 1.06;
+  color: #10291f;
+  background: linear-gradient(135deg, #f8e7c0 0%, #dcb775 52%, #efd29d 100%);
+  box-shadow: 0 13px 24px -15px rgba(185, 139, 77, 0.86), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+.sv-member-btn--gold:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.035);
+  box-shadow: 0 16px 27px -15px rgba(185, 139, 77, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.sv-member-btn--gold span:last-child {
+  font-size: 15px;
+  font-weight: 500;
+  transition: transform 0.3s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.sv-member-btn--gold:hover span:last-child {
+  transform: translateX(3px);
+}
+
+.sv-member-btn--ghost {
+  flex: 0.94;
+  color: #1c4d3a;
+  border: 1px solid rgba(24, 78, 59, 0.24);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.sv-member-btn--ghost:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(24, 78, 59, 0.48);
+  background: rgba(24, 78, 59, 0.07);
+}
+
+.sv-member-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 11px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(22, 57, 45, 0.12);
+  font-family: var(--font-sans, "Microsoft YaHei", sans-serif);
+  font-size: 9.6px;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 1.7;
+  color: #88988e;
+  text-align: center;
+}
+
+.sv-member-footnote span {
+  color: #b28a4e;
+  font-size: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   未登录预览：储值礼遇入口
+   -------------------------------------------------------------------------- */
+.sv-member-promo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 12px;
+  padding: 17px 50px 17px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(193, 165, 112, 0.42);
+  border-radius: 18px;
+  color: #f7f1e2;
+  text-decoration: none;
+  background:
+    radial-gradient(ellipse 66% 138% at 100% 0%, rgba(131, 116, 234, 0.38) 0%, transparent 64%),
+    radial-gradient(ellipse 78% 140% at 0% 100%, rgba(36, 144, 124, 0.55) 0%, transparent 68%),
+    linear-gradient(128deg, #0b2d28 0%, #0a252f 48%, #12183a 100%);
+  box-shadow: 0 20px 38px -25px rgba(8, 34, 45, 0.68), inset 0 1px 0 rgba(255, 248, 225, 0.13);
+  transition: transform 0.32s cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.sv-member-promo::before {
+  content: "";
+  position: absolute;
+  top: -82px;
+  right: -48px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(212, 236, 244, 0.11);
+  border-radius: 50%;
+  box-shadow: 0 0 0 30px rgba(212, 236, 244, 0.035);
+  pointer-events: none;
+}
+
+.sv-member-promo:hover {
+  transform: translateY(-2px);
+  border-color: rgba(236, 214, 164, 0.68);
+  box-shadow: 0 25px 42px -24px rgba(8, 34, 45, 0.78), inset 0 1px 0 rgba(255, 248, 225, 0.18);
+}
+
+.sv-member-promo__glyph {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 47px;
+  height: 47px;
+  border: 1px solid rgba(233, 224, 194, 0.46);
+  border-radius: 50%;
+  font-family: var(--font-serif, "Noto Serif SC", serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  color: #f9ebc9;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.32), transparent 45%),
+    linear-gradient(140deg, rgba(98, 225, 210, 0.32), rgba(167, 139, 246, 0.34) 55%, rgba(251, 170, 215, 0.28));
+  box-shadow: inset 0 0 15px rgba(222, 247, 255, 0.22), 0 0 19px rgba(135, 222, 233, 0.2);
+}
+
+.sv-member-promo__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sv-member-promo__eyebrow {
+  font-family: var(--font-sans, "Microsoft YaHei", sans-serif);
+  font-size: 8.3px;
+  font-weight: 600;
+  letter-spacing: 0.225em;
+  line-height: 1.6;
+  color: #e7cc97;
+}
+
+.sv-member-promo strong {
+  margin-top: 2px;
+  font-family: var(--font-serif, "Noto Serif SC", serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.45;
+  color: #fbf4e4;
+}
+
+.sv-member-promo__desc {
+  margin-top: 2px;
+  font-family: var(--font-sans, "Microsoft YaHei", sans-serif);
+  font-size: 10.8px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+  color: rgba(230, 239, 230, 0.69);
+}
+
+.sv-member-promo__quota {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-top: 7px;
+  font-family: var(--font-sans, "Microsoft YaHei", sans-serif);
+  font-size: 9.8px;
+  font-weight: 400;
+  letter-spacing: 0.045em;
+  line-height: 1.6;
+  color: #a9ece5;
+}
+
+.sv-member-promo__quota i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a6efe0;
+  box-shadow: 0 0 8px rgba(166, 239, 224, 0.9);
+}
+
+.sv-member-promo__arrow {
+  position: absolute;
+  top: 50%;
+  right: 17px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(236, 214, 164, 0.45);
+  border-radius: 50%;
+  font-family: var(--font-serif, "Noto Serif SC", serif);
+  font-size: 15px;
+  color: #f0d59c;
+  transform: translateY(-50%);
+  transition: background 0.28s ease, color 0.28s ease, transform 0.28s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.sv-member-promo:hover .sv-member-promo__arrow {
+  color: #112b24;
+  background: linear-gradient(135deg, #f8e7c0, #d9b273);
+  transform: translateY(-50%) translateX(2px);
+}
+
+/* --------------------------------------------------------------------------
+   小屏细节：原站会员抽屉在窄屏几乎满宽，保持卡面与按钮舒适可点
+   -------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .sv-member-panel {
+    padding: 15px 13px 14px;
+    border-radius: 20px;
+  }
+
+  .sv-member-panel__head h3 {
+    font-size: 21px;
+  }
+
+  .sv-member-quota {
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .sv-member-balance__value strong {
+    font-size: 27px;
+  }
+
+  .sv-member-balance__currency {
+    font-size: 15px;
+  }
+
+  .sv-member-balance__value small {
+    font-size: 14px;
+  }
+
+  .sv-member-tier strong {
+    font-size: 15px;
+  }
+
+  .sv-member-btn {
+    height: 42px;
+    font-size: 12px;
+  }
+
+  .sv-member-promo {
+    padding: 15px 45px 15px 15px;
+    gap: 11px;
+  }
+
+  .sv-member-promo__glyph {
+    width: 43px;
+    height: 43px;
+    font-size: 20px;
+  }
+
+  .sv-member-promo strong {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sv-member-actions {
+    flex-direction: column;
+  }
+
+  .sv-member-btn {
+    width: 100%;
+  }
+
+  .sv-member-quota {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-member-panel {
+    animation: none;
+  }
+
+  .sv-member-art .sv-card__sheen {
+    animation: none;
+    opacity: 0;
+  }
+
+  .sv-member-btn,
+  .sv-member-promo,
+  .sv-member-progress__track i {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   原站管理后台合并视图：储值账房作为原生侧栏子页面
+   ========================================================================== */
+.admin-panel--stored-value {
+  max-width: none !important;
+  margin: -33px -34px -55px;
+}
+
+.sv-merged-frame {
+  display: block;
+  width: 100%;
+  height: calc(100dvh - 78px);
+  min-height: 680px;
+  border: 0;
+  background: #eef3ef;
+}
+
+@media (max-width: 900px) {
+  .admin-panel--stored-value {
+    margin: -24px -20px -40px;
+  }
+
+  .sv-merged-frame {
+    height: calc(100dvh - 78px);
+    min-height: 620px;
+  }
+}
+
+
+/* 最高权限 · 无限会员储值卡面板标题：卡名独占一行，避免胶囊挤出换行 */
+.sv-member-panel[data-supreme="1"] .sv-member-panel__head {
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 7px;
+}
+.sv-member-panel[data-supreme="1"] .sv-member-panel__head h3 {
+  font-size: 20px;
+  letter-spacing: 0.045em;
+  line-height: 1.3;
+  white-space: nowrap;
+}

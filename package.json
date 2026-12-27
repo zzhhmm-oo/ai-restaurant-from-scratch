@@ -1,0 +1,25 @@
+{
+  "name": "youran-table",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A bilingual restaurant demo with ordering, reservations and a SQLite loyalty ledger",
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node --test",
+    "test:ui": "node scripts/browser.mjs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "lesson:api": "node learn/02-api.mjs",
+    "lesson:pay": "node learn/03-checkout.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

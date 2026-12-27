@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-locale="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会员礼遇 · 悠然</title>
+  <meta name="description" content="悠然会员礼遇：六重会员身份，专属礼遇与藏境私人邀约，尽在其中。">
+  <link rel="icon" href="/assets/brand/youran-badge-sm.png" type="image/png">
+  <link rel="stylesheet" href="/style.css?v=20261225-events-v16">
+  <link rel="stylesheet" href="/benefits.css?v=20261226-v6-infinite">
+  <link rel="stylesheet" href="/activity-viewer.css?v=20261225-activity-viewer-1">
+</head>
+<body class="benefits-page">
+  <a class="benefits-skip" href="#benefitsMain" data-b="skip">跳至主要内容</a>
+
+  <header class="benefits-topbar">
+    <a class="benefits-brand" href="/" aria-label="悠然 · 返回首页">
+      <img src="/assets/brand/youran-badge-sm.png" width="48" height="48" alt="" aria-hidden="true">
+      <span class="benefits-brand-copy">
+        <strong>悠然</strong>
+        <small>YOURAN</small>
+      </span>
+    </a>
+    <div class="benefits-top-actions">
+      <a class="benefits-home-link" href="/" data-b="back">返回悠然</a>
+      <button class="benefits-lang-toggle" id="benefitsLangToggle" type="button" aria-label="切换语言">EN</button>
+    </div>
+  </header>
+
+  <main class="benefits-main" id="benefitsMain">
+    <section class="benefits-hero" aria-labelledby="benefitsHeroTitle">
+      <div class="benefits-hero-glow" aria-hidden="true"></div>
+      <div class="benefits-hero-ornament benefits-hero-ornament-a" aria-hidden="true"></div>
+      <div class="benefits-hero-ornament benefits-hero-ornament-b" aria-hidden="true"></div>
+      <div class="benefits-hero-inner">
+        <p class="benefits-kicker benefits-hero-kicker" data-b="heroEyebrow">THE YOURAN CIRCLE · 悠然会</p>
+        <h1 id="benefitsHeroTitle" class="benefits-hero-title">
+          <span data-b="heroTitle">会员礼遇</span>
+          <small data-b="heroEn">MEMBER PRIVILEGES</small>
+        </h1>
+        <div class="benefits-hero-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+        <p class="benefits-hero-lead" data-b="heroLead">以味为契，以心相待。一席悠然，礼遇不止于此。</p>
+        <div class="benefits-hero-meta" aria-label="会员礼遇概览">
+          <div><strong id="benefitsTierCount">—</strong><small data-b="statTiers">会员身份</small></div>
+          <i aria-hidden="true"></i>
+          <div><strong id="benefitsBenefitCount">—</strong><small data-b="statBenefits">专属礼遇</small></div>
+          <i aria-hidden="true"></i>
+          <div><strong>∞</strong><small data-b="statSeasons">四季相待</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits-member-shell" aria-label="我的会员身份">
+      <div class="benefits-member-card" id="benefitsMemberCard"></div>
+      <aside class="benefits-quote">
+        <span class="benefits-quote-mark" aria-hidden="true">“</span>
+        <p data-b="quote">味有尽时，礼无终期。</p>
+        <small data-b="quoteBy">悠然会 · 会员礼遇</small>
+      </aside>
+    </section>
+
+    <section class="benefits-section benefits-tiers-section" aria-labelledby="benefitsTiersTitle">
+      <header class="benefits-section-head">
+        <p class="benefits-kicker" data-b="tiersEyebrow">THE TIERS</p>
+        <h2 id="benefitsTiersTitle" data-b="tiersTitle">层阶有度 · 礼遇相生</h2>
+        <p data-b="tiersLead">累计消费自动升级，等级越高，礼遇愈深。</p>
+      </header>
+      <div class="benefits-tier-grid" id="benefitsTiers"></div>
+    </section>
+
+    <section class="benefits-section benefits-privileges-section" aria-labelledby="benefitsPrivilegesTitle">
+      <header class="benefits-section-head">
+        <p class="benefits-kicker" data-b="benefitsEyebrow">THE PRIVILEGES</p>
+        <h2 id="benefitsPrivilegesTitle" data-b="benefitsTitle">专属礼遇</h2>
+        <p data-b="benefitsLead">从一席私宴到一封邀约，每一重礼遇，皆为知味之人而设。</p>
+      </header>
+      <div class="benefits-grid" id="benefitsGrid"></div>
+    </section>
+
+    <section class="benefits-member-hub" id="benefitsMemberHub" hidden>
+      <div class="benefits-booking-stack" id="benefitsBookingStack">
+        <div class="benefits-member-hub-card is-party" id="benefitsPartyCard">
+          <p class="benefits-kicker">CHEF'S PRIVATE SOIRÉE</p>
+          <h2 data-b="partyTitle">预约主厨的 Party</h2>
+          <p data-b="partyLead">每月 5、15、25 号晚上举行，每场五席；主厨挚友（第 4 级，累计消费满 ¥100,000）及以上会员可免费预约，不收取费用；每人每月 1 次，使用正常场次名额。</p>
+          <button class="benefits-btn benefits-btn-gold" id="benefitsPartyOpen" type="button" data-b="partyCta">免费预约主厨的 Party →</button>
+        </div>
+        <div class="benefits-member-hub-card is-lunch" id="benefitsLunchCard" hidden>
+          <p class="benefits-kicker">LUNCH WITH MR. MI</p>
+          <h2 data-b="lunchTitle">预约米总的午餐 · 四季拍卖</h2>
+          <p data-b="lunchLead">一年 4 场，分别在春、夏、秋、冬四季之初举行；仅至臻典藏及以上会员可预约线下拍卖座位提醒。</p>
+          <button class="benefits-btn benefits-btn-gold" id="benefitsLunchOpen" type="button" data-b="lunchCta">预约米总的午餐 →</button>
+        </div>
+      </div>
+      <div class="benefits-member-hub-card is-notice">
+        <p class="benefits-kicker">MEMBER ACTIVITY</p>
+        <h2 data-b="activityTitle">近期活动</h2>
+        <div class="benefits-activity-list" id="benefitsActivityList"></div>
+      </div>
+    </section>
+
+    <footer class="benefits-footer">
+      <div class="benefits-footer-brand"><strong>悠然</strong><small data-b="footerTag">融合百味 · 悠然自得</small></div>
+      <p data-b="footerNote">悠然会员礼遇 · 每一重礼遇，皆为知味之人而设。</p>
+    </footer>
+  </main>
+
+  <div class="benefits-booking-modal" id="benefitsBookingModal" hidden>
+    <div class="benefits-booking-backdrop" data-benefits-booking-close></div>
+    <section class="benefits-booking-card" id="benefitsBookingCard" role="dialog" aria-modal="true" aria-labelledby="benefitsBookingTitle" tabindex="-1">
+      <button class="benefits-booking-close" id="benefitsBookingClose" type="button" aria-label="关闭" data-benefits-booking-close>✕</button>
+      <p class="benefits-kicker" id="benefitsBookingKicker"></p>
+      <h2 id="benefitsBookingTitle"></h2>
+      <p class="benefits-booking-lead" id="benefitsBookingLead"></p>
+      <div class="benefits-booking-sessions" id="benefitsBookingSessions" role="radiogroup"></div>
+      <p class="benefits-booking-status" id="benefitsBookingStatus" hidden></p>
+      <p class="benefits-booking-error" id="benefitsBookingError" role="alert" hidden></p>
+      <button class="benefits-btn benefits-btn-gold benefits-booking-submit" id="benefitsBookingSubmit" type="button"></button>
+      <p class="benefits-booking-note" id="benefitsBookingNote"></p>
+    </section>
+  </div>
+
+  <div class="benefits-toast" id="benefitsToast" role="status" aria-live="polite" hidden></div>
+  <script src="/benefits.js?v=20261226-v6-infinite" defer></script>
+  <script src="/activity-viewer.js?v=20261225-activity-viewer-1" defer></script>
+</body>
+</html>

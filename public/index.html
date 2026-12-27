@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-locale="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="悠然 YOURAN · 融合菜餐厅，融合百味，悠然自得。时令菜单、在线预订与在线点餐。">
+  <meta name="theme-color" content="#0b221a">
+  <title>悠然 YOURAN · 融合菜餐厅</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="悠然 YOURAN · 融合菜餐厅">
+  <meta property="og:description" content="融合百味 · 悠然自得。当季食材、中式火候与西式技法，一桌自在的味道。">
+  <meta property="og:image" content="/assets/brand/youran-logo-share.png">
+  <link rel="icon" href="/assets/brand/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <script>
+    // 悠然百味 · 开屏入口：每个标签页只在第一次进入首页时展示，进入后刷新不再重复。
+    // ?splash=1 可强制预览；?splash=0 或 ?cart=open 只跳过本次。读取后清理 splash 参数，避免长期跳过。
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var force = params.get('splash') === '1';
+        var skip = params.get('splash') === '0' || params.get('cart') === 'open';
+        var seen = window.sessionStorage.getItem('youran_splash_entered') === '1';
+        if (!skip && (force || !seen)) {
+          document.documentElement.classList.add('splash-pending');
+        }
+        if (params.has('splash')) {
+          params.delete('splash');
+          var query = params.toString();
+          window.history.replaceState(window.history.state, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
+        }
+      } catch (error) {
+        // 历史记录或存储不可用时仍保持正常浏览，不阻断首页。
+      }
+    })();
+  </script>
+  <style>
+    html.splash-pending { background: #071c15; }
+  </style>
+  <link rel="stylesheet" href="/style.css?v=20261225-events-v16">
+  <link rel="stylesheet" href="/activity-viewer.css?v=20261225-activity-viewer-1">
+<link rel="stylesheet" href="/chef-price.css?v=20261224-price">
+  <link rel="stylesheet" href="/stored-value/css/cards.css?v=20261226-v6-cloud" data-sv-cards-css>
+  <link rel="stylesheet" href="/stored-value/integration.css?v=20261226-v6-infinite">
+</head>
+<body class="site-body">
+  <a class="skip-link" href="#main" data-i18n="common.skipToContent">跳至主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true">
+    <span class="scroll-progress-bar"></span>
+    <span class="scroll-progress-dot"></span>
+  </div>
+  <div class="pointer-ripples" id="pointerRipples" aria-hidden="true">
+    <span class="pointer-aura"></span>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="悠然 YOURAN">
+        <img class="brand-mark" src="/assets/brand/youran-badge-sm.png" width="48" height="48" alt="" aria-hidden="true">
+        <span class="brand-copy">
+          <span class="brand-name" data-i18n="brand.name">悠然</span>
+          <span class="brand-tagline" data-i18n="brand.tagline">融合百味 · 悠然自得</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航" data-i18n-aria-label="nav.mainLabel">
+        <a href="#home" data-i18n="nav.home">首页</a>
+        <a href="#chef" data-i18n="nav.chef">主厨</a>
+        <a href="#recentNotices" data-i18n="nav.notices">近期活动通知</a>
+        <a href="#featured" data-i18n="nav.featured">主厨推荐</a>
+        <a href="#menu" data-i18n="nav.menu">菜单</a>
+        <a href="#reservation" data-i18n="nav.reservation">在线预订</a>
+        <a href="/benefits.html" data-i18n="nav.benefits">会员礼遇</a>
+        <a href="/stored-value/" class="sv-nav-link" title="悠然储值礼遇 · 五重卡等，一席藏境">储值礼遇</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="member-trigger" id="memberToggle" type="button" aria-label="打开会员中心" data-i18n-aria-label="member.open" aria-haspopup="dialog" aria-controls="memberLayer" aria-expanded="false" title="会员中心" data-i18n-title="member.open">
+          <svg class="member-trigger-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8.2" r="3.4" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M4.8 20c.8-3.7 3.6-5.7 7.2-5.7s6.4 2 7.2 5.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="member-trigger-label" data-i18n="member.short">会员</span>
+          <span class="member-trigger-dot" id="memberTriggerDot" aria-hidden="true" hidden></span>
+        </button>
+        <button class="search-trigger" id="searchToggle" type="button" aria-label="搜索菜品和饮品" data-i18n-aria-label="search.open" aria-haspopup="dialog" aria-controls="searchLayer" aria-expanded="false">
+          <svg class="search-trigger-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="search-trigger-label" data-i18n="search.button">搜索</span>
+        </button>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="切换至英文" data-i18n-aria-label="common.switchLanguage">
+          <span id="langToggleText">EN</span>
+        </button>
+        <button class="cart-trigger" id="cartToggle" type="button" aria-label="购物车" data-i18n-aria-label="nav.cart">
+          <span class="cart-trigger-icon" aria-hidden="true">🛒</span>
+          <span class="cart-trigger-label" data-i18n="nav.cart">购物车</span>
+          <span class="cart-count" id="cartCount" hidden>0</span>
+        </button>
+        <button class="menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="打开导航" data-i18n-aria-label="nav.openMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-texture" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow light" data-i18n="hero.eyebrow">融合百味 · 悠然自得</p>
+          <h1>
+            <span class="hero-title-top" data-i18n="hero.titleTop">一席悠然</span>
+            <span class="hero-title-accent" data-i18n="hero.titleAccent">百味相逢</span>
+          </h1>
+          <p class="hero-lede" data-i18n="hero.lede">悠然把当季食材、中式火候与西式技法摆上同一张桌子。不急着定义菜系，只在乎这一口是否自在。</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#menu" data-i18n="hero.primary">浏览菜单</a>
+            <button class="btn btn-ghost-light" type="button" data-open-phone-booking data-i18n="hero.secondary">预订席位</button>
+          </div>
+          <p class="hero-note">
+            <span class="hero-note-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.note">每日 11:30 – 22:00 · 悠然 · 演示门店</span>
+          </p>
+          <dl class="hero-stats">
+            <div>
+              <dt data-i18n="hero.stat1">12+</dt>
+              <dd data-i18n="hero.stat1Label">招牌风味</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.stat2">应季</dt>
+              <dd data-i18n="hero.stat2Label">每月更新菜单</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit hero-orbit-one"></div>
+          <div class="hero-orbit hero-orbit-two"></div>
+          <div class="hero-plate">
+            <img class="hero-plate-logo" src="/assets/brand/youran-badge.png" width="410" height="410" alt="">
+            <span class="hero-garnish garnish-one">🌿</span>
+            <span class="hero-garnish garnish-two">✦</span>
+            <span class="hero-garnish garnish-three">◦</span>
+          </div>
+          <div class="hero-art-card">
+            <span class="art-card-label" data-i18n="hero.artBadge">主厨精选</span>
+            <strong data-i18n="hero.artTitle">今日赏味</strong>
+            <span data-i18n="hero.artCaption">黑松露 · 和牛 · 时令鲜味</span>
+          </div>
+          <div class="hero-est">
+            <span data-i18n="brand.est">EST. 2016</span>
+            <span>SHANGHAI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-features">
+        <article class="hero-feature">
+          <span class="hero-feature-icon" aria-hidden="true">🌱</span>
+          <div>
+            <h2 data-i18n="hero.features.seasonal.title">时令食材</h2>
+            <p data-i18n="hero.features.seasonal.text">跟着节气入菜，把最新鲜的一口留在当季。</p>
+          </div>
+        </article>
+        <article class="hero-feature">
+          <span class="hero-feature-icon" aria-hidden="true">🥟</span>
+          <div>
+            <h2 data-i18n="hero.features.handmade.title">手作点心</h2>
+            <p data-i18n="hero.features.handmade.text">每日现做，从酥皮到馅料都不假手于人。</p>
+          </div>
+        </article>
+        <article class="hero-feature">
+          <span class="hero-feature-icon" aria-hidden="true">🕯️</span>
+          <div>
+            <h2 data-i18n="hero.features.private.title">私宴空间</h2>
+            <p data-i18n="hero.features.private.text">独立包间与侍酒服务，为重要时刻留足仪式感。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 主厨介绍 -->
+    <section class="section chef-section" id="chef">
+      <div class="container chef-grid">
+        <div class="chef-visual" aria-hidden="true">
+          <div class="chef-visual-orbit"></div>
+          <figure class="chef-visual-badge">
+            <img src="/assets/brand/youran-badge.png" alt="主厨代小然" loading="lazy">
+            <figcaption>
+              <span class="chef-visual-name" data-i18n="chef.visualName">Dai Xiaoran</span>
+              <span class="chef-visual-role" data-i18n="chef.seal">行政总厨</span>
+            </figcaption>
+          </figure>
+          <span class="chef-visual-seal" data-i18n="chef.visualDynasty">八大菜系 · 融贯中西</span>
+          <span class="chef-spark chef-spark-one">✦</span>
+          <span class="chef-spark chef-spark-two">·</span>
+          <span class="chef-spark chef-spark-three">✦</span>
+        </div>
+
+        <div class="chef-copy">
+          <p class="eyebrow" data-i18n="chef.eyebrow">LEADING THE KITCHEN</p>
+          <h2 class="section-title" data-i18n="chef.title">主厨代小然</h2>
+          <p class="chef-role" data-i18n="chef.role">顶级国宴菜大师</p>
+          <p class="chef-bio" data-i18n="chef.bio">精通八大菜系，纯熟运用法餐、泰餐、日本菜、印度菜等全球料理技艺，将各地风味与中式火候融于同一张餐桌。</p>
+
+          <p class="chef-quote" data-i18n="chef.quote">“好的料理没有国界，只在火候与心意之间。”</p>
+
+          <dl class="chef-stats">
+            <div>
+              <dt data-i18n="chef.statYears">30+</dt>
+              <dd data-i18n="chef.statYearsLabel">年行业深耕</dd>
+            </div>
+            <div>
+              <dt data-i18n="chef.statCuisines">9</dt>
+              <dd data-i18n="chef.statCuisinesLabel">大菜系融通</dd>
+            </div>
+            <div>
+              <dt data-i18n="chef.statGuests">10k+</dt>
+              <dd data-i18n="chef.statGuestsLabel">宴席宾客</dd>
+            </div>
+          </dl>
+
+          <ul class="chef-culinary" aria-label="擅长的菜系" data-i18n-aria-label="chef.culinaryLabel">
+            <li data-i18n="chef.cuisine.sichuan">川菜</li>
+            <li data-i18n="chef.cuisine.cantonese">粤菜</li>
+            <li data-i18n="chef.cuisine.shandong">鲁菜</li>
+            <li data-i18n="chef.cuisine.jiangsu">苏菜</li>
+            <li data-i18n="chef.cuisine.french">法餐</li>
+            <li data-i18n="chef.cuisine.thai">泰餐</li>
+            <li data-i18n="chef.cuisine.japanese">日本菜</li>
+            <li data-i18n="chef.cuisine.indian">印度菜</li>
+            <li data-i18n="chef.cuisine.more">世界料理</li>
+          </ul>
+
+          <button class="btn btn-outline chef-cta" type="button" data-open-phone-booking data-i18n="chef.cta">预约主厨晚宴</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 近期活动通知（首页） -->
+    <section class="section notices-section" id="recentNotices" aria-labelledby="recentNoticesTitle">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow" data-i18n="homeNotices.eyebrow">LATEST NOTICES · 活动通知</p>
+            <h2 class="section-title" id="recentNoticesTitle" data-i18n="homeNotices.title">近期活动通知</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="homeNotices.subtitle">来自悠然会的最新活动消息，与你分享即将发生的相聚。</p>
+        </div>
+        <div class="home-notices" id="homeNotices" aria-live="polite">
+          <p class="home-notices-state" data-i18n="homeNotices.loading">正在读取近期活动通知…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主厨推荐 -->
+    <section class="section featured-section" id="featured">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow" data-i18n="featured.eyebrow">CHEF'S PICKS</p>
+            <h2 class="section-title" data-i18n="featured.title">主厨推荐</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="featured.subtitle">从今日菜单里，挑几道主厨最想与你分享的味道。</p>
+        </div>
+        <div class="featured-grid" id="featuredGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 菜单 -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading centered-heading">
+          <p class="eyebrow" data-i18n="menu.eyebrow">THE MENU</p>
+          <h2 class="section-title" data-i18n="menu.title">四季菜单</h2>
+          <p class="section-subtitle" data-i18n="menu.subtitle">以当季风土为底色，让中式火候与西式技法在同一道菜里相遇。每一道，都值得慢慢吃。</p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="menu-filters" id="menuFilters" role="group" aria-label="按分类筛选" data-i18n-aria-label="menu.filterLabel"></div>
+          <p class="menu-count" id="menuCount"></p>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite">
+          <p class="loading-state" data-i18n="menu.loading">菜单加载中…</p>
+        </div>
+
+        <!-- 饮品点单入口（点击后先弹出提示，再前往奶茶页面） -->
+        <div class="drink-cta">
+          <div class="drink-cta-copy">
+            <span class="drink-cta-icon" aria-hidden="true">🥤</span>
+            <p class="drink-cta-text" data-i18n="drinkCta.text">如果您对本店的饮品感觉到不满意或者没有您想要的，可以点击下方链接</p>
+          </div>
+          <button class="btn btn-gold drink-cta-button" id="drinkCtaButton" type="button" aria-haspopup="dialog" aria-controls="drinkCtaModal" aria-expanded="false" data-i18n="drinkCta.button">打开饮品点单页面</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 在线预订 -->
+    <section class="section reservation-section" id="reservation">
+      <div class="container reservation-grid">
+        <div class="reservation-info">
+          <p class="eyebrow light" data-i18n="reservation.eyebrow">RESERVATIONS</p>
+          <h2 class="section-title light" data-i18n="reservation.title">预订一席好时光</h2>
+          <p class="reservation-lede" data-i18n="reservation.subtitle">无论是两人小聚还是阖家欢宴，我们都愿为你留一张恰到好处的桌子。</p>
+
+          <div class="reservation-card">
+            <span class="reservation-card-icon" aria-hidden="true">🪷</span>
+            <h3 data-i18n="reservation.infoTitle">留一张桌子给重要的人</h3>
+            <p data-i18n="reservation.infoText">我们每天保留少量景观位与包间。提交预订后，餐厅会通过电话与你再次确认。</p>
+            <ul class="reservation-bullets">
+              <li data-i18n="reservation.infoBullet1">午餐 11:30 – 14:00</li>
+              <li data-i18n="reservation.infoBullet2">晚餐 17:30 – 22:00</li>
+              <li data-i18n="reservation.infoBullet3">6 人以上建议提前 48 小时预订</li>
+              <li data-i18n="reservation.infoBullet4">包厢每日 4 间（每间 6–10 人），外场每日 25 座</li>
+            </ul>
+            <button class="res-phone-button" type="button" data-open-phone-booking>
+              <span class="res-phone-icon" aria-hidden="true">☎️</span>
+              <span data-i18n="reservation.phoneBook">不方便填表？电话预约</span>
+              <strong>演示号码</strong>
+            </button>
+          </div>
+        </div>
+
+        <div class="reservation-panel">
+          <form class="reservation-form" id="reservationForm" novalidate>
+            <div class="form-heading">
+              <h3 data-i18n="reservation.formTitle">填写预订信息</h3>
+              <span data-i18n="reservation.requiredNote">* 为必填项</span>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="resName"><span data-i18n="reservation.name">姓名</span> *</label>
+                <input id="resName" name="name" type="text" maxlength="50" autocomplete="name" placeholder="怎么称呼您？" data-i18n-placeholder="reservation.namePlaceholder" required>
+              </div>
+              <div class="field">
+                <label for="resPhone"><span data-i18n="reservation.phone">手机号</span> *</label>
+                <input id="resPhone" name="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="方便确认预订的联系电话" data-i18n-placeholder="reservation.phonePlaceholder" required>
+              </div>
+            </div>
+
+            <div class="form-row form-row-three">
+              <div class="field">
+                <label for="resDate"><span data-i18n="reservation.date">日期</span> *</label>
+                <input id="resDate" name="date" type="date" required>
+                <small data-i18n="reservation.dateHint">日期不能早于今天</small>
+              </div>
+              <div class="field">
+                <label for="resTime"><span data-i18n="reservation.time">时间</span> *</label>
+                <input id="resTime" name="time" type="time" min="11:00" max="22:00" step="1800" required>
+              </div>
+              <div class="field">
+                <label for="resGuests"><span data-i18n="reservation.guests">人数</span> *</label>
+                <select id="resGuests" name="guests" required></select>
+                <small id="resSeatHint" data-i18n="reservation.seatHint">6–10 人安排包厢，1–5 人为外场座位</small>
+              </div>
+            </div>
+
+            <p class="res-capacity" id="resCapacity" aria-live="polite"></p>
+
+            <div class="field">
+              <label for="resNote" data-i18n="reservation.note">备注</label>
+              <textarea id="resNote" name="note" rows="4" maxlength="500" placeholder="如有忌口、纪念日或包间需求，请告诉我们。" data-i18n-placeholder="reservation.notePlaceholder"></textarea>
+            </div>
+
+            <p class="form-error" id="resError" role="alert" hidden></p>
+            <button class="btn btn-gold btn-block" id="resSubmit" type="submit" data-i18n="reservation.submit">提交预订</button>
+          </form>
+
+          <div class="reservation-success" id="reservationSuccess" role="status" hidden>
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <h3 data-i18n="reservation.successTitle">预订已提交</h3>
+            <p data-i18n="reservation.successText">我们已收到您的预订，餐厅会尽快与您电话确认。</p>
+            <p class="reservation-summary" id="reservationSummary"></p>
+            <button class="btn btn-outline" id="newReservationBtn" type="button" data-i18n="reservation.newReservation">再订一席</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系信息 -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow" data-i18n="contact.eyebrow">FIND US</p>
+            <h2 class="section-title" data-i18n="contact.title">来悠然，坐坐</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="contact.subtitle">暖黄灯光、开放式厨房与一桌好菜，我们已经准备好了。</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="contact-icon" aria-hidden="true">📍</span>
+            <h3 data-i18n="contact.addressLabel">地址</h3>
+            <p data-i18n="contact.address">悠然 · 演示门店</p>
+            <small data-i18n="contact.addressNote">梧桐树下，交通便利，欢迎光临</small>
+          </div>
+          <div class="contact-card">
+            <span class="contact-icon" aria-hidden="true">☎️</span>
+            <h3 data-i18n="contact.phoneLabel">电话</h3>
+            <p><a aria-disabled="true">演示号码</a></p>
+            <button class="text-link text-link-button" type="button" data-open-phone-booking data-i18n="contact.reserveCta">预订餐位</button>
+          </div>
+          <div class="contact-card">
+            <span class="contact-icon" aria-hidden="true">🕰️</span>
+            <h3 data-i18n="contact.hoursLabel">营业时间</h3>
+            <p data-i18n="contact.hours">周一至周日 11:30 – 22:00</p>
+            <small data-i18n="contact.hoursNote">最后点餐 21:30</small>
+          </div>
+        </div>
+
+        <aside class="vip-privilege" id="vipPrivilege" aria-labelledby="vipPrivilegeTitle">
+          <div class="vip-privilege-seal" aria-hidden="true">
+            <span class="vip-seal-ring"></span>
+            <strong>VVIP</strong>
+            <small>PRIVATE</small>
+          </div>
+          <div class="vip-privilege-copy">
+            <p class="eyebrow vip-eyebrow" data-i18n="vip.eyebrow">PRIVATE PRIVILEGE · 会员私享礼遇</p>
+            <h3 id="vipPrivilegeTitle" data-i18n="vip.title">会员私享礼遇</h3>
+            <p class="vip-privilege-lead" data-i18n="vip.lead">累计消费满 10 万元，自动解锁主厨私人联系方式；满 50 万元，再解锁洋洋奶茶店 CEO 的联系方式。</p>
+            <p class="vip-privilege-note" data-i18n="vip.note">手机号登录会员中心即可查看；达标时系统会自动弹出提示，无需到店询问。</p>
+            <button class="btn vip-member-link" id="vipOpenMember" type="button" data-i18n="vip.openMember">打开会员中心</button>
+          </div>
+          <div class="vip-privilege-threshold">
+            <span class="vip-threshold-label" data-i18n="vip.thresholdLabel">店内消费满</span>
+            <strong class="vip-threshold-amount"><small>¥</small>100,000</strong>
+            <span class="vip-threshold-note" data-i18n="vip.thresholdNote">自动解锁主厨私人联系方式</span>
+          </div>
+        </aside>
+
+        <aside class="private-events" id="privateEvents" aria-labelledby="privateEventsTitle">
+          <div class="private-events-head">
+            <div>
+              <p class="eyebrow private-events-eyebrow" data-i18n="privateEvents.eyebrow">PRIVATE EVENTS · 私享专场</p>
+              <h3 id="privateEventsTitle" data-i18n="privateEvents.title">主厨的 Party 与米总的午餐</h3>
+            </div>
+            <p class="private-events-note" data-i18n="privateEvents.note">会员专属私享活动 · 席位有限</p>
+          </div>
+          <div class="private-events-grid">
+            <article class="private-event-card is-interactive" id="chefPartyEventCard" data-event-card="chefParty">
+              <span class="private-event-icon" aria-hidden="true">🍾</span>
+              <div class="private-event-copy">
+                <p class="private-event-kicker" data-i18n="privateEvents.chefKicker">CHEF'S TABLE · 主厨专场</p>
+                <h4 data-i18n="privateEvents.chefTitle">主厨的 Party</h4>
+                <p class="private-event-desc" data-i18n="privateEvents.chefDesc">预约主厨每月精选 Party，与主厨共度一席私享晚宴。</p>
+                <p class="private-event-quota" id="chefPartyQuotaNote" aria-live="polite"></p>
+              </div>
+              <div class="private-event-price">
+                <span data-i18n="privateEvents.priceLabel">礼遇价</span>
+                <strong>¥50,000</strong>
+              </div>
+              <button class="private-event-action" id="chefPartyEventAction" type="button">
+                <span data-i18n="privateEvents.chefCta">加入购物车</span>
+                <span class="private-event-action-arrow" aria-hidden="true">→</span>
+              </button>
+            </article>
+            <article class="private-event-card is-interactive" id="miLunchEventCard" data-event-card="miLunch">
+              <span class="private-event-icon" aria-hidden="true">🥂</span>
+              <div class="private-event-copy">
+                <p class="private-event-kicker" data-i18n="privateEvents.ceoKicker">LUNCH WITH THE CEO · 米总专场</p>
+                <h4 data-i18n="privateEvents.ceoTitle">米总的午餐</h4>
+                <p class="private-event-desc" data-i18n="privateEvents.ceoDesc">四时之初，与米总共赴一席清欢；春夏秋冬各一场，线下拍卖席位仅限至臻典藏（累计消费满 ¥500,000）及以上会员。</p>
+                <p class="private-event-schedule"><span aria-hidden="true">🗓</span><span data-i18n="privateEvents.schedule">每年 3月1日、6月1日、9月1日、12月1日晚上 · 餐厅水吧台 · 线下拍卖</span></p>
+              </div>
+              <div class="private-event-price is-auction">
+                <span data-i18n="privateEvents.auctionLabel">席位价格</span>
+                <strong data-i18n="privateEvents.auctionValue">线下拍卖</strong>
+              </div>
+              <button class="private-event-action is-reminder" id="miLunchEventAction" type="button">
+                <span data-i18n="privateEvents.ceoCta">预约拍卖座位提醒</span>
+                <span class="private-event-action-arrow" aria-hidden="true">→</span>
+              </button>
+            </article>
+          </div>
+        </aside>
+
+        <div class="map-showcase"><div class="map-intro"><p class="eyebrow light">YOURAN TABLE</p><h3 data-i18n="menu.title">四季菜单</h3><p class="map-copy" data-i18n="menu.subtitle"></p><a class="btn map-open" href="#menu" data-i18n="menu.title">四季菜单</a></div><div class="contact-map" style="background: url(/assets/menu/wellington.webp) center / cover"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="#home">
+          <img class="brand-mark" src="/assets/brand/youran-badge-sm.png" width="48" height="48" alt="" aria-hidden="true">
+          <span class="brand-copy">
+            <span class="brand-name" data-i18n="brand.name">悠然</span>
+            <span class="brand-tagline" data-i18n="brand.tagline">融合百味 · 悠然自得</span>
+          </span>
+        </a>
+        <p data-i18n="footer.tagline">把百味写进菜单，把自在留在悠然。</p>
+      </div>
+
+      <div class="footer-column">
+        <h3 data-i18n="footer.explore">探索</h3>
+        <a href="#chef" data-i18n="nav.chef">主厨</a>
+        <a href="#recentNotices" data-i18n="nav.notices">近期活动通知</a>
+        <a href="#menu" data-i18n="nav.menu">菜单</a>
+        <a href="#reservation" data-i18n="nav.reservation">在线预订</a>
+        <a href="#featured" data-i18n="nav.featured">主厨推荐</a>
+        <a href="/stored-value/" class="sv-footer-link">储值礼遇</a>
+      </div>
+
+      <div class="footer-column">
+        <h3 data-i18n="footer.contact">联系</h3>
+        <a aria-disabled="true">演示号码</a>
+        <span data-i18n="contact.address">悠然 · 演示门店</span>
+      </div>
+
+      <div class="footer-column">
+        <h3 data-i18n="footer.hours">营业时间</h3>
+        <span data-i18n="contact.hours">周一至周日 11:30 – 22:00</span>
+        <span data-i18n="contact.hoursNote">最后点餐 21:30</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p id="copyright"></p>
+        <a href="#home" class="footer-top" data-i18n="footer.backTop">回到顶部</a>
+    </div>
+  </footer>
+
+  <!-- 全菜单搜索 -->
+  <div class="search-layer" id="searchLayer" hidden>
+    <div class="search-backdrop" id="searchBackdrop" aria-hidden="true"></div>
+    <section class="search-panel" id="searchDialog" role="dialog" aria-modal="true" aria-labelledby="searchTitle" aria-describedby="searchLead" tabindex="-1">
+      <header class="search-panel-head">
+        <div class="search-heading">
+          <p class="eyebrow light search-eyebrow" data-i18n="search.eyebrow">SEARCH THE MENU</p>
+          <h2 id="searchTitle" data-i18n="search.title">今天想吃点什么？</h2>
+          <p class="search-lead" id="searchLead" data-i18n="search.lead">输入菜名、食材、口味或饮品，看看菜单里有什么。</p>
+        </div>
+        <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索" data-i18n-aria-label="search.close">✕</button>
+      </header>
+
+      <div class="search-body">
+        <form class="search-form" id="searchForm" role="search">
+          <svg class="search-input-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <input class="search-input" id="searchInput" type="search" name="q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="搜索菜品、饮品、食材或口味…" data-i18n-placeholder="search.placeholder" aria-label="搜索菜品和饮品" data-i18n-aria-label="search.inputLabel" aria-controls="searchResults" aria-describedby="searchMeta">
+          <button class="search-clear" id="searchClear" type="button" data-i18n="search.clear" hidden>清除</button>
+          <kbd class="search-kbd" id="searchKbd" aria-hidden="true">Ctrl K</kbd>
+        </form>
+
+        <div class="search-chips-row">
+          <span class="search-chips-label" id="searchChipsLabel" data-i18n="search.categoriesLabel">按分类快速查找</span>
+          <div class="search-chips" id="searchChips" role="group" aria-labelledby="searchChipsLabel"></div>
+        </div>
+
+        <div class="search-meta-row">
+          <p class="search-meta" id="searchMeta" role="status" aria-live="polite"></p>
+          <button class="search-refresh" id="searchRefresh" type="button" aria-label="刷新菜单" data-i18n-aria-label="search.refresh" title="刷新菜单" data-i18n-title="search.refresh">
+            <span class="search-refresh-icon" aria-hidden="true">↻</span>
+            <span data-i18n="search.refresh">刷新菜单</span>
+          </button>
+        </div>
+
+        <div class="search-results-wrap" id="searchResultsWrap">
+          <ul class="search-results" id="searchResults" aria-label="搜索结果" data-i18n-aria-label="search.resultsLabel"></ul>
+          <div class="search-state" id="searchState" hidden>
+            <span class="search-state-icon" id="searchStateIcon" aria-hidden="true">🍃</span>
+            <h3 id="searchStateTitle"></h3>
+            <p id="searchStateHint"></p>
+            <button class="btn btn-outline btn-small" id="searchStateAction" type="button" hidden>重新加载</button>
+          </div>
+        </div>
+
+        <footer class="search-foot">
+          <span data-i18n="search.shortcut">↑↓ 选择 · Enter 查看 · Esc 关闭</span>
+          <span data-i18n="search.shortcutOpen">Ctrl K 或 / 快速搜索</span>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <!-- 会员中心抽屉 -->
+  <div class="member-layer" id="memberLayer" hidden>
+    <div class="member-backdrop" id="memberBackdrop" aria-hidden="true"></div>
+    <aside class="member-drawer" id="memberPanel" role="dialog" aria-modal="true" aria-labelledby="memberTitle" aria-describedby="memberLead" tabindex="-1">
+      <header class="member-head">
+        <div class="member-head-row">
+          <span class="member-head-mark" aria-hidden="true">Y</span>
+          <button class="member-close" id="memberClose" type="button" aria-label="关闭会员中心" data-i18n-aria-label="member.close">✕</button>
+        </div>
+        <p class="eyebrow light member-eyebrow" data-i18n="member.eyebrow">YOURAN MEMBERSHIP</p>
+      <h2 id="memberTitle">悠然会员</h2>
+      <p class="member-lead" id="memberLead">用手机号登录，消费自动累计，解锁主厨与奶茶礼遇。</p>
+      </header>
+
+      <div class="member-body">
+        <section class="member-auth" id="memberAuth">
+          <p class="member-auth-context" id="memberLoginContext" hidden></p>
+          <h3 data-i18n="member.loginTitle">手机号登录，成为会员</h3>
+          <p class="member-auth-hint" data-i18n="member.loginHint">本地演示，请使用虚构资料。</p>
+          <div class="demo-picker"><button type="button" id="tryMember" data-i18n="member.tryMember">体验普通会员</button><button type="button" id="tryInfinite" data-i18n="member.tryInfinite">体验金龙卡</button></div>
+          <form class="member-form" id="memberLoginForm" novalidate>
+            <div class="field">
+              <label for="memberPhoneInput" data-i18n="member.phoneLabel">手机号</label>
+              <input id="memberPhoneInput" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="请输入 11 位手机号" data-i18n-placeholder="member.phonePlaceholder" required>
+            </div>
+            <div class="field">
+              <label for="memberNameInput" data-i18n="member.nameLabel">怎么称呼您（选填）</label>
+              <input id="memberNameInput" name="name" type="text" autocomplete="name" maxlength="30" placeholder="例如：米先生" data-i18n-placeholder="member.namePlaceholder">
+            </div>
+            <p class="form-error" id="memberLoginError" role="alert" hidden></p>
+            <button class="btn btn-gold btn-block" id="memberLoginBtn" type="submit" data-i18n="member.loginSubmit">手机号登录 / 成为会员</button>
+          </form>
+          <p class="member-privacy" data-i18n="member.privacy">手机号仅用于识别会员、累计消费和发放礼遇。</p>
+        </section>
+
+        <section class="member-account" id="memberAccount" hidden>
+          <div class="member-tier-card">
+            <div class="member-tier-top">
+              <span class="member-tier-icon" id="memberTierIcon" aria-hidden="true">🌿</span>
+              <span class="member-tier-badge" id="memberTierName"></span>
+            </div>
+            <p class="member-greeting" id="memberGreeting"></p>
+            <p class="member-phone-line" id="memberPhoneDisplay"></p>
+            <div class="member-spend-row">
+              <span data-i18n="member.totalSpend">累计消费</span>
+              <strong id="memberSpend">¥0</strong>
+            </div>
+            <div class="member-progress" aria-hidden="true"><span class="member-progress-bar" id="memberProgressBar"></span></div>
+            <p class="member-progress-text" id="memberProgressText"></p>
+            <ul class="member-current-perks" id="memberTierPerks" hidden></ul>
+          </div>
+
+          <a class="member-benefits-entry" href="/benefits.html">
+            <span class="member-benefits-entry-eyebrow">MEMBER PRIVILEGES</span>
+            <strong data-i18n="member.viewBenefitsTitle">查看会员礼遇</strong>
+            <span class="member-benefits-entry-copy" data-i18n="member.viewBenefitsNote">六重身份，专属礼遇；移步一览，静候知味之人。</span>
+            <span class="member-benefits-entry-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <section class="member-activity-panel" id="memberActivityPanel">
+            <div class="member-section-head">
+              <h3 data-i18n="member.activityTitle">近期活动</h3>
+              <span data-i18n="member.activityNote">会员活动通知</span>
+            </div>
+            <div class="member-activity-list" id="memberActivityList"></div>
+          </section>
+
+          <button class="member-party-book" id="memberPartyBookBtn" type="button">
+            <span class="member-party-book-eyebrow">CHEF'S PRIVATE SOIRÉE</span>
+            <strong data-i18n="member.partyBookTitle">预约主厨的 Party</strong>
+            <span class="member-party-book-copy" id="memberPartyBookHint">会员礼遇免费预约，不收取费用 · 每月 5、15、25 号晚上 · 每场 5 席 · 每人每月 1 次，占用正常场次名额。</span>
+            <span class="member-party-book-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="member-party-book member-lunch-book" id="memberMiLunchBtn" type="button" hidden>
+            <span class="member-party-book-eyebrow">LUNCH WITH MR. MI</span>
+            <strong data-i18n="member.lunchBookTitle">预约米总的午餐 · 四季拍卖</strong>
+            <span class="member-party-book-copy" data-i18n="member.lunchBookNote">至臻典藏及以上专属 · 一年 4 场 · 四季之初晚上 · 餐厅水吧台线下拍卖</span>
+            <span class="member-party-book-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="member-section-head">
+            <h3 data-i18n="member.tiersTitle">会员等级</h3>
+            <span data-i18n="member.tiersNote">消费越多，礼遇越深</span>
+          </div>
+          <ol class="member-tier-list" id="memberTierList"></ol>
+          <button class="btn btn-outline btn-block member-logout" id="memberLogoutBtn" type="button" data-i18n="member.logout">退出会员登录</button>
+        </section>
+
+        <section class="member-preview" id="memberPreview">
+          <a class="member-benefits-entry" href="/benefits.html">
+            <span class="member-benefits-entry-eyebrow">MEMBER PRIVILEGES</span>
+            <strong data-i18n="member.viewBenefitsTitle">查看会员礼遇</strong>
+            <span class="member-benefits-entry-copy" data-i18n="member.viewBenefitsNote">六重身份，专属礼遇；移步一览，静候知味之人。</span>
+            <span class="member-benefits-entry-arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="member-section-head">
+            <h3 data-i18n="member.tiersTitle">会员等级</h3>
+            <span data-i18n="member.tiersNote">消费越多，礼遇越深</span>
+          </div>
+          <ol class="member-tier-list" id="memberPreviewTierList"></ol>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 会员达标礼遇弹窗 -->
+  <div class="member-reward-layer" id="memberRewardLayer" hidden>
+    <div class="member-reward-backdrop" id="memberRewardBackdrop"></div>
+    <section class="member-reward-card" id="memberRewardCard" role="dialog" aria-modal="true" aria-labelledby="memberRewardTitle" tabindex="-1">
+      <span class="member-reward-icon" aria-hidden="true">✦</span>
+      <p class="eyebrow member-reward-eyebrow" data-i18n="member.reward.eyebrow">MEMBERSHIP REWARD</p>
+      <h2 id="memberRewardTitle" data-i18n="member.reward.title">尊贵礼遇已解锁</h2>
+      <p class="member-reward-lead" id="memberRewardLead"></p>
+      <div class="member-reward-list" id="memberRewardList"></div>
+      <p class="member-reward-next" id="memberRewardNext" hidden></p>
+      <button class="btn btn-gold btn-block" id="memberRewardDone" type="button" data-i18n="member.reward.done">收下礼遇</button>
+      <p class="member-reward-hint" id="memberRewardHint">联系方式已保存到会员中心，可随时查看和复制。</p>
+    </section>
+  </div>
+
+  <!-- 米总的午餐 · 拍卖座位提醒 -->
+  <div class="modal mi-lunch-modal" id="miLunchModal" role="dialog" aria-modal="true" aria-labelledby="miLunchTitle" hidden>
+    <div class="modal-backdrop" data-close-mi-lunch></div>
+    <div class="modal-card mi-lunch-card">
+      <button class="icon-button modal-close" id="miLunchClose" type="button" aria-label="关闭" data-i18n-aria-label="common.close">✕</button>
+      <span class="mi-lunch-icon" aria-hidden="true">🥂</span>
+      <p class="eyebrow mi-lunch-eyebrow" data-i18n="events.reminderEyebrow">AUCTION SEAT REMINDER</p>
+      <h2 id="miLunchTitle" data-i18n="events.reminderTitle">预约拍卖座位提醒</h2>
+      <p class="mi-lunch-lead" id="miLunchLead" data-i18n="events.reminderLead">米总的午餐一年 4 次，分别在春、夏、秋、冬四季之初举行；线下拍卖仅限至臻典藏（累计消费满 ¥500,000）及以上会员参与。</p>
+      <div class="mi-lunch-facts">
+        <div>
+          <span data-i18n="events.sessionsPerYear">每年场次</span>
+          <strong id="miLunchQuota">4 场</strong>
+        </div>
+        <div>
+          <span data-i18n="events.myReservations">我的预约</span>
+          <strong id="miLunchRemaining">—</strong>
+        </div>
+      </div>
+      <p class="mi-lunch-schedule" id="miLunchSchedule">每年 3月1日、6月1日、9月1日、12月1日晚上 · 餐厅水吧台 · 线下拍卖</p>
+      <div class="mi-lunch-sessions" id="miLunchSessions" role="radiogroup" aria-label="米总的午餐场次"></div>
+      <p class="mi-lunch-status" id="miLunchStatus" hidden></p>
+      <p class="form-error" id="miLunchError" role="alert" hidden></p>
+      <button class="btn btn-gold btn-block" id="miLunchReserveBtn" type="button" data-i18n="events.reserveCta">预约所选场次</button>
+      <button class="btn btn-outline btn-block" id="miLunchDoneBtn" type="button" data-i18n="events.reminderDone">先了解一下</button>
+      <p class="mi-lunch-note" data-i18n="events.reminderNote">预约仅登记拍卖座位提醒，不代表已获得席位；最终席位以线下拍卖为准。</p>
+    </div>
+  </div>
+
+  <!-- 主厨的 Party · 选择场次 -->
+  <div class="modal chef-party-modal" id="chefPartyModal" role="dialog" aria-modal="true" aria-labelledby="chefPartyModalTitle" hidden>
+    <div class="modal-backdrop" data-close-chef-party></div>
+    <div class="modal-card mi-lunch-card chef-party-card">
+      <button class="icon-button modal-close" id="chefPartyModalClose" type="button" aria-label="关闭" data-i18n-aria-label="common.close">✕</button>
+      <span class="mi-lunch-icon" aria-hidden="true">🍾</span>
+      <p class="eyebrow mi-lunch-eyebrow" data-i18n="events.partyModalEyebrow">CHEF'S PRIVATE SOIRÉE</p>
+      <h2 id="chefPartyModalTitle" data-i18n="events.partyModalTitle">主厨的 Party · 选择场次</h2>
+      <p class="mi-lunch-lead" id="chefPartyLead">每月 5、15、25 号晚上举行，每场最多 5 人；请选择您想参加的场次。</p>
+      <div class="mi-lunch-sessions" id="chefPartySessions" role="radiogroup" aria-label="主厨 Party 场次"></div>
+      <p class="mi-lunch-status" id="chefPartyStatus" hidden></p>
+      <p class="form-error" id="chefPartyError" role="alert" hidden></p>
+      <button class="btn btn-gold btn-block" id="chefPartyAddBtn" type="button">加入购物车</button>
+      <button class="btn btn-outline btn-block" id="chefPartyDoneBtn" type="button" data-i18n="events.reminderDone">先了解一下</button>
+      <p class="mi-lunch-note" id="chefPartyNote">每人每月限购 1 次；剩余名额与价格以提交订单时的服务器校验为准。</p>
+    </div>
+  </div>
+
+  <!-- 奶茶点单提示浮层 -->
+  <div class="modal" id="drinkCtaModal" role="dialog" aria-modal="true" aria-labelledby="drinkCtaModalTitle" aria-describedby="drinkCtaModalMessage" hidden>
+    <div class="modal-backdrop" data-close-drink-cta></div>
+    <div class="modal-card drink-cta-modal-card">
+      <button class="icon-button modal-close" id="drinkCtaModalClose" type="button" aria-label="关闭" data-i18n-aria-label="common.close" data-close-drink-cta>✕</button>
+      <span class="drink-cta-modal-icon" aria-hidden="true">🥤</span>
+      <p class="eyebrow" data-i18n="drinkCta.modalEyebrow">YANGYANG MILK TEA</p>
+      <h2 id="drinkCtaModalTitle" data-i18n="drinkCta.modalTitle">这一杯，专程为你而来</h2>
+      <p class="drink-cta-modal-message" id="drinkCtaModalMessage" data-i18n="drinkCta.note">洋洋奶茶店CEO米总会乘坐私人飞机专程为您送达。</p>
+      <div class="drink-cta-modal-actions">
+        <a class="btn btn-gold btn-block" id="drinkCtaContinue" href="#menu" data-i18n="drinkCta.continue">查看饮品</a>
+        <button class="btn btn-outline btn-block" type="button" data-close-drink-cta data-i18n="drinkCta.cancel">先看看菜单</button>
+      </div>
+      <p class="drink-cta-modal-hint" data-i18n="drinkCta.hint">仅在本页筛选饮品。</p>
+    </div>
+  </div>
+
+  <!-- 购物车抽屉 -->
+  <div class="overlay" id="drawerOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-labelledby="cartTitle">
+    <div class="cart-header">
+      <div>
+        <p class="eyebrow" data-i18n="menu.eyebrow">THE MENU</p>
+        <h2 id="cartTitle" data-i18n="cart.title">您的餐桌</h2>
+      </div>
+      <button class="icon-button" id="cartClose" type="button" aria-label="关闭" data-i18n-aria-label="common.close">✕</button>
+    </div>
+
+    <div class="cart-body">
+      <div class="cart-empty" id="cartEmpty">
+        <span aria-hidden="true">🍽️</span>
+        <h3 data-i18n="cart.empty">购物车还是空的</h3>
+        <p data-i18n="cart.emptyHint">去菜单挑几道喜欢的菜吧。</p>
+        <button class="btn btn-outline btn-small" id="cartBrowseBtn" type="button" data-i18n="cart.browse">浏览菜单</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span data-i18n="cart.total">合计</span>
+        <strong id="cartTotal">¥0</strong>
+      </div>
+      <p class="cart-count-label" id="cartItemCount"></p>
+
+      <div class="cart-member-bar" id="cartMemberBar">
+        <span class="cart-member-icon" aria-hidden="true">👑</span>
+        <p class="cart-member-hint" id="cartMemberHint">请先登录会员后点菜</p>
+        <button class="cart-member-action" id="cartMemberAction" type="button">登录会员</button>
+      </div>
+
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <p class="form-error" id="checkoutError" role="alert" hidden></p>
+        <button class="btn btn-gold btn-block" id="checkoutBtn" type="submit">
+          <span data-i18n="cart.checkout">创建订单并支付</span>
+        </button>
+      </form>
+
+    </div>
+  </aside>
+
+  <!-- 在线支付弹窗 -->
+  <div class="modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle" hidden>
+    <div class="modal-backdrop" data-close-payment></div>
+    <div class="modal-card payment-card">
+      <button class="icon-button modal-close" id="paymentClose" type="button" aria-label="关闭" data-i18n-aria-label="common.close">✕</button>
+
+      <div id="paymentPendingView">
+        <p class="eyebrow" data-i18n="payment.eyebrow">SECURE CHECKOUT</p>
+        <h2 id="paymentTitle" data-i18n="payment.title">在线支付</h2>
+        <p class="payment-hint" data-i18n="payment.pendingHint">订单已创建，点击下方按钮完成支付。</p>
+
+        <div class="payment-summary">
+          <div>
+            <span data-i18n="payment.orderNo">订单号</span>
+            <strong id="paymentOrderNo">—</strong>
+          </div>
+          <div>
+            <span data-i18n="payment.amount">应付金额</span>
+            <strong id="paymentTotal">¥0</strong>
+          </div>
+          <div>
+            <span data-i18n="payment.status">订单状态</span>
+            <strong class="status-pending" data-i18n="payment.pendingStatus">待支付</strong>
+          </div>
+        </div>
+
+        <p class="form-error" id="paymentError" role="alert" hidden></p>
+        <button class="btn btn-gold btn-block" id="payBtn" type="button" data-i18n="payment.pay">确认支付</button>
+      </div>
+
+      <div id="paymentSuccessView" hidden>
+        <span class="success-mark success-mark-large" aria-hidden="true">✓</span>
+        <h2 id="paymentSuccessTitle" data-i18n="payment.successTitle">支付成功</h2>
+        <p class="payment-hint" data-i18n="payment.successHint">感谢您的光临，期待与您在悠然相见。</p>
+
+        <div class="payment-summary">
+          <div>
+            <span data-i18n="payment.orderNo">订单号</span>
+            <strong id="successOrderNo">—</strong>
+          </div>
+          <div>
+            <span data-i18n="payment.amount">应付金额</span>
+            <strong id="successAmount">¥0</strong>
+          </div>
+          <div>
+            <span data-i18n="payment.status">订单状态</span>
+            <strong class="status-paid" data-i18n="payment.paid">已支付</strong>
+          </div>
+</div>
+
+<div class="chef-call-inline" id="chefCallInline" hidden>
+  <span class="chef-call-inline-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+      <path d="M6.6 3.8 9 6.2c.6.6.7 1.5.2 2.2L8 9.9c1 2 2.2 3.2 4.1 4.2l1.4-1.2c.7-.5 1.6-.4 2.2.2l2.4 2.4c.7.7.6 1.8-.2 2.4-1 .8-2.3 1.3-3.7 1.3C9 19.2 4.8 15 4.8 9.8c0-1.4.5-2.7 1.3-3.7.6-.8 1.7-.9 2.4-.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  <div class="chef-call-inline-copy">
+    <strong data-i18n="chefCall.inlineTitle">主厨将来电确认</strong>
+    <p data-i18n="chefCall.inlineNote">「主厨的小心情」已支付成功，请留意主厨专线来电。</p>
+  </div>
+  <button class="chef-call-inline-btn" id="chefCallReopen" type="button" data-i18n="chefCall.reopen">查看来电提示</button>
+</div>
+
+<button class="btn btn-gold btn-block" id="paymentDoneBtn" type="button" data-i18n="payment.close">完成</button>
+</div>
+</div>
+</div>
+
+<!-- 主厨的小心情 · 支付成功来电提示 -->
+<div class="modal chef-call-modal" id="chefCallNotice" role="alertdialog" aria-modal="true" aria-labelledby="chefCallTitle" aria-describedby="chefCallLead" hidden>
+<div class="modal-backdrop chef-call-backdrop"></div>
+<div class="modal-card chef-call-card">
+<button class="icon-button modal-close chef-call-close" id="chefCallClose" type="button" aria-label="关闭来电提示" data-i18n-aria-label="chefCall.close">✕</button>
+
+<div class="chef-call-orbit" aria-hidden="true">
+<span class="chef-call-ring chef-call-ring-a"></span>
+<span class="chef-call-ring chef-call-ring-b"></span>
+<span class="chef-call-ring chef-call-ring-c"></span>
+<span class="chef-call-icon">
+<svg viewBox="0 0 24 24" width="34" height="34" fill="none">
+<path d="M6.6 3.8 9 6.2c.6.6.7 1.5.2 2.2L8 9.9c1 2 2.2 3.2 4.1 4.2l1.4-1.2c.7-.5 1.6-.4 2.2.2l2.4 2.4c.7.7.6 1.8-.2 2.4-1 .8-2.3 1.3-3.7 1.3C9 19.2 4.8 15 4.8 9.8c0-1.4.5-2.7 1.3-3.7.6-.8 1.7-.9 2.4-.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
+</span>
+</div>
+
+<p class="chef-call-eyebrow"><span class="chef-call-live-dot" aria-hidden="true"></span><span data-i18n="chefCall.eyebrow">来电提示 · 主厨专线</span></p>
+<h2 id="chefCallTitle" class="chef-call-title" data-i18n="chefCall.title">主厨来电</h2>
+<p class="chef-call-caller"><span data-i18n="chefCall.caller">主厨 · 代小然</span><span class="chef-call-reason" data-i18n="chefCall.reason">主厨的小心情 · 专属确认</span></p>
+<p class="chef-call-lead" id="chefCallLead" data-i18n="chefCall.lead">您的「主厨的小心情」已支付成功。主厨将亲自与您确认今日菜式、口味与忌口，请留意来电。</p>
+
+<div class="chef-call-meta">
+<div>
+<span data-i18n="chefCall.orderLabel">订单编号</span>
+<strong id="chefCallOrderNo">—</strong>
+</div>
+<div>
+<span data-i18n="chefCall.phoneLabel">主厨专线</span>
+<strong>演示号码</strong>
+</div>
+</div>
+
+<a class="btn btn-gold btn-block chef-call-answer" id="chefCallAnswer" href="/chef-call.html" data-i18n="chefCall.answer">接听来电</a>
+<button class="btn btn-outline btn-block" id="chefCallLater" type="button" data-i18n="chefCall.later">稍后回电</button>
+<p class="chef-call-hint" data-i18n="chefCall.answerHint">接听后可与主厨确认菜式、口味与忌口</p>
+</div>
+</div>
+
+<!-- 饮品规格弹窗 -->
+  <div class="modal" id="drinkOptionsModal" role="dialog" aria-modal="true" aria-labelledby="drinkOptionsTitle" hidden>
+    <div class="modal-backdrop" data-close-drink-options></div>
+    <div class="modal-card drink-options-card">
+      <button class="icon-button modal-close" id="drinkOptionsClose" type="button" aria-label="关闭" data-i18n-aria-label="common.close">✕</button>
+
+      <p class="eyebrow" data-i18n="drinkOptions.eyebrow">BEVERAGE OPTIONS</p>
+      <h2 id="drinkOptionsTitle" data-i18n="drinkOptions.title">选择饮品规格</h2>
+      <div class="drink-options-product">
+        <p id="drinkOptionsProduct">—</p>
+        <strong id="drinkOptionsPrice">¥0</strong>
+      </div>
+
+      <div class="drink-option-group">
+        <h3 data-i18n="drinkOptions.temperature">温度</h3>
+        <div class="option-pills" role="group" aria-label="温度" data-i18n-aria-label="drinkOptions.temperature">
+          <button class="option-pill" type="button" data-drink-group="temperature" data-drink-value="iced" data-i18n="drinkOptions.temperatures.iced" aria-pressed="false">冰饮</button>
+          <button class="option-pill" type="button" data-drink-group="temperature" data-drink-value="room" data-i18n="drinkOptions.temperatures.room" aria-pressed="false">常温</button>
+          <button class="option-pill" type="button" data-drink-group="temperature" data-drink-value="hot" data-i18n="drinkOptions.temperatures.hot" aria-pressed="false">热饮</button>
+        </div>
+      </div>
+
+      <div class="drink-option-group" id="drinkIceGroup">
+        <h3 data-i18n="drinkOptions.ice">冰量</h3>
+        <div class="option-pills" role="group" aria-label="冰量" data-i18n-aria-label="drinkOptions.ice">
+          <button class="option-pill" type="button" data-drink-group="ice" data-drink-value="normal" data-i18n="drinkOptions.iceLevels.normal" aria-pressed="false">正常冰</button>
+          <button class="option-pill" type="button" data-drink-group="ice" data-drink-value="less" data-i18n="drinkOptions.iceLevels.less" aria-pressed="false">少冰</button>
+          <button class="option-pill" type="button" data-drink-group="ice" data-drink-value="none" data-i18n="drinkOptions.iceLevels.none" aria-pressed="false">去冰</button>
+        </div>
+      </div>
+      <p class="drink-option-hint" id="drinkIceHint" data-i18n="drinkOptions.iceUnavailable" hidden>热饮和常温默认去冰</p>
+
+      <div class="drink-option-group">
+        <h3 data-i18n="drinkOptions.sugar">糖度</h3>
+        <div class="option-pills" role="group" aria-label="糖度" data-i18n-aria-label="drinkOptions.sugar">
+          <button class="option-pill" type="button" data-drink-group="sugar" data-drink-value="standard" data-i18n="drinkOptions.sugarLevels.standard" aria-pressed="false">标准糖</button>
+          <button class="option-pill" type="button" data-drink-group="sugar" data-drink-value="less" data-i18n="drinkOptions.sugarLevels.less" aria-pressed="false">七分糖</button>
+          <button class="option-pill" type="button" data-drink-group="sugar" data-drink-value="half" data-i18n="drinkOptions.sugarLevels.half" aria-pressed="false">五分糖</button>
+          <button class="option-pill" type="button" data-drink-group="sugar" data-drink-value="low" data-i18n="drinkOptions.sugarLevels.low" aria-pressed="false">三分糖</button>
+          <button class="option-pill" type="button" data-drink-group="sugar" data-drink-value="none" data-i18n="drinkOptions.sugarLevels.none" aria-pressed="false">无糖</button>
+        </div>
+      </div>
+
+      <button class="btn btn-gold btn-block drink-add-button" id="drinkAddToCart" type="button" data-i18n="drinkOptions.add">加入购物车</button>
+    </div>
+  </div>
+
+  <!-- 电话预约浮层 -->
+  <div class="modal" id="phoneBookingModal" role="dialog" aria-modal="true" aria-labelledby="phoneBookingTitle" hidden>
+    <div class="modal-backdrop" data-close-phone-booking></div>
+    <div class="modal-card phone-booking-card">
+      <button class="icon-button modal-close" id="phoneBookingClose" type="button" aria-label="关闭" data-i18n-aria-label="common.close">✕</button>
+
+      <span class="phone-booking-icon" aria-hidden="true">☎️</span>
+      <p class="eyebrow" data-i18n="phoneBooking.eyebrow">PHONE RESERVATION</p>
+      <h2 id="phoneBookingTitle" data-i18n="phoneBooking.title">电话预约主厨晚宴</h2>
+      <p class="phone-booking-hint" data-i18n="phoneBooking.hint">为了更好的用餐体验，主厨晚宴建议通过电话预约，我们会为你安排专属席位与菜品。</p>
+
+      <div class="phone-booking-number">
+        <span data-i18n="phoneBooking.numberLabel">预约专线</span>
+        <a aria-disabled="true">演示号码</a>
+      </div>
+
+      <dl class="phone-booking-meta">
+        <div>
+          <dt data-i18n="phoneBooking.hoursLabel">服务时间</dt>
+          <dd data-i18n="contact.hours">周一至周日 11:30 – 22:00</dd>
+        </div>
+        <div>
+          <dt data-i18n="phoneBooking.noteLabel">温馨提示</dt>
+          <dd data-i18n="phoneBooking.note">6 人以上或需要包间，建议提前 48 小时致电</dd>
+        </div>
+      </dl>
+
+      <a class="btn btn-gold btn-block" data-close-phone-booking href="#reservation" data-i18n="phoneBooking.call">返回预订表单</a>
+      <button class="btn btn-outline btn-block phone-booking-secondary" type="button" data-close-phone-booking data-i18n="phoneBooking.later">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- 悠然百味 · 开屏入口 -->
+  <div class="splash-gate" id="splashGate" role="dialog" aria-modal="true"
+       aria-labelledby="splashHeading" aria-describedby="splashHint" aria-hidden="true" tabindex="-1">
+    <div class="splash-orbit splash-orbit-a" aria-hidden="true"></div>
+    <div class="splash-orbit splash-orbit-b" aria-hidden="true"></div>
+    <div class="splash-orbit splash-orbit-c" aria-hidden="true"></div>
+    <div class="splash-glow" id="splashGlow" aria-hidden="true"></div>
+
+    <div class="splash-top">
+      <div class="splash-brand">
+        <img src="/assets/brand/youran-badge-sm.png" width="56" height="56" alt="" aria-hidden="true">
+        <div>
+          <div class="splash-brand-cn">悠然</div>
+          <div class="splash-brand-en">YOURAN FUSION CUISINE</div>
+        </div>
+      </div>
+      <div class="splash-top-meta" aria-hidden="true">
+        <span>EST. 2016 · SHANGHAI</span>
+        <span>WEBSITE ENTRANCE</span>
+      </div>
+    </div>
+
+    <div class="splash-inner">
+      <p class="splash-eyebrow">WELCOME TO YOURAN</p>
+      <h2 class="visually-hidden" id="splashHeading">悠然百味</h2>
+      <button class="splash-title" id="splashEnter" type="button" aria-label="悠然百味，点击进入悠然餐厅网站">
+        <span class="splash-char">悠</span>
+        <span class="splash-char">然</span>
+        <span class="splash-char">百</span>
+        <span class="splash-char">味</span>
+      </button>
+      <div class="splash-narration">
+        <span class="splash-narration-wing splash-narration-wing-left" aria-hidden="true"></span>
+        <p class="splash-subtitle">一席悠然<span aria-hidden="true">·</span>百味相逢</p>
+        <p class="splash-whisper" aria-hidden="true">
+          <span class="splash-whisper-item is-active">时令入席</span>
+          <span class="splash-whisper-item">火候生香</span>
+          <span class="splash-whisper-item">余味悠长</span>
+        </p>
+        <span class="splash-narration-wing splash-narration-wing-right" aria-hidden="true"></span>
+      </div>
+      <div class="splash-rule" aria-hidden="true"></div>
+      <p class="splash-hint" id="splashHint">
+        <span class="splash-hint-dot" aria-hidden="true"></span>
+        点击任意处 · 入席
+      </p>
+      <p class="splash-micro">CLICK ANYWHERE TO ENTER</p>
+    </div>
+
+    <p class="splash-side-note splash-side-note-left" aria-hidden="true">时令 · 火候 · 本味</p>
+    <p class="splash-side-note splash-side-note-right" aria-hidden="true">SEASONAL · FLAVOUR · CRAFT</p>
+
+    <div class="splash-bottom" aria-hidden="true">
+      <span>融合百味 · 悠然自得</span>
+      <span>SHANGHAI · 2026</span>
+    </div>
+  </div>
+
+<script src="/demo.js" defer></script>
+  <script src="/chef-price.js?v=20261224-price" defer></script>
+  <script src="/app.js?v=20261226-v5-supreme" defer></script>
+  <script src="/splash.js?v=20261226-splash-once" defer></script>
+  <script src="/experience.js?v=20261224-search-member" defer></script>
+  <script src="/search.js?v=20261224-search" defer></script>
+  <script src="/drink-cta.js?v=20261224-drink-cta" defer></script>
+  <script src="/membership.js?v=20261226-v6-infinite2" defer></script>
+  <script src="/private-events.js?v=20261225-events-v10" defer></script>
+  <script src="/activity-viewer.js?v=20261225-activity-viewer-1" defer></script>
+  <script src="/activity-notices.js?v=20261226-notices-1" defer></script>
+  <script type="module" src="/stored-value/integration.js?v=20261226-v6-infinite"></script>
+</body>
+</html>

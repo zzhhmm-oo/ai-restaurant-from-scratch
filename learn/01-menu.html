@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一课 · 一道菜</title>
+<style>
+  body{background:#f6f2e9;color:#15392f;font:17px system-ui;margin:9vh auto;padding:0 22px;max-width:460px}
+  article{background:white;box-shadow:0 10px 50px #10291c12;border-radius:22px;padding:26px}
+  small{letter-spacing:.18em;color:#996136}button{background:#123c30;color:white;padding:13px 19px;border:0;border-radius:12px;font:inherit;cursor:pointer}
+  button:disabled{opacity:.4}output{display:block;padding:20px 0;font-weight:bold}
+</style>
+<article>
+  <small>YOURAN / 01</small>
+  <h1>米氏惠灵顿</h1>
+  <p>酥皮、菌菇酱、牛里脊</p>
+  <button id="less" aria-label="减少一份">−</button>
+  <button id="more">再来一份</button>
+  <output id="bill" aria-live="polite"></output>
+</article>
+<script>
+  const price = 588;
+  let count = 1;
+  function render() {
+    document.querySelector('#bill').textContent = count + ' 份，合计 ¥' + count * price;
+    document.querySelector('#less').disabled = count <= 1;
+  }
+  document.querySelector('#more').onclick = () => { count++; render(); };
+  document.querySelector('#less').onclick = () => { count = Math.max(1, count - 1); render(); };
+  render();
+</script>
+</html>

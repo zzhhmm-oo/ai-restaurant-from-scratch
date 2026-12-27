@@ -1,0 +1,347 @@
+/* ==========================================================================
+   近期活动 · 点击放大阅读
+   Shared by the member centre drawer and the standalone member privileges page.
+   ========================================================================== */
+
+.activity-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 520;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  font-family: var(--font-sans, "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+}
+
+.activity-viewer[hidden] {
+  display: none !important;
+}
+
+.activity-viewer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 20, 15, 0.68);
+  opacity: 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: opacity 0.25s ease;
+}
+
+.activity-viewer.is-open .activity-viewer-backdrop {
+  opacity: 1;
+}
+
+.activity-viewer-card {
+  position: relative;
+  z-index: 1;
+  width: min(820px, 100%);
+  max-height: calc(100dvh - 56px);
+  padding: 58px 66px 40px;
+  overflow-y: auto;
+  border: 1px solid rgba(190, 152, 98, 0.4);
+  border-radius: 30px;
+  outline: none;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(226, 198, 156, 0.45), transparent 48%),
+    #fffdf8;
+  color: var(--ink, #16241f);
+  box-shadow: 0 44px 120px rgba(4, 18, 13, 0.38);
+  opacity: 0;
+  transform: translateY(22px) scale(0.975);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.activity-viewer.is-open .activity-viewer-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.activity-viewer-close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 2;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(190, 152, 98, 0.36);
+  border-radius: 50%;
+  outline: none;
+  background: rgba(255, 255, 255, 0.88);
+  color: #8a6a3c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  place-items: center;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.activity-viewer-close:hover {
+  border-color: rgba(138, 106, 60, 0.72);
+  background: #fffefa;
+  transform: rotate(4deg);
+}
+
+.activity-viewer-close:focus-visible,
+.activity-viewer-done:focus-visible {
+  outline: 2px solid #c2a16e;
+  outline-offset: 3px;
+}
+
+.activity-viewer-kicker {
+  margin: 0;
+  color: #8a6a3c;
+  font-family: var(--font-sans, "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.34em;
+  line-height: 1.8;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.activity-viewer-date {
+  display: block;
+  margin-top: 21px;
+  color: #a07d4c;
+  font-family: var(--font-sans, "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.activity-viewer-date[hidden] {
+  display: none;
+}
+
+.activity-viewer-title {
+  margin: 13px 0 0;
+  color: #10271f;
+  font-family: var(--font-serif, "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.activity-viewer-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: min(100%, 270px);
+  margin: 27px auto 29px;
+}
+
+.activity-viewer-rule span {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(183, 143, 88, 0.66));
+}
+
+.activity-viewer-rule span:last-child {
+  background: linear-gradient(90deg, rgba(183, 143, 88, 0.66), transparent);
+}
+
+.activity-viewer-rule i {
+  color: #b18b58;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.activity-viewer-content {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #263c33;
+  font-family: var(--font-serif, "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif);
+  font-size: clamp(18px, 1.65vw, 22px);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 2.05;
+  overflow-wrap: anywhere;
+  text-align: justify;
+  white-space: pre-line;
+}
+
+.activity-viewer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  max-width: 680px;
+  margin: 36px auto 0;
+  padding-top: 21px;
+  border-top: 1px solid rgba(18, 52, 40, 0.11);
+}
+
+.activity-viewer-sign {
+  color: #9b7d52;
+  font-family: var(--font-serif, "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif);
+  font-size: 12.5px;
+  letter-spacing: 0.17em;
+}
+
+.activity-viewer-done {
+  min-width: 96px;
+  padding: 11px 27px;
+  border: 1px solid rgba(183, 143, 88, 0.5);
+  border-radius: 999px;
+  outline: none;
+  background: linear-gradient(135deg, #e7cda2, #cba773);
+  color: #162b22;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.activity-viewer-done:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.activity-viewer-open {
+  overflow: hidden;
+}
+
+/* Clickable activity entries in member drawer and privileges page */
+.member-activity-item[data-activity-title],
+.benefits-activity-item[data-activity-title] {
+  border-radius: 11px;
+  cursor: zoom-in;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.member-activity-item[data-activity-title] {
+  margin: 0 -8px;
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+.member-activity-item[data-activity-title]:hover,
+.member-activity-item[data-activity-title]:focus-visible {
+  background: rgba(214, 181, 128, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(190, 152, 98, 0.2);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.benefits-activity-item[data-activity-title] {
+  margin-right: -10px;
+  margin-left: -10px;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.benefits-activity-item[data-activity-title]:hover,
+.benefits-activity-item[data-activity-title]:focus-visible {
+  background: rgba(214, 181, 128, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(190, 152, 98, 0.2);
+  outline: none;
+}
+
+.activity-item-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: #927141;
+  font-family: var(--font-sans, "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  line-height: 1.6;
+}
+
+.activity-item-more::after {
+  content: "↗";
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+[data-activity-title]:hover .activity-item-more::after,
+[data-activity-title]:focus-visible .activity-item-more::after {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 720px) {
+  .activity-viewer {
+    padding: 14px;
+  }
+
+  .activity-viewer-card {
+    width: 100%;
+    max-height: calc(100dvh - 28px);
+    padding: 48px 25px 28px;
+    border-radius: 23px;
+  }
+
+  .activity-viewer-close {
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .activity-viewer-kicker {
+    padding: 0 28px;
+    font-size: 9px;
+    letter-spacing: 0.24em;
+  }
+
+  .activity-viewer-date {
+    margin-top: 16px;
+    font-size: 10px;
+  }
+
+  .activity-viewer-title {
+    margin-top: 10px;
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+    line-height: 1.45;
+  }
+
+  .activity-viewer-rule {
+    margin: 21px auto 22px;
+  }
+
+  .activity-viewer-content {
+    font-size: 17px;
+    line-height: 2;
+    text-align: left;
+  }
+
+  .activity-viewer-foot {
+    margin-top: 27px;
+    padding-top: 17px;
+  }
+
+  .activity-viewer-done {
+    min-width: 86px;
+    padding: 10px 22px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-viewer *,
+  .activity-viewer *::before,
+  .activity-viewer *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

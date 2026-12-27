@@ -1,0 +1,58 @@
+[
+  {
+    "id": "appetizer",
+    "name_zh": "前菜",
+    "name_en": "Starters",
+    "icon": "🥗",
+    "isDrink": false,
+    "builtin": true
+  },
+  {
+    "id": "main",
+    "name_zh": "主菜",
+    "name_en": "Mains",
+    "icon": "🍖",
+    "isDrink": false,
+    "builtin": true
+  },
+  {
+    "id": "dessert",
+    "name_zh": "甜品",
+    "name_en": "Desserts",
+    "icon": "🍮",
+    "isDrink": false,
+    "builtin": true
+  },
+  {
+    "id": "drink",
+    "name_zh": "饮品",
+    "name_en": "Drinks",
+    "icon": "🥤",
+    "isDrink": true,
+    "builtin": true
+  },
+  {
+    "id": "special",
+    "name_zh": "特殊",
+    "name_en": "Specials",
+    "icon": "✨",
+    "isDrink": false,
+    "builtin": true
+  },
+  {
+    "id": "cat_4bb113e8-f6c1-4e50-8b39-bcae6d854861",
+    "name_zh": "特色餐品",
+    "name_en": "Special dishes",
+    "icon": "❓",
+    "isDrink": false,
+    "builtin": false
+  },
+  {
+    "id": "wine",
+    "name_zh": "酒类",
+    "name_en": "Wine & Cocktails",
+    "icon": "🍷",
+    "isDrink": false,
+    "builtin": false
+  }
+]
