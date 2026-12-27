@@ -2,19 +2,20 @@
 
 [从第 0 课开始](guide/00-start.md) · [下载单文件互动课堂](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/raw/refs/heads/main/docs/index.html) · [完整源码 ZIP](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/archive/refs/heads/main.zip) · [AI 提问清单](guide/prompts.md) · [English](README.en.md)
 
-**一份 ¥588 的惠灵顿，顾客按了两次支付，会员消费应该增加多少？** 这套教程从一个加号按钮开始，带你写出菜单、订单和会员等级，再去商户后台找回同一张收据。
+餐厅里有一道米氏惠灵顿，卖 588 元。小悠已经消费了 9,996 元，离升级还差 4 元。他又点了一份，付款时手快按了两次。**后台该有几张单？会员账上该记多少钱？**
 
 ![悠然餐桌，双语菜单与手机会员卡实机演示](docs/images/cover.webp)
 
-## 选一个起点
+我把自己用 AI 做的「悠然餐厅」整理成了八节课。你可以从一个只有两个按钮的 HTML 文件写起，也可以直接跑完整项目，在顾客和店员两个窗口里对账。
 
-| 我想…… | 直接打开 | 做完能看到什么 |
-| --- | --- | --- |
-| 先试一下，不装软件 | [下载互动课](https://github.com/zzhhmm-oo/ai-restaurant-from-scratch/raw/refs/heads/main/docs/index.html)，双击 HTML | 重复支付、会员升级、限量卡补位三个实验 |
-| 从一张白纸开始写 | [第 01 课](guide/01-menu.md) | 用 HTML 和 JavaScript 写一张会算钱的菜单 |
-| 直接跑完整项目 | [安装和账号](guide/00-start.md) | 中英双语菜单、点单预订、会员中心、运营后台和储值账房 |
-| 学会给 AI 拆任务 | [可复制的提示词](guide/prompts.md) | 把一句需求变成修改范围和验收步骤 |
-| 研究账本设计 | [第 06 课](guide/06-ledger.md) | 运行真实 SQLite 测试，观察撤销第 3 张卡后哪 7 笔订单需要同步 |
+**没装开发工具也能试。** 下载上面的互动课堂，双击打开，先点「重复支付」，再点「会员升级」。两个实验各算各的，操作错了刷新即可。
+
+<details>
+<summary>先猜答案，再看后台应该记多少</summary>
+
+同一张订单，记一次 ¥588，累计 ¥10,584，升级为知味会员。如果是重新下单两次、分别支付，就会变成两张单。[第三课](guide/03-checkout.md) 可以亲手做出这两种结果。
+
+</details>
 
 ## 跟着一笔订单逛完餐厅
 
@@ -53,7 +54,17 @@ npm start
 | [06　储值账本](guide/06-ledger.md) | 限量卡发满十张，撤销 003 后谁拿到 010？ | [十席实验](test/ten-seats.test.mjs) |
 | [07　验证与上线](guide/07-release.md) | 怎么让别人不依赖你的电脑也能复现？ | [静态课堂](docs/index.html) |
 
-## 怎么判断 AI 改对了
+## 开发手记
+
+**[那次发布，只多测了一次登录](guide/field-notes.md)**
+
+改的是会员礼遇文案，发布脚本却发现会员文件变了，自动退回了旧版本。后来才发现，是验收脚本自己写了数据。我把这个过程做成了一个小实验，运行 `node scripts/login-effect.mjs` 就能看到变化的三个字段。
+
+**[十张限量卡，删掉第 3 张会怎样](guide/06-ledger.md)**
+
+让第 4 位顾客拿到 003 很容易，容易漏掉的是他当初那张充值订单，上面还写着 004。[十席测试](test/ten-seats.test.mjs) 会把这七张卡和各自的订单逐笔对一遍。
+
+## 跑一遍测试
 
 项目使用原生 HTML、CSS 和 JavaScript，主站用 Express 和 JSON，储值账本使用 Node 内置 SQLite。先写出预期结果，再让 AI 改动。每次跑测试会创建独立演示数据。
 
@@ -64,7 +75,7 @@ npx playwright install chromium
 npm run test:ui
 ```
 
-**可以从这里开始练习**　把第一课的数量上限改成 9。试试在 9 份时再按一次加号，然后减回 8 份。按钮能否正确恢复？[第一课有参考答案](guide/01-menu.md)。
+第一次用 AI 写代码，可以把 [这八条任务](guide/prompts.md) 放在手边。每次只挑一条，做完就拿预期结果对照。
 
 如果哪一步卡住了，欢迎在 Issues 留下章节、运行环境和去掉个人信息的报错。想日后回来做练习，可以点右上角 **Star** 收藏这份课表。
 
